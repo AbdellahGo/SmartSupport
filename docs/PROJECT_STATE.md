@@ -45,7 +45,7 @@ Vues du projet · [Table](https://github.com/users/AbdellahGo/projects/5/views/1
 
 <!-- github-summary:start -->
 
-Relevé GitHub · **31 issues**, **11 milestones**, **0 tâches terminées**. 30 TODO, 0 IN PROGRESS, 1 IN REVIEW, 0 BLOCKED, 0 DONE.
+Relevé GitHub · **31 issues**, **11 milestones**, **1 tâches terminées**. 29 TODO, 1 IN PROGRESS, 0 IN REVIEW, 0 BLOCKED, 1 DONE.
 
 Sprint de suivi · [S00](https://github.com/AbdellahGo/SmartSupport/milestone/1), `IN PROGRESS`.
 

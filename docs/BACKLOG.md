@@ -14,8 +14,8 @@ Les statuts, les priorités et l’avancement de ce tableau sont un relevé du [
 
 | ID | Tâche | Priorité | Statut | Note | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| S00-T01 | Réaliser l’analyse initiale | HIGH | IN REVIEW | Contexte et besoins initiaux identifiés dans le brief. | [#1](https://github.com/AbdellahGo/SmartSupport/issues/1) |
-| S00-T02 | Consolider le cahier des charges | HIGH | TODO | Vérifier les exigences sur les PDF lorsqu’ils seront disponibles. | [#2](https://github.com/AbdellahGo/SmartSupport/issues/2) |
+| S00-T01 | Réaliser l’analyse initiale | HIGH | DONE | Contexte et besoins initiaux identifiés dans le brief. | [#1](https://github.com/AbdellahGo/SmartSupport/issues/1) |
+| S00-T02 | Consolider le cahier des charges | HIGH | IN PROGRESS | Vérifier les exigences sur les PDF lorsqu’ils seront disponibles. | [#2](https://github.com/AbdellahGo/SmartSupport/issues/2) |
 | S00-T03 | Consigner les validations de cadrage | HIGH | TODO | Tracer les choix de rôles, de stack et de modélisation confirmés dans le brief. | [#3](https://github.com/AbdellahGo/SmartSupport/issues/3) |
 
 ## S01 — User Stories et User Flows
