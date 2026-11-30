@@ -106,14 +106,6 @@ document.querySelectorAll("[data-filter-sprint]").forEach(link => {
 });
 updateBacklog();
 
-taskRows.forEach(row => {
-  if (!row.dataset.issueUrl?.startsWith("https://")) return;
-  const link = document.createElement("a");
-  link.href = row.dataset.issueUrl;
-  link.textContent = "Ouvrir l’issue";
-  row.querySelector(".issue-link").replaceChildren(link);
-});
-
 const searchInput = document.querySelector("#search");
 const searchPanel = document.querySelector("#search-panel");
 const searchCount = document.querySelector("#search-count");
