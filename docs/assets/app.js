@@ -118,7 +118,7 @@ function normalize(text) {
 const sections = Array.from(document.querySelectorAll("main > section"));
 const searchIndex = sections.flatMap(section => {
   const heading = document.getElementById(section.getAttribute("aria-labelledby")).textContent;
-  const blocks = Array.from(section.querySelectorAll("[data-search-block], p, article h2, h3, li, tbody tr"));
+  const blocks = Array.from(section.querySelectorAll("[data-search-block], p, article h2, h3, h4, dt, dd, li, tbody tr"));
   const searchable = blocks.filter(block => {
     if (block.matches("[data-search-block]")) return true;
     return !block.closest("[data-search-block]") && !block.querySelector("[data-search-block]");
@@ -203,10 +203,13 @@ function copyWithSelection(text) {
   if (!copied) throw new Error("Copie non disponible");
 }
 
-document.querySelectorAll("[data-copy]").forEach(button => {
+document.querySelectorAll("[data-copy], [data-copy-target]").forEach(button => {
   button.addEventListener("click", async () => {
-    const text = button.dataset.copy;
+    const target = document.getElementById(button.dataset.copyTarget || "");
+    const text = target?.textContent ?? button.dataset.copy;
+    const label = button.dataset.copyLabel ?? text;
     try {
+      if (!text) throw new Error("Texte indisponible");
       try {
         if (!navigator.clipboard?.writeText) throw new Error("Presse-papiers non disponible");
         await navigator.clipboard.writeText(text);
@@ -214,10 +217,11 @@ document.querySelectorAll("[data-copy]").forEach(button => {
         copyWithSelection(text);
         button.focus();
       }
-      feedback.textContent = "Copié · " + text;
+      feedback.textContent = "Copié · " + label;
     } catch {
       button.focus();
-      feedback.textContent = "Copie indisponible · " + text;
+      feedback.textContent = target ? "Copie indisponible. Sélectionnez le texte du modèle."
+        : "Copie indisponible · " + (label ?? "Texte");
     }
     window.clearTimeout(feedbackTimer);
     feedbackTimer = window.setTimeout(() => { feedback.textContent = ""; }, 3500);

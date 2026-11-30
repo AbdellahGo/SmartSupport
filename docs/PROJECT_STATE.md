@@ -5,9 +5,9 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 | Élément | État attesté | Source |
 | --- | --- | --- |
 | Sprint S00 au cadrage | En cours | Brief |
-| Analyse initiale | Réalisation attestée par le brief. Validation suivie sur [le Project GitHub](https://github.com/users/AbdellahGo/projects/5). | Brief et suivi GitHub |
+| Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
 | Rôles CLIENT et TECHNICIAN | Validés | Brief |
-| Stack principale | Validée par l’étudiant, acceptation de Fastify par le professeur à confirmer | Brief |
+| Stack principale | Validée. Fastify est accepté dans le cadre scolaire, où le choix du framework est libre. | Confirmation de l’étudiant, 30 novembre 2026 |
 | Corrections de cardinalités | Acceptées | Brief |
 | Table CATEGORIE | Validée | Brief |
 | Règles métier détaillées | À définir | Brief |
@@ -21,9 +21,21 @@ Le handbook décrit le cadrage et rassemble les propositions de conception. Les 
 
 - Consulter `SmartSupport.pdf` et `data base end project instraction.pdf` dès qu’ils sont disponibles pour vérifier les exigences du sujet officiel. Le brief prévaut sur les anciennes propositions de conception.
 - Arbitrer les règles métier ouvertes en S01 et finaliser les modèles Merise en S02.
-- Obtenir l’acceptation de Fastify par le professeur.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
+
+L’étudiant a accepté l’[organisation de la collaboration IA v1.1](AI_WORKSPACE.md) et les modifications CHG-01 à CHG-05 le 30 novembre 2026. Il a confirmé l’initialisation de **00 — Project Management**, **01 — Business Analysis & User Flows** et **10 — AI Workspace Architect**. Les autres conversations seront créées au fil des besoins.
+
+## Revue documentaire S00-T01
+
+**Validation technique ACCEPTED — 30 novembre 2026.** La conversation « 00 — Project Management » consigne la revue du contexte, du besoin, des acteurs, du rôle de l’IA et du périmètre. Le [handbook, section Périmètre et rôles](index.html#exigences), rend le livrable consultable et attribue les besoins au brief.
+
+- **Besoin et rôle de l’IA** · Le support de TechSolutions France reçoit de nombreuses demandes, trie les tickets manuellement et répète certaines réponses. Le brief prévoit un suivi pour le client et un traitement par le technicien, assisté par l’IA pour le classement, la priorité et les brouillons. Le technicien garde la validation et l’envoi des réponses.
+- **Livrable et preuves de revue** · Le contexte, les deux rôles et les fonctions retenues ont été retrouvés dans le handbook et rapprochés du brief, du backlog et des critères de [l’issue #1](https://github.com/AbdellahGo/SmartSupport/issues/1). Les vérifications sont documentaires. Aucun test applicatif n’a été exécuté.
+
+**GitHub observé le 30 novembre 2026** · L’issue #1 est fermée avec le motif `completed`. Sa première case est cochée et la seconde reste à cocher. Dans le Project #5, S00-T01 est encore en `IN REVIEW`. La consignation de la revue dans l’issue et la mise à jour du Project attendent l’autorisation de l’étudiant.
+
+S00-T02 est ouverte en `TODO`. Sa seule dépendance GitHub est l’issue #1. Le Task Brief de Project Management demande que S00-T01 soit en `DONE` et que les deux PDF soient accessibles dans le projet ChatGPT avant le démarrage. Les PDF sont signalés dans ces sources, mais leur accès n’a pas été vérifié ici.
 
 ## Suivi GitHub
 

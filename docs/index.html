@@ -15,7 +15,7 @@
   <button class="menu-button js-control" id="menu-toggle" type="button" aria-expanded="false" aria-controls="toc">Sommaire</button>
   <nav id="toc" aria-label="Sections du handbook"><div class="nav-group"><p>Cadrage</p><a href="#apercu" aria-current="location">Vue d’ensemble</a><a href="#exigences">Périmètre et rôles</a><a href="#sitemap">Pages proposées</a><a href="#parcours">Parcours utilisateur</a><a href="#regles">Règles métier</a></div>
 <div class="nav-group"><p>Conception</p><a href="#donnees">Modèle de données</a><a href="#architecture">Architecture technique</a><a href="#securite">Sécurité</a><a href="#api">API REST</a></div>
-<div class="nav-group"><p>Pilotage</p><a href="#roadmap">Roadmap</a><a href="#backlog">Backlog</a><a href="#decisions">Décisions</a><a href="#methode">Méthode pédagogique</a></div></nav>
+<div class="nav-group"><p>Pilotage</p><a href="#roadmap">Roadmap</a><a href="#backlog">Backlog</a><a href="#decisions">Décisions</a><a href="#methode">Méthode pédagogique</a><a href="#environnement-ia">Environnement IA</a></div></nav>
 </aside>
 <div class="page">
   <header class="toolbar">
@@ -46,7 +46,7 @@
         <article class="card" id="github-progress"><p class="card-label">Tâches terminées</p><h2>0 / 31</h2><progress value="0" max="31" aria-label="0 tâche(s) terminée(s) sur 31">0 sur 31</progress></article>
         <article class="card"><p class="card-label">Suivi du projet</p><h2>GitHub Projects</h2><p class="small"><a href="https://github.com/users/AbdellahGo/projects/5">Ouvrir le projet privé</a></p></article>
       </div>
-      <div class="callout"><strong>État au 26 novembre 2026</strong><p>Les deux rôles, les corrections de cardinalités et la table CATEGORIE sont validés. L’étudiant a validé la stack principale. Les règles métier détaillées restent à définir et le MCD définitif à finaliser.</p><p>Les deux PDF du sujet sont absents de l’espace de travail. Les exigences ci-dessous proviennent du brief. Leur concordance avec le sujet officiel reste à vérifier.</p>
+      <div class="callout"><strong>Cadrage au 30 novembre 2026</strong><p>Les deux rôles, les corrections de cardinalités et la table CATEGORIE sont validés. L’étudiant a confirmé l’acceptation de Fastify dans le cadre scolaire et approuvé l’organisation IA v1.1. Les règles métier détaillées restent à définir et le MCD définitif à finaliser.</p><p>Les deux PDF du sujet sont absents de l’espace de travail. Les exigences ci-dessous proviennent du brief. Leur concordance avec le sujet officiel reste à vérifier dans le cadre de S00-T02.</p>
       <div class="file-links"><a href="PROJECT_STATE.md">État du projet</a><a href="BACKLOG.md">Backlog Markdown</a><a href="DECISIONS.md">Journal des décisions</a></div></div>
     </section>
 <section class="chapter" id="exigences" aria-labelledby="h-exigences">
@@ -68,6 +68,7 @@
 </tbody></table></div>
 <p><strong>Catégories initiales</strong> · Bug, Demande d’information, Facturation.</p>
 <p><strong>Priorités</strong> · <code>FAIBLE</code>, <code>MOYEN</code>, <code>CRITIQUE</code>.</p>
+<p><strong>S00-T01 · Analyse initiale</strong> · Validation documentaire par Project Management le 30 novembre 2026. La <a href="PROJECT_STATE.md#revue-documentaire-s00-t01">preuve de revue</a> est consignée dans l’état du projet.</p>
 </section>
 <section class="chapter" id="sitemap" aria-labelledby="h-sitemap">
 <h2 id="h-sitemap">Pages proposées</h2>
@@ -286,7 +287,8 @@
 </tbody></table></div>
 <p><strong>Validation et sécurité</strong> · Zod, JWT, RBAC à deux rôles, hachage des mots de passe et requêtes SQL paramétrées.</p>
 <p><strong>Outillage</strong> · Git, GitHub et Postman. <strong>Exclusions du brief</strong> · Express et Docker.</p>
-<p><span class="badge badge-warn">À confirmer</span> JavaScript ou TypeScript, routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM, hébergement et acceptation de Fastify par le professeur.</p>
+<p><strong>Fastify</strong> · L’étudiant a confirmé le 30 novembre 2026 que le choix du framework est libre dans le cadre scolaire et que Fastify est accepté.</p>
+<p><span class="badge badge-warn">À confirmer</span> JavaScript ou TypeScript, routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM et hébergement.</p>
 </section>
 <section class="chapter" id="securite" aria-labelledby="h-securite">
 <h2 id="h-securite">Sécurité</h2>
@@ -525,11 +527,11 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="Journal des décisions"><table><caption>Journal des décisions</caption><thead><tr><th scope="col">ID</th><th scope="col">État</th><th scope="col">Décision</th><th scope="col">Détail</th></tr></thead><tbody>
 <tr><td><code>DEC-001</code></td><td><span class="badge badge-ok">Validée</span></td><td>Deux rôles et une seule entité UTILISATEUR</td><td>CLIENT et TECHNICIAN sont les deux seuls rôles. L’IA intervient en tant que service.</td></tr>
 <tr><td><code>DEC-002</code></td><td><span class="badge badge-ok">Validée</span></td><td>Cardinalités corrigées et catégorie dédiée</td><td>Les cardinalités acceptées figurent au MCD. Le ticket peut exister sans technicien, catégorie ou priorité selon les règles décrites.</td></tr>
-<tr><td><code>DEC-003</code></td><td><span class="badge badge-ok">Validée par l’étudiant</span></td><td>Stack principale</td><td>React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus. Accord du professeur sur Fastify à confirmer.</td></tr>
+<tr><td><code>DEC-003</code></td><td><span class="badge badge-ok">Validée par l’étudiant</span></td><td>Stack principale</td><td>React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus. Fastify accepté dans le cadre scolaire, où le choix du framework est libre, selon la confirmation de l’étudiant du 30 novembre 2026.</td></tr>
 <tr><td><code>DEC-004</code></td><td><span class="badge badge-ok">Validée</span></td><td>Contrôle humain de l’envoi</td><td>Le technicien modifie et valide le texte avant l’envoi. Seul le backend accède au LLM.</td></tr>
 <tr><td><code>DEC-005</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Navigation, cycle de vie et politique métier</td><td>Routes, transitions précises, réouverture, réponse après clôture, création des comptes et des produits, attribution et réaffectation.</td></tr>
 <tr><td><code>DEC-006</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Options fonctionnelles et données</td><td>Historique et échange de messages, recherche avancée, statistiques, base JSON/Markdown et nom_entreprise facultatif.</td></tr>
-<tr><td><code>DEC-007</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Choix d’implémentation</td><td>JavaScript ou TypeScript, bibliothèque de routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM, hébergement et acceptation de Fastify par le professeur.</td></tr>
+<tr><td><code>DEC-007</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Choix d’implémentation</td><td>JavaScript ou TypeScript, bibliothèque de routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM et hébergement.</td></tr>
 <tr><td><code>DEC-008</code></td><td><span class="badge badge-proposal">Proposition</span></td><td>Contrat REST et MLD</td><td>Les endpoints et le MLD servent de base de travail aux sprints S02 et S03. Le MPD et le SQL relèvent du sprint S02.</td></tr>
 </tbody></table></div>
 </section>
@@ -540,6 +542,368 @@
 <ol class="workflow">
   <li>Attribuer une tâche.</li><li>Expliquer les objectifs.</li><li>Réaliser la tâche en autonomie.</li><li>Soumettre le travail.</li><li>Effectuer la Code Review.</li><li>Apporter les corrections.</li><li>Exécuter les tests.</li><li>Valider le travail.</li><li>Passer à la tâche suivante.</li>
 </ol>
+</section>
+<section class="chapter" id="environnement-ia" aria-labelledby="h-environnement-ia">
+  <h2 id="h-environnement-ia">Environnement IA</h2>
+  <p><span class="badge badge-ok">ACCEPTED · v1.1</span> L’étudiant a approuvé les modifications CHG-01 à CHG-05 le 30 novembre 2026. Les diagrammes et les modèles reprennent l’<a href="AI_WORKSPACE.md">organisation IA validée</a>.</p>
+  <nav class="file-links ai-section-links" aria-label="Sous-sections de l’environnement IA">
+    <a href="#ia-organisation">Organisation des assistants</a>
+    <a href="#ia-workflow">Workflow de collaboration</a>
+    <a href="#ia-cycle">Cycle de vie</a>
+    <a href="#ia-decisions">Gestion des décisions</a>
+    <a href="#ia-contexte">Gestion du contexte</a>
+    <a href="#ia-deux-ordinateurs">Deux ordinateurs</a>
+  </nav>
+
+  <h3 id="ia-organisation">Organisation des assistants</h3>
+  <p>Une seule tâche principale est suivie à la fois, avec un seul assistant responsable par tâche. L’étudiant a confirmé l’initialisation de 00 — Project Management, 01 — Business Analysis &amp; User Flows et 10 — AI Workspace Architect. Les autres conversations seront créées selon les besoins. Toute activation sur une tâche passe par la vérification des prérequis et un Task Brief.</p>
+  <div class="two-col">
+    <article class="card"><h4>ChatGPT</h4><p>Gestion, analyse, apprentissage et revues. L’étudiant réalise le travail en priorité.</p></article>
+    <article class="card"><h4>Codex</h4><p>Sur autorisation, inspecte les fichiers, exécute les commandes ou les tests et modifie la documentation.</p></article>
+  </div>
+<figure class="diagram ai-diagram">
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Organisation cible des conversations">
+    <svg viewBox="0 0 920 387" role="img" aria-labelledby="ai-org-svg-title ai-org-svg-desc">
+      <title id="ai-org-svg-title">Organisation cible des conversations</title>
+      <desc id="ai-org-svg-desc">Project Management coordonne les dix conversations spécialisées et transversales. Le tableau détaille leurs responsabilités.</desc>
+      <defs><marker id="ai-org-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+<path class="svg-line" d="M460 72 V348"/>
+<path class="svg-line" d="M460 120 H411" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="33" y="98" width="377" height="44" rx="10"/>
+<text class="svg-label" x="221.5" y="125"><tspan x="221.5" dy="0">01 · Business Analysis &amp; User Flows</tspan></text>
+<path class="svg-line" d="M460 177 H411" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="33" y="155" width="377" height="44" rx="10"/>
+<text class="svg-label" x="221.5" y="182"><tspan x="221.5" dy="0">02 · Database Engineering</tspan></text>
+<path class="svg-line" d="M460 234 H411" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="33" y="212" width="377" height="44" rx="10"/>
+<text class="svg-label" x="221.5" y="239"><tspan x="221.5" dy="0">03 · Backend &amp; API Engineering</tspan></text>
+<path class="svg-line" d="M460 291 H411" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="33" y="269" width="377" height="44" rx="10"/>
+<text class="svg-label" x="221.5" y="296"><tspan x="221.5" dy="0">04 · AI Integration</tspan></text>
+<path class="svg-line" d="M460 348 H411" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="33" y="326" width="377" height="44" rx="10"/>
+<text class="svg-label" x="221.5" y="353"><tspan x="221.5" dy="0">05 · UI/UX Design</tspan></text>
+<path class="svg-line" d="M460 120 H509" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="510" y="98" width="377" height="44" rx="10"/>
+<text class="svg-label" x="698.5" y="125"><tspan x="698.5" dy="0">06 · Frontend Engineering</tspan></text>
+<path class="svg-line" d="M460 177 H509" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="510" y="155" width="377" height="44" rx="10"/>
+<text class="svg-label" x="698.5" y="182"><tspan x="698.5" dy="0">07 · QA &amp; Cybersecurity</tspan></text>
+<path class="svg-line" d="M460 234 H509" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="510" y="212" width="377" height="44" rx="10"/>
+<text class="svg-label" x="698.5" y="239"><tspan x="698.5" dy="0">08 · Dev Environment, Git &amp; Deployment</tspan></text>
+<path class="svg-line" d="M460 291 H509" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="510" y="269" width="377" height="44" rx="10"/>
+<text class="svg-label" x="698.5" y="296"><tspan x="698.5" dy="0">09 · Debug &amp; Learning</tspan></text>
+<path class="svg-line" d="M460 348 H509" marker-end="url(#ai-org-svg-arrow)"/>
+<rect class="svg-box" x="510" y="326" width="377" height="44" rx="10"/>
+<text class="svg-label" x="698.5" y="353"><tspan x="698.5" dy="0">10 · AI Workspace Architect</tspan></text>
+<rect class="svg-box ai-svg-main" x="310" y="16" width="300" height="56" rx="10"/>
+<text class="svg-label" x="460" y="49"><tspan x="460" dy="0">00 · Project Management</tspan></text>
+    </svg>
+  </div>
+  <figcaption>Les trois conversations initialisées sont 00, 01 et 10. Les huit autres font partie de l’organisation cible.</figcaption>
+</figure>
+  <div class="table-scroll ai-roles" tabindex="0" role="region" aria-label="Responsabilités, sprints et limites">
+    <table>
+      <caption>Conversations et domaines d’intervention</caption>
+      <thead><tr><th scope="col">Conversation</th><th scope="col">Responsabilité</th><th scope="col">Sprints</th><th scope="col">Limite</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">00 — Project Management <span class="badge badge-ok">Initialisée</span></th><td>Sélection des tâches, dépendances, arbitrage, validation et suivi</td><td>Tous</td><td>Déléguer les travaux spécialisés ; ne pas déclarer DONE sans preuves</td></tr>
+        <tr><th scope="row">01 — Business Analysis &amp; User Flows <span class="badge badge-ok">Initialisée</span></th><td>Exigences, règles métier, User Stories, parcours et critères d&#x27;acceptation</td><td>S00–S01</td><td>Pas de choix d&#x27;architecture ou d&#x27;implémentation autonome</td></tr>
+        <tr><th scope="row">02 — Database Engineering <span class="badge badge-neutral">Prévue</span></th><td>MCD, MLD, MPD, PostgreSQL, intégrité des données</td><td>S02</td><td>Ne pas modifier le modèle validé ou inventer des règles métier</td></tr>
+        <tr><th scope="row">03 — Backend &amp; API Engineering <span class="badge badge-neutral">Prévue</span></th><td>API REST, Fastify, MVC, JWT, Zod, accès aux données</td><td>S03–S05</td><td>Respecter le modèle, les règles métier et les décisions IA</td></tr>
+        <tr><th scope="row">04 — AI Integration <span class="badge badge-neutral">Prévue</span></th><td>Fournisseur LLM, classification, urgence, copilote, validation des sorties et résilience</td><td>S06</td><td>Pas d&#x27;envoi automatique ; pas de données personnelles non filtrées</td></tr>
+        <tr><th scope="row">05 — UI/UX Design <span class="badge badge-neutral">Prévue</span></th><td>Parcours visuels, maquettes, ergonomie, accessibilité et états d&#x27;écran</td><td>S07</td><td>Pas d&#x27;implémentation React ni de fonctionnalités non validées</td></tr>
+        <tr><th scope="row">06 — Frontend Engineering <span class="badge badge-neutral">Prévue</span></th><td>React, TanStack Query, composants et intégration API</td><td>S08</td><td>Ne pas changer seul les contrats API ou contourner les autorisations</td></tr>
+        <tr><th scope="row">07 — QA &amp; Cybersecurity <span class="badge badge-neutral">Prévue</span></th><td>Tests, Postman, sécurité, revue de code indépendante</td><td>Tous, surtout S09</td><td>Pas de refactorisation non autorisée ni de résultats inventés</td></tr>
+        <tr><th scope="row">08 — Dev Environment, Git &amp; Deployment <span class="badge badge-neutral">Prévue</span></th><td>Git, LazyGit, GitHub CLI, Codex, environnement et hébergement</td><td>Tous, surtout S10</td><td>Pas de Docker, ni de modification distante non autorisée</td></tr>
+        <tr><th scope="row">09 — Debug &amp; Learning <span class="badge badge-neutral">Prévue</span></th><td>Diagnostic ciblé, explication des erreurs et apprentissage</td><td>Tous</td><td>Ne pas reprendre la propriété d&#x27;une tâche ni changer l&#x27;architecture</td></tr>
+        <tr><th scope="row">10 — AI Workspace Architect <span class="badge badge-ok">Initialisée</span></th><td>Organisation des assistants, prompts, transferts et optimisation du contexte</td><td>Transversal</td><td>Ne pas développer, attribuer ou valider les tâches</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ia-workflow">Workflow de collaboration</h3>
+<figure class="diagram ai-diagram">
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Workflow de collaboration">
+    <svg viewBox="0 0 920 462" role="img" aria-labelledby="ai-workflow-svg-title ai-workflow-svg-desc">
+      <title id="ai-workflow-svg-title">Workflow de collaboration</title>
+      <desc id="ai-workflow-svg-desc">De GitHub Projects au Task Brief, à l’étudiant, à la revue et au Handoff Report. Project Management arbitre les corrections ou la validation. Une écriture autorisée dans GitHub déclenche ensuite la synchronisation.</desc>
+      <defs><marker id="ai-workflow-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+<path class="svg-line" d="M212 46 H243" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M437 46 H468" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M662 46 H693" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M791 72 V113" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M695 140 H663" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M470 140 H438" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M245 140 H213" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M116 166 V214" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M212 241 H243" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M437 241 H468" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line" d="M662 241 H693" marker-end="url(#ai-workflow-svg-arrow)"/>
+<path class="svg-line ai-svg-dashed" d="M116 267 V318 H903 V140 H889" marker-end="url(#ai-workflow-svg-arrow)"/>
+<text class="ai-svg-note" x="163" y="198">Arbitrage</text>
+<text class="ai-svg-note" x="505" y="308">Corrections → reprise par l’étudiant puis nouvelle revue</text>
+<rect class="svg-box ai-svg-main" x="20" y="20" width="192" height="52" rx="10"/>
+<text class="svg-label" x="116" y="51"><tspan x="116" dy="0">GitHub Projects</tspan></text>
+<rect class="svg-box" x="245" y="20" width="192" height="52" rx="10"/>
+<text class="svg-label" x="341" y="42"><tspan x="341" dy="0">Project Management</tspan><tspan x="341" dy="18">Vérifier les dépendances</tspan></text>
+<rect class="svg-box" x="470" y="20" width="192" height="52" rx="10"/>
+<text class="svg-label" x="566" y="51"><tspan x="566" dy="0">Task Brief</tspan></text>
+<rect class="svg-box" x="695" y="20" width="192" height="52" rx="10"/>
+<text class="svg-label" x="791" y="51"><tspan x="791" dy="0">Assistant spécialisé</tspan></text>
+<rect class="svg-box" x="695" y="114" width="192" height="52" rx="10"/>
+<text class="svg-label" x="791" y="145"><tspan x="791" dy="0">Étudiant</tspan></text>
+<rect class="svg-box" x="470" y="114" width="192" height="52" rx="10"/>
+<text class="svg-label" x="566" y="145"><tspan x="566" dy="0">Revue et tests</tspan></text>
+<rect class="svg-box" x="245" y="114" width="192" height="52" rx="10"/>
+<text class="svg-label" x="341" y="145"><tspan x="341" dy="0">Handoff Report</tspan></text>
+<rect class="svg-box" x="20" y="114" width="192" height="52" rx="10"/>
+<text class="svg-label" x="116" y="145"><tspan x="116" dy="0">Project Management</tspan></text>
+<rect class="svg-box ai-svg-main" x="20" y="215" width="192" height="52" rx="10"/>
+<text class="svg-label" x="116" y="246"><tspan x="116" dy="0">Validation ?</tspan></text>
+<rect class="svg-box" x="245" y="215" width="192" height="52" rx="10"/>
+<text class="svg-label" x="341" y="237"><tspan x="341" dy="0">GitHub</tspan><tspan x="341" dy="18">Si autorisé</tspan></text>
+<rect class="svg-box" x="470" y="215" width="192" height="52" rx="10"/>
+<text class="svg-label" x="566" y="237"><tspan x="566" dy="0">Documentation locale</tspan><tspan x="566" dy="18">Rafraîchir le relevé</tspan></text>
+<rect class="svg-box" x="695" y="215" width="192" height="52" rx="10"/>
+<text class="svg-label" x="791" y="237"><tspan x="791" dy="0">Copies ChatGPT</tspan><tspan x="791" dy="18">Si le contexte le justifie</tspan></text>
+<text class="ai-svg-note" x="460" y="362">Appuis facultatifs pendant la réalisation ou les vérifications</text>
+<rect class="svg-box ai-svg-dashed" x="103" y="374" width="210" height="56" rx="10"/>
+<text class="svg-label" x="208" y="398"><tspan x="208" dy="0">Codex</tspan><tspan x="208" dy="18">Sur autorisation</tspan></text>
+<rect class="svg-box ai-svg-dashed" x="355" y="374" width="210" height="56" rx="10"/>
+<text class="svg-label" x="460" y="398"><tspan x="460" dy="0">Debug &amp; Learning</tspan><tspan x="460" dy="18">Diagnostic et apprentissage</tspan></text>
+<rect class="svg-box ai-svg-dashed" x="607" y="374" width="210" height="56" rx="10"/>
+<text class="svg-label" x="712" y="398"><tspan x="712" dy="0">QA &amp; Cybersecurity</tspan><tspan x="712" dy="18">Revue ciblée</tspan></text>
+    </svg>
+  </div>
+  <figcaption>Une validation technique et un changement GitHub sont deux événements distincts. Le Handoff Report consigne les preuves de chacun.</figcaption>
+</figure>
+  <ol class="workflow">
+    <li>Project Management consulte GitHub Projects et vérifie les dépendances dans GitHub Issues avant l’attribution.</li>
+    <li>Le Task Brief précise la tâche et son assistant responsable. L’étudiant réalise le travail avec des appuis ciblés si nécessaire.</li>
+    <li>La revue et les tests alimentent le Handoff Report. Une correction revient dans le circuit de réalisation et de revue.</li>
+    <li>Après validation et autorisation, mettre à jour GitHub, vérifier le résultat, puis rafraîchir le relevé local. Actualiser les copies du projet ChatGPT si le contexte partagé le justifie.</li>
+  </ol>
+
+  <h3 id="ia-cycle">Cycle de vie d’une tâche</h3>
+  <p>Transitions validées dans l’organisation IA v1.1. Le passage à <code>DONE</code> exige une validation et un statut vérifié dans GitHub.</p>
+<figure class="diagram ai-diagram">
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Cycle de vie d’une tâche de projet">
+    <svg viewBox="0 0 920 351" role="img" aria-labelledby="ai-cycle-svg-title ai-cycle-svg-desc">
+      <title id="ai-cycle-svg-title">Cycle de vie d’une tâche de projet</title>
+      <desc id="ai-cycle-svg-desc">TODO, IN PROGRESS, IN REVIEW et DONE forment le parcours nominal. La revue peut demander des corrections. Une tâche en cours ou en revue peut être bloquée, puis reprendre au statut antérieur. Une réouverture après DONE exige les deux validations.</desc>
+      <defs><marker id="ai-cycle-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+<path class="svg-line" d="M192 51 H249" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line" d="M437 51 H494" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line" d="M682 51 H729" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line ai-svg-dashed" d="M565 78 V119 H374 V79" marker-end="url(#ai-cycle-svg-arrow)"/>
+<text class="ai-svg-note" x="471" y="110">Corrections</text>
+<path class="svg-line" d="M280 78 V192 H365 V227" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line" d="M528 78 V192 H472 V227" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line ai-svg-dashed" d="M391 228 V174 H306 V79" marker-end="url(#ai-cycle-svg-arrow)"/>
+<path class="svg-line ai-svg-dashed" d="M445 228 V174 H610 V79" marker-end="url(#ai-cycle-svg-arrow)"/>
+<text class="ai-svg-note" x="196" y="190">Blocage</text>
+<text class="ai-svg-note" x="596" y="213">Reprise selon le travail restant</text>
+<path class="svg-line ai-svg-dashed" d="M864 78 V227" marker-end="url(#ai-cycle-svg-arrow)"/>
+<text class="ai-svg-note" x="776" y="173">Après double validation</text>
+<rect class="svg-box" x="18" y="24" width="174" height="54" rx="10"/>
+<text class="svg-label" x="105" y="56"><tspan x="105" dy="0">TODO</tspan></text>
+<rect class="svg-box" x="250" y="24" width="187" height="54" rx="10"/>
+<text class="svg-label" x="343.5" y="56"><tspan x="343.5" dy="0">IN PROGRESS</tspan></text>
+<rect class="svg-box" x="495" y="24" width="187" height="54" rx="10"/>
+<text class="svg-label" x="588.5" y="56"><tspan x="588.5" dy="0">IN REVIEW</tspan></text>
+<rect class="svg-box ai-svg-main" x="730" y="24" width="156" height="54" rx="10"/>
+<text class="svg-label" x="808" y="56"><tspan x="808" dy="0">DONE</tspan></text>
+<rect class="svg-box ai-svg-main" x="330" y="228" width="177" height="56" rx="10"/>
+<text class="svg-label" x="418.5" y="261"><tspan x="418.5" dy="0">BLOCKED</tspan></text>
+<rect class="svg-box ai-svg-dashed" x="663" y="228" width="223" height="56" rx="10"/>
+<text class="svg-label" x="774.5" y="252"><tspan x="774.5" dy="0">Réouverture exceptionnelle</tspan><tspan x="774.5" dy="18">Retour en IN PROGRESS</tspan></text>
+<text class="ai-svg-note" x="420" y="312">Conserver le motif du blocage et le statut précédent</text>
+    </svg>
+  </div>
+  <figcaption>La réouverture exige l’accord de Project Management et de l’étudiant. Les cinq statuts représentés sont ceux du projet GitHub.</figcaption>
+</figure>
+  <ul class="workflow">
+    <li>Parcours nominal · <code>TODO</code> → <code>IN PROGRESS</code> → <code>IN REVIEW</code> → <code>DONE</code>.</li>
+    <li>Corrections · revenir de <code>IN REVIEW</code> à <code>IN PROGRESS</code> puis soumettre une nouvelle revue.</li>
+    <li>Blocage · consigner le motif et le statut précédent. Après résolution, reprendre en <code>IN PROGRESS</code> ou <code>IN REVIEW</code> selon le travail restant.</li>
+    <li>Réouverture exceptionnelle · revenir de <code>DONE</code> à <code>IN PROGRESS</code> après validation de Project Management et de l’étudiant. Réévaluer les dépendances affectées.</li>
+  </ul>
+
+  <h3 id="ia-decisions">Gestion des décisions</h3>
+<figure class="diagram ai-diagram">
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Arbitrage d’une décision">
+    <svg viewBox="0 0 920 233" role="img" aria-labelledby="ai-decision-svg-title ai-decision-svg-desc">
+      <title id="ai-decision-svg-title">Arbitrage d’une décision</title>
+      <desc id="ai-decision-svg-desc">Le Decision Record expose les options. Project Management et l’étudiant arbitrent. Une proposition en attente reste identifiée. Une décision acceptée est consignée dans le Markdown de référence et répercutée dans le handbook.</desc>
+      <defs><marker id="ai-decision-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+<path class="svg-line" d="M228 67 H319" marker-end="url(#ai-decision-svg-arrow)"/>
+<path class="svg-line" d="M551 67 H642" marker-end="url(#ai-decision-svg-arrow)"/>
+<path class="svg-line ai-svg-dashed" d="M436 96 V137" marker-end="url(#ai-decision-svg-arrow)"/>
+<text class="ai-svg-note" x="589" y="55">Acceptée</text>
+<rect class="svg-box" x="24" y="39" width="204" height="56" rx="10"/>
+<text class="svg-label" x="126" y="72"><tspan x="126" dy="0">Decision Record</tspan></text>
+<rect class="svg-box ai-svg-main" x="320" y="39" width="231" height="56" rx="10"/>
+<text class="svg-label" x="435.5" y="63"><tspan x="435.5" dy="0">Arbitrage</tspan><tspan x="435.5" dy="18">Project Management + étudiant</tspan></text>
+<rect class="svg-box" x="643" y="39" width="252" height="56" rx="10"/>
+<text class="svg-label" x="769" y="63"><tspan x="769" dy="0">Décision consignée</tspan><tspan x="769" dy="18">Markdown de référence</tspan></text>
+<rect class="svg-box ai-svg-dashed" x="320" y="138" width="231" height="55" rx="10"/>
+<text class="svg-label" x="435.5" y="161.5"><tspan x="435.5" dy="0">En attente</tspan><tspan x="435.5" dy="18">Proposition identifiée</tspan></text>
+    </svg>
+  </div>
+  <figcaption>Le handbook reflète la décision et sa référence une fois le document Markdown actualisé.</figcaption>
+</figure>
+  <p>Préparer un Decision Record avec les options et impacts. Après arbitrage par Project Management et l’étudiant, consigner la décision acceptée dans <a href="DECISIONS.md">DECISIONS.md</a> ou la spécification concernée. Les propositions en attente conservent leur statut.</p>
+
+  <h3 id="ia-contexte">Gestion du contexte</h3>
+  <p>Les quatre niveaux de contexte de la version 1.1 définissent les informations à transmettre.</p>
+  <dl class="ai-context-levels">
+    <div class="card"><dt>Global</dt><dd>Instructions permanentes, stack, rôles, exigences, sécurité, pédagogie</dd></div>
+    <div class="card"><dt>Spécialisé</dt><dd>Mission, responsabilités, limites et références du spécialiste</dd></div>
+    <div class="card"><dt>Tâche</dt><dd>Task Brief, issue actuelle, décisions applicables, critères et dépendances</dd></div>
+    <div class="card"><dt>Travail</dt><dd>Extraits de code, erreurs, logs et résultats utiles au problème actuel</dd></div>
+  </dl>
+  <h4>Formats de communication</h4>
+  <p>Les cinq modèles de la version 1.1 incluent les métadonnées communes CHG-02. Renseigner les champs pertinents, signaler les éléments non vérifiés et utiliser <code>N/A</code> lorsqu’un champ est sans objet.</p>
+  <details class="accordion" id="ia-task-brief" data-search-block>
+    <summary>Task Brief</summary>
+    <p>Attribuer une tâche après vérification de ses dépendances.</p>
+    <pre class="ai-template" id="modele-task-brief"># TASK BRIEF
+- Task ID / GitHub Issue / Sprint :
+- Assistant responsable :
+- Statut et date de vérification :
+- Objectif :
+- Dépendances et prérequis :
+- Décisions applicables / références :
+- Instructions, contraintes et hors périmètre :
+- Livrable :
+- Critères d&#x27;acceptation :
+- Tests nécessaires :
+
+## Métadonnées communes (CHG-02)
+- Branche Git / commit ou version :
+- État du working tree (propre, modifié, non vérifié, N/A) :
+- Sources consultées / versions :
+- Date de vérification :
+- Documentation actualisée :
+- Synchronisations restantes :</pre>
+    <button class="js-control ai-copy" type="button" data-copy-target="modele-task-brief" data-copy-label="Task Brief">Copier le modèle Task Brief</button>
+  </details>
+  <details class="accordion" id="ia-handoff-report" data-search-block>
+    <summary>Handoff Report</summary>
+    <p>Rendre compte du travail, des tests et des actions restant à autoriser.</p>
+    <pre class="ai-template" id="modele-handoff-report"># HANDOFF REPORT
+- Task ID / Issue / Assistant / Date :
+- Travail réalisé et livrables :
+- Fichiers modifiés :
+- Critères d&#x27;acceptation : résultat et preuve pour chacun
+- Tests réellement exécutés et résultats :
+- Tests non exécutés :
+- Décisions appliquées / nouvelles propositions :
+- Blocages et risques :
+- Validation technique : validée / à corriger / non vérifiée
+- Statut proposé :
+- Statut GitHub réellement constaté / mise à jour en attente :
+- Prochaine action :
+
+## Métadonnées communes (CHG-02)
+- Branche Git / commit ou version :
+- État du working tree (propre, modifié, non vérifié, N/A) :
+- Sources consultées / versions :
+- Date de vérification :
+- Documentation actualisée :
+- Synchronisations restantes :</pre>
+    <button class="js-control ai-copy" type="button" data-copy-target="modele-handoff-report" data-copy-label="Handoff Report">Copier le modèle Handoff Report</button>
+  </details>
+  <details class="accordion" id="ia-progress-snapshot" data-search-block>
+    <summary>Progress Snapshot</summary>
+    <p>Reprendre une tâche sur une autre session ou un autre ordinateur.</p>
+    <pre class="ai-template" id="modele-progress-snapshot"># PROGRESS SNAPSHOT
+- Conversation / Date / Sprint / Task ID :
+- Version ou commit si connu :
+- Terminé / En cours / Restant :
+- Décisions et références indispensables :
+- Approche retenue :
+- Derniers tests et problèmes connus :
+- Point exact de reprise / prochaine action :
+
+## Métadonnées communes (CHG-02)
+- Branche Git / commit ou version :
+- État du working tree (propre, modifié, non vérifié, N/A) :
+- Sources consultées / versions :
+- Date de vérification :
+- Documentation actualisée :
+- Synchronisations restantes :</pre>
+    <button class="js-control ai-copy" type="button" data-copy-target="modele-progress-snapshot" data-copy-label="Progress Snapshot">Copier le modèle Progress Snapshot</button>
+  </details>
+  <details class="accordion" id="ia-decision-record" data-search-block>
+    <summary>Decision Record</summary>
+    <p>Soumettre un choix puis tracer son arbitrage.</p>
+    <pre class="ai-template" id="modele-decision-record"># DECISION RECORD
+- Decision ID / Date / Auteur :
+- Tâches concernées :
+- Statut : PROPOSED / ACCEPTED / REJECTED / SUPERSEDED
+- Contexte et problème :
+- Options étudiées :
+- Solution proposée ou retenue :
+- Justification, conséquences et contraintes :
+- Validation obtenue :
+- Documents à actualiser / décision remplacée :
+
+## Métadonnées communes (CHG-02)
+- Branche Git / commit ou version :
+- État du working tree (propre, modifié, non vérifié, N/A) :
+- Sources consultées / versions :
+- Date de vérification :
+- Documentation actualisée :
+- Synchronisations restantes :</pre>
+    <button class="js-control ai-copy" type="button" data-copy-target="modele-decision-record" data-copy-label="Decision Record">Copier le modèle Decision Record</button>
+  </details>
+  <details class="accordion" id="ia-bug-report" data-search-block>
+    <summary>Bug Report</summary>
+    <p>Documenter une anomalie et les vérifications réalisées.</p>
+    <pre class="ai-template" id="modele-bug-report"># BUG REPORT
+- Task ID / Environnement / Version ou commit :
+- Fichiers concernés :
+- Comportement attendu / observé :
+- Message d&#x27;erreur exact :
+- Étapes de reproduction :
+- Extrait de code pertinent :
+- Hypothèses et solutions déjà essayées :
+- Correction proposée :
+- Test de reproduction et résultat :
+- Résolu : OUI / NON / NON VÉRIFIÉ
+
+## Métadonnées communes (CHG-02)
+- Branche Git / commit ou version :
+- État du working tree (propre, modifié, non vérifié, N/A) :
+- Sources consultées / versions :
+- Date de vérification :
+- Documentation actualisée :
+- Synchronisations restantes :</pre>
+    <button class="js-control ai-copy" type="button" data-copy-target="modele-bug-report" data-copy-label="Bug Report">Copier le modèle Bug Report</button>
+  </details>
+  <h4>Sources de référence</h4>
+  <dl class="sprint-meta ai-sources">
+    <dt>GitHub Projects</dt><dd>Statuts, priorités et avancement.</dd>
+    <dt>GitHub Issues</dt><dd>Tâches, dépendances et historique de suivi.</dd>
+    <dt>Documents Markdown</dt><dd>Exigences, spécifications et décisions.</dd>
+    <dt><a href="PROJECT_STATE.md">PROJECT_STATE.md</a></dt><dd>Résumé de l’état et procédure de rafraîchissement.</dd>
+    <dt><a href="AI_WORKSPACE.md">AI_WORKSPACE.md</a></dt><dd>Organisation de la collaboration IA.</dd>
+    <dt>index.html</dt><dd>Représentation visuelle des sources.</dd>
+    <dt><a href="../AGENTS.md">AGENTS.md</a></dt><dd>Instructions de travail pour Codex.</dd>
+  </dl>
+  <p>Après un changement du suivi GitHub, utiliser <code>node docs/refresh-github-project.cjs</code> selon la <a href="PROJECT_STATE.md#rafraîchir-la-documentation">procédure locale</a>. Reporter les évolutions validées dans le Markdown concerné. Si le contexte partagé a changé, actualiser manuellement les copies pertinentes dans le projet ChatGPT et relever les synchronisations restantes.</p>
+
+  <h3 id="ia-deux-ordinateurs">Collaboration entre deux ordinateurs</h3>
+  <ol class="workflow">
+    <li>Sur le premier ordinateur, relever la branche, le commit, le résultat de <code>git status --short --branch</code> et l’issue. Préparer un Progress Snapshot pour les travaux en cours ou bloqués.</li>
+    <li>Sur l’autre ordinateur, retrouver la branche et le commit de référence, lire les documents versionnés et l’issue, puis comparer le suivi GitHub et le snapshot éventuel.</li>
+    <li>Si le working tree était <code>DIRTY</code>, récupérer les changements par un transfert approuvé. Un commit ou un push requiert une autorisation.</li>
+    <li>Reprendre au dernier point vérifié avec le dépôt, l’issue et le snapshot éventuel. Cette procédure fonctionne sans historique local Codex.</li>
+  </ol>
 </section>
     <footer><span>SmartSupport · TechSolutions France</span><a href="#apercu">Retour à la vue d’ensemble ↑</a></footer>
   </main>

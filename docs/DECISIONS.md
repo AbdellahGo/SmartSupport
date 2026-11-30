@@ -18,7 +18,9 @@ Les cardinalités acceptées figurent au MCD. Le ticket peut exister sans techni
 
 **Validée par l’étudiant**
 
-React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus. Accord du professeur sur Fastify à confirmer.
+React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus.
+
+Le 30 novembre 2026, l’étudiant a confirmé que le choix du framework est libre dans le cadre scolaire et que Fastify est accepté.
 
 ## DEC-004 — Contrôle humain de l’envoi
 
@@ -42,7 +44,7 @@ Historique et échange de messages, recherche avancée, statistiques, base JSON/
 
 **À confirmer**
 
-JavaScript ou TypeScript, bibliothèque de routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM, hébergement et acceptation de Fastify par le professeur.
+JavaScript ou TypeScript, bibliothèque de routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM et hébergement.
 
 ## DEC-008 — Contrat REST et MLD
 
