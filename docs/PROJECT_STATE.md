@@ -6,11 +6,12 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 | --- | --- | --- |
 | Sprint S00 au cadrage | En cours | Brief |
 | Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
+| Cahier des charges | Validé techniquement par Project Management le 3 décembre 2026 et intégré en local. | [Cahier des charges consolidé](REQUIREMENTS.md) |
 | Rôles CLIENT et TECHNICIAN | Validés | Brief |
 | Stack principale | Validée. Fastify est accepté dans le cadre scolaire, où le choix du framework est libre. | Confirmation de l’étudiant, 30 novembre 2026 |
 | Corrections de cardinalités | Acceptées | Brief |
 | Table CATEGORIE | Validée | Brief |
-| Règles métier détaillées | À définir | Brief |
+| Règles métier | Cadrage approuvé. Les détails restants sont répartis entre les questions Q01 à Q11. | [Cahier des charges](REQUIREMENTS.md) |
 | MCD définitif | À finaliser | Brief |
 | S01 à S10 | À faire lors du cadrage initial | Brief |
 | Développement applicatif au 26 novembre 2026 | Non commencé | Brief et inspection locale |
@@ -19,8 +20,8 @@ Le handbook décrit le cadrage et rassemble les propositions de conception. Les 
 
 ## Points à traiter
 
-- Consulter `SmartSupport.pdf` et `data base end project instraction.pdf` dès qu’ils sont disponibles pour vérifier les exigences du sujet officiel. Le brief prévaut sur les anciennes propositions de conception.
-- Arbitrer les règles métier ouvertes en S01 et finaliser les modèles Merise en S02.
+- Préparer l’attribution de S00-T03 après la clôture officielle de S00-T02. La formalisation des choix approuvés dans le journal des décisions relève de S00-T03.
+- Traiter les onze questions ouvertes pendant les sprints concernés et finaliser les modèles Merise en S02.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
 
@@ -33,9 +34,15 @@ L’étudiant a accepté l’[organisation de la collaboration IA v1.1](AI_WORKS
 - **Besoin et rôle de l’IA** · Le support de TechSolutions France reçoit de nombreuses demandes, trie les tickets manuellement et répète certaines réponses. Le brief prévoit un suivi pour le client et un traitement par le technicien, assisté par l’IA pour le classement, la priorité et les brouillons. Le technicien garde la validation et l’envoi des réponses.
 - **Livrable et preuves de revue** · Le contexte, les deux rôles et les fonctions retenues ont été retrouvés dans le handbook et rapprochés du brief, du backlog et des critères de [l’issue #1](https://github.com/AbdellahGo/SmartSupport/issues/1). Les vérifications sont documentaires. Aucun test applicatif n’a été exécuté.
 
-**GitHub observé le 30 novembre 2026** · L’issue #1 est fermée avec le motif `completed`. Sa première case est cochée et la seconde reste à cocher. Dans le Project #5, S00-T01 est encore en `IN REVIEW`. La consignation de la revue dans l’issue et la mise à jour du Project attendent l’autorisation de l’étudiant.
+**GitHub vérifié le 3 décembre 2026** · L’issue #1 est fermée avec le motif `completed`, ses deux critères sont cochés et S00-T01 est en `DONE` dans Project #5.
 
-S00-T02 est ouverte en `TODO`. Sa seule dépendance GitHub est l’issue #1. Le Task Brief de Project Management demande que S00-T01 soit en `DONE` et que les deux PDF soient accessibles dans le projet ChatGPT avant le démarrage. Les PDF sont signalés dans ces sources, mais leur accès n’a pas été vérifié ici.
+## Revue documentaire S00-T02
+
+**Validation technique ACCEPTED — 3 décembre 2026.** Project Management a validé le [cahier des charges v1.0](REQUIREMENTS.md) et le [rapport de remise](HANDOFF_S00-T02.md), sans correction bloquante. La revue a confirmé la couverture documentaire du sujet officiel et la compatibilité des règles avec les cardinalités validées. Les choix U1–U3 ont été approuvés par l’étudiant. Le rapport atteste la relecture dans ChatGPT de `SmartSupport.pdf` (p. 1–2) et de `data base end project instraction.pdf` (p. 1). Aucun PDF n’a été trouvé lors du contrôle de l’arborescence locale le 3 décembre.
+
+Le contrôle local confirme 87 exigences à identifiants uniques, dont 43 EF, 19 ET et 25 ES. La matrice compte 17 entrées obligatoires officielles, 69 compléments incluant les reports et 1 bonus, avec six champs renseignés par entrée et onze questions ouvertes. Les vérifications sont documentaires.
+
+**GitHub vérifié le 3 décembre 2026** · L’issue #2 est ouverte, ses deux critères sont cochés et le Project #5 l’affiche en `IN PROGRESS`. Sa dépendance #1 est satisfaite. La clôture et le passage officiel à `DONE` attendent l’autorisation. S00-T03, prochaine tâche prévue, est ouverte en `TODO`.
 
 ## Suivi GitHub
 

@@ -46,34 +46,54 @@
         <article class="card" id="github-progress"><p class="card-label">Tâches terminées</p><h2>1 / 31</h2><progress value="1" max="31" aria-label="1 tâche(s) terminée(s) sur 31">1 sur 31</progress></article>
         <article class="card"><p class="card-label">Suivi du projet</p><h2>GitHub Projects</h2><p class="small"><a href="https://github.com/users/AbdellahGo/projects/5">Ouvrir le projet privé</a></p></article>
       </div>
-      <div class="callout"><strong>Cadrage au 30 novembre 2026</strong><p>Les deux rôles, les corrections de cardinalités et la table CATEGORIE sont validés. L’étudiant a confirmé l’acceptation de Fastify dans le cadre scolaire et approuvé l’organisation IA v1.1. Les règles métier détaillées restent à définir et le MCD définitif à finaliser.</p><p>Les deux PDF du sujet sont absents de l’espace de travail. Les exigences ci-dessous proviennent du brief. Leur concordance avec le sujet officiel reste à vérifier dans le cadre de S00-T02.</p>
-      <div class="file-links"><a href="PROJECT_STATE.md">État du projet</a><a href="BACKLOG.md">Backlog Markdown</a><a href="DECISIONS.md">Journal des décisions</a></div></div>
+      <div class="callout"><strong>Cadrage au 3 décembre 2026</strong><p>Project Management a validé le cahier des charges v1.0 de S00-T02. Les deux PDF ont été relus dans ChatGPT selon le rapport de remise. Le modèle de données définitif et les questions ouvertes seront traités dans les sprints concernés.</p>
+      <div class="file-links"><a href="REQUIREMENTS.md">Cahier des charges consolidé</a><a href="PROJECT_STATE.md">État du projet</a><a href="BACKLOG.md">Backlog Markdown</a><a href="DECISIONS.md">Journal des décisions</a></div></div>
     </section>
 <section class="chapter" id="exigences" aria-labelledby="h-exigences">
 <h2 id="h-exigences">Périmètre et rôles</h2>
 
 <p>TechSolutions France est une entreprise fictive qui développe des logiciels de gestion pour les PME. Son équipe support reçoit de nombreuses demandes, les classe manuellement et rédige souvent des réponses similaires.</p>
-<div class="legend"><span class="badge badge-info">Exigence du brief</span> <span class="badge badge-proposal">Proposition</span> <span class="badge badge-ok">Décision validée</span> <span class="badge badge-warn">À confirmer</span></div>
-<div class="two-col">
-  <article class="card"><h3>CLIENT</h3><p>Créer un ticket, consulter ses propres tickets, suivre leur statut et lire les réponses envoyées.</p><p><span class="badge badge-proposal">Proposition</span> Échanger des messages si l’option est retenue.</p></article>
-  <article class="card"><h3>TECHNICIAN</h3><p>Consulter et filtrer les tickets par urgence, traiter les demandes, générer puis modifier une ébauche, valider et envoyer la réponse, et clôturer le ticket.</p></article>
+<p><span class="badge badge-ok">Validation PM · ACCEPTED</span> Le <a href="REQUIREMENTS.md">cahier des charges consolidé v1.0</a> contient la matrice complète et les sources. Les choix U1–U3 sont approuvés par l’étudiant. Leur formalisation dans les DEC relève de S00-T03.</p>
+<div class="overview-grid" aria-label="Statistiques du cahier des charges">
+  <article class="card"><p class="card-label">Exigences</p><h3>87</h3><p class="small">43 fonctionnelles (EF), 19 techniques (ET), 25 de sécurité (ES)</p></article>
+  <article class="card"><p class="card-label">Nature des exigences</p><h3>17 obligatoires officielles</h3><p class="small">69 compléments, dont les reports, et 1 bonus</p></article>
+  <article class="card"><p class="card-label">Questions ouvertes</p><h3>11</h3><p class="small"><a href="#questions-ouvertes">Consulter Q01 à Q11</a></p></article>
 </div>
-<p><span class="badge badge-ok">Décision validée</span> L’application compte deux rôles. Le LLM est un service utilisé par le backend.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Fonctionnalités"><table><caption>Fonctionnalités</caption><thead><tr><th scope="col">Niveau</th><th scope="col">Périmètre</th></tr></thead><tbody>
-<tr><td><span class="badge badge-info">Exigence du brief</span></td><td>Créer un ticket avec titre, description et produit. Permettre au client de suivre son statut.</td></tr>
-<tr><td><span class="badge badge-info">Exigence du brief</span></td><td>Classer le ticket et estimer sa priorité automatiquement avec l’IA. Filtrer le tableau de bord technicien par urgence.</td></tr>
-<tr><td><span class="badge badge-info">Exigence du brief</span></td><td>Générer une ébauche. Permettre au technicien de la modifier, de la valider, d’envoyer la réponse puis de clôturer.</td></tr>
-<tr><td><span class="badge badge-proposal">Complément recommandé</span></td><td>Authentification et contrôle d’accès, historique des messages, attribution, recherche et filtres supplémentaires, statistiques, base de connaissances JSON/Markdown.</td></tr>
-<tr><td><span class="badge badge-proposal">Bonus</span></td><td>Protection renforcée contre les injections de prompt.</td></tr>
+<div class="two-col">
+  <article class="card"><h3>CLIENT</h3><p>S’inscrire avec un email unique, un mot de passe et un nom d’entreprise obligatoire. Créer et suivre ses propres tickets. Échanger des messages avec le responsable pendant le traitement.</p></article>
+  <article class="card"><h3>TECHNICIAN</h3><p>Consulter et filtrer les tickets, en prendre plusieurs en charge, les libérer ou les clôturer. Répondre manuellement ou relire une ébauche IA, la modifier si nécessaire et la valider avant envoi.</p></article>
+</div>
+<p>L’application compte deux rôles, CLIENT et TECHNICIAN. Les comptes techniciens et le catalogue produits sont préparés par seed, sans interface d’administration. Seul le backend appelle le LLM.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Périmètre V1 et fonctionnalités reportées"><table><caption>Périmètre de livraison V1</caption><thead><tr><th scope="col">Niveau</th><th scope="col">Périmètre</th></tr></thead><tbody>
+<tr><td><span class="badge badge-info">Socle officiel</span></td><td>Création et suivi des tickets, tri et urgence par IA, tableau de bord technicien par urgence, génération d’ébauche à la demande, validation humaine et clôture.</td></tr>
+<tr><td><span class="badge badge-ok">Compléments retenus</span></td><td>Authentification, prise volontaire et libération, messagerie texte en cours de traitement, historique, filtres, recherche et statistiques simples. Correction ou relance manuelle du tri selon les droits à préciser. Les tickets fermés restent consultables en lecture seule et apparaissent dans l’historique de leur dernier responsable.</td></tr>
+<tr><td><span class="badge badge-neutral">Reportés hors V1</span></td><td>Base de connaissances, profil, vérification email, 2FA, récupération du mot de passe et réouverture.</td></tr>
+<tr><td><span class="badge badge-neutral">Hors socle</span></td><td>Audit complexe, pièces jointes, notifications email et messagerie en temps réel.</td></tr>
+<tr><td><span class="badge badge-proposal">Bonus</span></td><td>Évaluation d’une protection renforcée contre les injections de prompt (ES-024).</td></tr>
 </tbody></table></div>
 <p><strong>Catégories initiales</strong> · Bug, Demande d’information, Facturation.</p>
 <p><strong>Priorités</strong> · <code>FAIBLE</code>, <code>MOYEN</code>, <code>CRITIQUE</code>.</p>
 <p><strong>S00-T01 · Analyse initiale</strong> · Validation documentaire par Project Management le 30 novembre 2026. La <a href="PROJECT_STATE.md#revue-documentaire-s00-t01">preuve de revue</a> est consignée dans l’état du projet.</p>
+<h3 id="questions-ouvertes">Onze questions ouvertes</h3>
+<p>Les responsables de sprint et les références sont repris de la section 10 du cahier des charges.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Questions ouvertes du cahier des charges"><table><caption>Points à préciser</caption><thead><tr><th scope="col">Réf.</th><th scope="col">Question</th><th scope="col">Sprint</th></tr></thead><tbody>
+<tr><th scope="row">Q01</th><td>Autres attributs des comptes, téléphone et modalités sécurisées des seeds.</td><td>S01/S02/S04</td></tr>
+<tr><th scope="row">Q02</th><td>Droits de lecture des techniciens sur les tickets d’autrui, de correction et de relance du tri.</td><td>S01</td></tr>
+<tr><th scope="row">Q03</th><td>Conditions précises de clôture et de libération, maintien du responsable final et concurrence avec un envoi.</td><td>S01/S02</td></tr>
+<tr><th scope="row">Q04</th><td>Demandes d’évolution, visibilité du tri absent, corrections et relances concurrentes, valeurs invalides.</td><td>S01/S06</td></tr>
+<tr><th scope="row">Q05</th><td>Portée des recherches, filtres et statistiques par rôle, compteurs et actualisation des échanges.</td><td>S01/S07/S08</td></tr>
+<tr><th scope="row">Q06</th><td>Routes et contrats API, structure des dossiers, erreurs et configuration des origines.</td><td>S01/S03</td></tr>
+<tr><th scope="row">Q07</th><td>Durées, renouvellement et invalidation JWT, CSRF, informations de session et limites de connexion.</td><td>S03/S04</td></tr>
+<tr><th scope="row">Q08</th><td>Fournisseur et modèle LLM, coût et quotas, détails du timeout, filtrage, validation et cadrage des prompts.</td><td>S06</td></tr>
+<tr><th scope="row">Q09</th><td>Modèles de données définitifs, contraintes SQL et atomicité de l’attribution.</td><td>S02/S05</td></tr>
+<tr><th scope="row">Q10</th><td>Conservation, droits RGPD, suppression légitime distincte de la suppression fonctionnelle et contenu des logs.</td><td>S01/S09</td></tr>
+<tr><th scope="row">Q11</th><td>Hébergement, configuration de HTTPS en production et gestion des secrets.</td><td>S10</td></tr>
+</tbody></table></div>
 </section>
 <section class="chapter" id="sitemap" aria-labelledby="h-sitemap">
 <h2 id="h-sitemap">Pages proposées</h2>
 
-<p><span class="badge badge-proposal">Proposition</span> Les routes seront confirmées pendant S01, User Stories et User Flows.</p>
+<p><span class="badge badge-proposal">Proposition</span> Les routes seront confirmées pendant S01 (Q06), y compris celle de l’inscription publique CLIENT.</p>
 <figure class="diagram">
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="Sitemap proposé">
     <svg viewBox="0 0 820 367" role="img" aria-labelledby="sitemap-svg-title sitemap-svg-desc" xmlns="http://www.w3.org/2000/svg">
@@ -144,7 +164,7 @@
     </svg>
   </div>
 </figure>
-  <p>La catégorie et la priorité peuvent rester vides. Le mode de reprise du tri reste à définir.</p>
+  <p>Le ticket est sauvegardé avant l’appel IA. Si le tri échoue, la catégorie et la priorité peuvent rester vides et le tri manquant est identifiable. Le traitement manuel reste possible. La relance du tri est manuelle, selon les permissions à préciser (Q02, Q04).</p>
 </details>
 <details class="accordion" data-search-block><summary>Consultation des tickets</summary>
   <figure class="diagram">
@@ -163,12 +183,12 @@
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="Attribution d’un ticket">
     <svg viewBox="0 0 750 104" role="img" aria-labelledby="flow5-title flow5-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="flow5-title">Attribution d’un ticket</title>
-      <desc id="flow5-desc">Ouvrir un ticket puis Choisir un technicien puis Enregistrer l’attribution.</desc>
-<defs><marker id="flow5-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Ouvrir un</tspan><tspan x="122" dy="21">ticket</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Choisir un</tspan><tspan x="375" dy="21">technicien</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Enregistrer</tspan><tspan x="628" dy="21">l’attribution</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow5-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow5-arrow)"/>
+      <desc id="flow5-desc">Un technicien consulte un ticket disponible, le prend en charge et le ticket passe en cours si la prise réussit.</desc>
+<defs><marker id="flow5-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Ouvrir un</tspan><tspan x="122" dy="21">ticket</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Prendre en charge</tspan><tspan x="375" dy="21">volontairement</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Enregistrer</tspan><tspan x="628" dy="21">l’attribution</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow5-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow5-arrow)"/>
     </svg>
   </div>
 </figure>
-  <p>Parcours conditionnel. Le responsable de l’attribution, les réaffectations et le traitement des conflits restent à définir.</p>
+  <p>Le technicien s’attribue volontairement un ticket disponible. Une seule prise concurrente peut réussir. Le responsable peut ensuite le libérer en conservant les échanges.</p>
 </details>
 <details class="accordion" data-search-block><summary>Génération d’une réponse</summary>
   <figure class="diagram">
@@ -187,26 +207,38 @@
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="Validation humaine et envoi">
     <svg viewBox="0 0 750 104" role="img" aria-labelledby="flow7-title flow7-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="flow7-title">Validation humaine et envoi</title>
-      <desc id="flow7-desc">Relire et modifier l’ébauche puis Valider et déclencher l’envoi puis Rendre la réponse visible au client.</desc>
-<defs><marker id="flow7-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Relire et modifier</tspan><tspan x="122" dy="21">l’ébauche</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Valider et déclencher</tspan><tspan x="375" dy="21">l’envoi</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Rendre la réponse visible</tspan><tspan x="628" dy="21">au client</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow7-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow7-arrow)"/>
+      <desc id="flow7-desc">Relire l’ébauche et la modifier si nécessaire, valider explicitement, puis envoyer la réponse au client.</desc>
+<defs><marker id="flow7-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Relire l’ébauche</tspan><tspan x="122" dy="21">et ajuster si nécessaire</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Valider et déclencher</tspan><tspan x="375" dy="21">l’envoi</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Rendre la réponse visible</tspan><tspan x="628" dy="21">au client</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow7-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow7-arrow)"/>
     </svg>
   </div>
 </figure>
-  <p>Le technicien choisit le texte final. Le canal et les modalités de notification restent à confirmer.</p>
+  <p>Le responsable relit le texte, le modifie si nécessaire et le valide explicitement avant tout envoi. Les messages sont envoyés dans le ticket pendant le traitement.</p>
 </details>
 <details class="accordion" data-search-block><summary>Clôture d’un ticket</summary>
   <figure class="diagram">
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="Clôture d’un ticket">
     <svg viewBox="0 0 750 104" role="img" aria-labelledby="flow8-title flow8-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="flow8-title">Clôture d’un ticket</title>
-      <desc id="flow8-desc">Ouvrir le ticket à clôturer puis Contrôler la transition puis Enregistrer la clôture.</desc>
-<defs><marker id="flow8-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Ouvrir le ticket</tspan><tspan x="122" dy="21">à clôturer</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Contrôler la</tspan><tspan x="375" dy="21">transition</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Enregistrer</tspan><tspan x="628" dy="21">la clôture</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow8-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow8-arrow)"/>
+      <desc id="flow8-desc">Le responsable ouvre un ticket en cours, confirme la clôture et enregistre le passage à l’état fermé.</desc>
+<defs><marker id="flow8-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="10" y="18" width="224" height="68" rx="12"/><text x="122" y="49" class="svg-label"><tspan x="122" dy="0">Ouvrir le ticket</tspan><tspan x="122" dy="21">à clôturer</tspan></text><rect class="svg-box" x="263" y="18" width="224" height="68" rx="12"/><text x="375" y="49" class="svg-label"><tspan x="375" dy="0">Confirmer</tspan><tspan x="375" dy="21">la clôture</tspan></text><rect class="svg-box" x="516" y="18" width="224" height="68" rx="12"/><text x="628" y="49" class="svg-label"><tspan x="628" dy="0">Enregistrer</tspan><tspan x="628" dy="21">la clôture</tspan></text><path class="svg-line" d="M234 52 H259" marker-end="url(#flow8-arrow)"/><path class="svg-line" d="M487 52 H512" marker-end="url(#flow8-arrow)"/>
     </svg>
   </div>
 </figure>
-  <p>Le technicien clôture le ticket. Les statuts de départ permis, la réouverture et les réponses après clôture restent à arbitrer.</p>
+  <p>Le technicien responsable confirme la clôture depuis <code>EN_COURS</code>. Le dernier responsable est conservé. Le ticket fermé reste en lecture seule et ne peut pas être rouvert en V1.</p>
 </details>
-<div class="callout"><strong>Cycle de vie proposé</strong><p><code>OUVERT</code> → <code>EN_COURS</code> → <code>RESOLU</code> → <code>FERME</code></p><p>Les transitions précises sont à arbitrer avant leur implémentation.</p><button class="js-control" type="button" data-copy="OUVERT → EN_COURS → RESOLU → FERME">Copier le cycle de vie</button></div>
+<div class="callout"><strong>Cycle de vie approuvé pour la V1</strong>
+  <p><code>OUVERT</code> → <code>EN_COURS</code> → <code>FERME</code></p>
+  <p>La libération ramène le ticket de <code>EN_COURS</code> à <code>OUVERT</code>. Elle retire l’attribution et conserve les messages.</p>
+  <button class="js-control" type="button" data-copy="OUVERT → EN_COURS → FERME · Libération : EN_COURS → OUVERT">Copier le cycle de vie</button>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Transitions des tickets"><table><caption>Transitions et conditions</caption><thead><tr><th scope="col">Événement</th><th scope="col">Transition</th><th scope="col">Condition</th></tr></thead><tbody>
+<tr><th scope="row">Création</th><td>→ <code>OUVERT</code></td><td>Client authentifié et produit obligatoire. Le ticket est initialement sans responsable.</td></tr>
+<tr><th scope="row">Attribution</th><td><code>OUVERT</code> → <code>EN_COURS</code></td><td>Prise volontaire par un technicien authentifié. Une seule prise réussit.</td></tr>
+<tr><th scope="row">Libération</th><td><code>EN_COURS</code> → <code>OUVERT</code></td><td>Responsable actuel. Retrait de l’attribution, conservation des échanges.</td></tr>
+<tr><th scope="row">Échange</th><td><code>EN_COURS</code> → <code>EN_COURS</code></td><td>Client propriétaire ou technicien responsable uniquement.</td></tr>
+<tr><th scope="row">Clôture</th><td><code>EN_COURS</code> → <code>FERME</code></td><td>Confirmation du responsable actuel, conservé comme dernier responsable.</td></tr>
+</tbody></table></div>
+<p>En <code>OUVERT</code> et en <code>FERME</code>, seuls les acteurs habilités peuvent lire les messages existants. L’envoi est réservé à <code>EN_COURS</code>. Les détails de concurrence et d’autorisation restent ouverts (Q02, Q03).</p>
 </section>
 <section class="chapter" id="regles" aria-labelledby="h-regles">
 <h2 id="h-regles">Règles métier</h2>
@@ -220,11 +252,11 @@
 <tr><td><code>RG-007</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Le créateur est CLIENT. Un ticket peut être sans technicien assigné. Tout technicien assigné est TECHNICIAN.</td></tr>
 <tr><td><code>RG-008</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>Une ébauche IA doit être relue et validée par un technicien avant envoi.</td></tr>
 <tr><td><code>RG-009</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Chaque message a un auteur et appartient à un ticket. Un ticket peut contenir plusieurs messages.</td></tr>
-<tr><td><code>RG-010</code></td><td><span class="badge badge-proposal">Proposition</span></td><td>Le cycle nominal envisagé est OUVERT → EN_COURS → RESOLU → FERME.</td></tr>
-<tr><td><code>RG-011</code></td><td><span class="badge badge-warn">À arbitrer</span></td><td>Définir les transitions précises, la réouverture et les réponses après clôture.</td></tr>
-<tr><td><code>RG-012</code></td><td><span class="badge badge-warn">À arbitrer</span></td><td>Définir qui crée et gère les comptes et le référentiel des produits.</td></tr>
-<tr><td><code>RG-013</code></td><td><span class="badge badge-warn">À arbitrer</span></td><td>Valider l’attribution, la réaffectation et les droits associés.</td></tr>
-<tr><td><code>RG-014</code></td><td><span class="badge badge-warn">À arbitrer</span></td><td>Valider l’échange de messages par le client et les modalités de notification.</td></tr>
+<tr><td><code>RG-010</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>OUVERT → EN_COURS → FERME. La libération ramène EN_COURS à OUVERT et conserve les échanges.</td></tr>
+<tr><td><code>RG-011</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Clôture confirmée par le responsable. FERME reste en lecture seule, sans réouverture en V1. Précisions en Q03.</td></tr>
+<tr><td><code>RG-012</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Inscription autonome CLIENT avec entreprise obligatoire. Comptes techniciens et produits préparés par seed. Détails en Q01.</td></tr>
+<tr><td><code>RG-013</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Attribution volontaire, un seul responsable par ticket et une seule prise concurrente possible. Droits précis en Q02 et Q03.</td></tr>
+<tr><td><code>RG-014</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Échanges texte en EN_COURS entre le client propriétaire et le technicien responsable. Actualisation à préciser en Q05.</td></tr>
 <tr><td><code>RG-015</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Les catégories sont stockées dans une table dédiée et les mots de passe sont hachés.</td></tr>
 </tbody></table></div>
 </section>
@@ -237,7 +269,7 @@
     <svg viewBox="0 0 960 586" role="img" aria-labelledby="merise-title merise-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="merise-title">MCD Merise de SmartSupport</title>
       <desc id="merise-desc">Cinq entités reliées par six associations munies de cardinalités. Un tableau équivalent suit le diagramme.</desc>
-<path class="svg-line" d="M217 82 H286 M398 82 H440 M217 150 H286 M398 150 H440"/><path class="svg-line" d="M622 86 H650 M762 86 H784 M622 182 H650 M762 182 H784"/><path class="svg-line" d="M527 239 V300 M527 342 V445"/><path class="svg-line" d="M113 233 V381 H274 M386 381 H409 V489 H440"/><g><rect class="svg-box" x="14" y="34" width="203" height="199" rx="9"/><path class="svg-line" d="M14 67h203"/><text x="115.5" y="57" class="svg-label"><tspan x="115.5" dy="0">UTILISATEUR</tspan></text><text class="svg-field svg-key" x="28" y="87">id_utilisateur</text><text class="svg-field" x="28" y="110">nom</text><text class="svg-field" x="28" y="133">prenom</text><text class="svg-field" x="28" y="156">email</text><text class="svg-field" x="28" y="179">password_hash</text><text class="svg-field" x="28" y="202">role (CLIENT / TECHNICIAN)</text><text class="svg-field" x="28" y="225">nom_entreprise (facultatif)</text></g><g><rect class="svg-box" x="440" y="40" width="182" height="199" rx="9"/><path class="svg-line" d="M440 73h182"/><text x="531" y="63" class="svg-label"><tspan x="531" dy="0">TICKET</tspan></text><text class="svg-field svg-key" x="454" y="93">id_ticket</text><text class="svg-field" x="454" y="116">titre</text><text class="svg-field" x="454" y="139">description</text><text class="svg-field" x="454" y="162">statut</text><text class="svg-field" x="454" y="185">priorite</text><text class="svg-field" x="454" y="208">date_creation</text><text class="svg-field" x="454" y="231">date_cloture</text></g><g><rect class="svg-box" x="784" y="12" width="162" height="130" rx="9"/><path class="svg-line" d="M784 45h162"/><text x="865" y="35" class="svg-label"><tspan x="865" dy="0">PRODUIT</tspan></text><text class="svg-field svg-key" x="798" y="65">id_produit</text><text class="svg-field" x="798" y="88">nom</text><text class="svg-field" x="798" y="111">description</text><text class="svg-field" x="798" y="134">version</text></g><g><rect class="svg-box" x="784" y="157" width="162" height="84" rx="9"/><path class="svg-line" d="M784 190h162"/><text x="865" y="180" class="svg-label"><tspan x="865" dy="0">CATEGORIE</tspan></text><text class="svg-field svg-key" x="798" y="210">id_categorie</text><text class="svg-field" x="798" y="233">libelle</text></g><g><rect class="svg-box" x="440" y="445" width="182" height="130" rx="9"/><path class="svg-line" d="M440 478h182"/><text x="531" y="468" class="svg-label"><tspan x="531" dy="0">MESSAGE</tspan></text><text class="svg-field svg-key" x="454" y="498">id_message</text><text class="svg-field" x="454" y="521">contenu</text><text class="svg-field" x="454" y="544">date_creation</text><text class="svg-field" x="454" y="567">date_envoi</text></g><ellipse class="svg-assoc" cx="342" cy="82" rx="56" ry="21"/><text x="342" y="87" class="svg-label"><tspan x="342" dy="0">Créer</tspan></text><ellipse class="svg-assoc" cx="342" cy="150" rx="56" ry="21"/><text x="342" y="155" class="svg-label"><tspan x="342" dy="0">Traiter</tspan></text><ellipse class="svg-assoc" cx="706" cy="86" rx="56" ry="21"/><text x="706" y="91" class="svg-label"><tspan x="706" dy="0">Concerner</tspan></text><ellipse class="svg-assoc" cx="706" cy="182" rx="56" ry="21"/><text x="706" y="187" class="svg-label"><tspan x="706" dy="0">Classifier</tspan></text><ellipse class="svg-assoc" cx="527" cy="321" rx="56" ry="21"/><text x="527" y="326" class="svg-label"><tspan x="527" dy="0">Contenir</tspan></text><ellipse class="svg-assoc" cx="330" cy="381" rx="56" ry="21"/><text x="330" y="386" class="svg-label"><tspan x="330" dy="0">Écrire</tspan></text><text x="242" y="74" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="74" class="svg-cardinality"><tspan x="418" dy="0">1,1</tspan></text><text x="242" y="142" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="142" class="svg-cardinality"><tspan x="418" dy="0">0,1</tspan></text><text x="635" y="71" class="svg-cardinality"><tspan x="635" dy="0">1,1</tspan></text><text x="773" y="71" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="635" y="167" class="svg-cardinality"><tspan x="635" dy="0">0,1</tspan></text><text x="773" y="167" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="550" y="263" class="svg-cardinality"><tspan x="550" dy="0">0,N</tspan></text><text x="550" y="433" class="svg-cardinality"><tspan x="550" dy="0">1,1</tspan></text><text x="138" y="252" class="svg-cardinality"><tspan x="138" dy="0">0,N</tspan></text><text x="421" y="479" class="svg-cardinality"><tspan x="421" dy="0">1,1</tspan></text>
+<path class="svg-line" d="M217 82 H286 M398 82 H440 M217 150 H286 M398 150 H440"/><path class="svg-line" d="M622 86 H650 M762 86 H784 M622 182 H650 M762 182 H784"/><path class="svg-line" d="M527 239 V300 M527 342 V445"/><path class="svg-line" d="M113 233 V381 H274 M386 381 H409 V489 H440"/><g><rect class="svg-box" x="14" y="34" width="203" height="199" rx="9"/><path class="svg-line" d="M14 67h203"/><text x="115.5" y="57" class="svg-label"><tspan x="115.5" dy="0">UTILISATEUR</tspan></text><text class="svg-field svg-key" x="28" y="87">id_utilisateur</text><text class="svg-field" x="28" y="110">nom</text><text class="svg-field" x="28" y="133">prenom</text><text class="svg-field" x="28" y="156">email</text><text class="svg-field" x="28" y="179">password_hash</text><text class="svg-field" x="28" y="202">role (CLIENT / TECHNICIAN)</text><text class="svg-field" x="28" y="225">nom_entreprise (requis CLIENT)</text></g><g><rect class="svg-box" x="440" y="40" width="182" height="199" rx="9"/><path class="svg-line" d="M440 73h182"/><text x="531" y="63" class="svg-label"><tspan x="531" dy="0">TICKET</tspan></text><text class="svg-field svg-key" x="454" y="93">id_ticket</text><text class="svg-field" x="454" y="116">titre</text><text class="svg-field" x="454" y="139">description</text><text class="svg-field" x="454" y="162">statut</text><text class="svg-field" x="454" y="185">priorite</text><text class="svg-field" x="454" y="208">date_creation</text><text class="svg-field" x="454" y="231">date_cloture</text></g><g><rect class="svg-box" x="784" y="12" width="162" height="130" rx="9"/><path class="svg-line" d="M784 45h162"/><text x="865" y="35" class="svg-label"><tspan x="865" dy="0">PRODUIT</tspan></text><text class="svg-field svg-key" x="798" y="65">id_produit</text><text class="svg-field" x="798" y="88">nom</text><text class="svg-field" x="798" y="111">description</text><text class="svg-field" x="798" y="134">version</text></g><g><rect class="svg-box" x="784" y="157" width="162" height="84" rx="9"/><path class="svg-line" d="M784 190h162"/><text x="865" y="180" class="svg-label"><tspan x="865" dy="0">CATEGORIE</tspan></text><text class="svg-field svg-key" x="798" y="210">id_categorie</text><text class="svg-field" x="798" y="233">libelle</text></g><g><rect class="svg-box" x="440" y="445" width="182" height="130" rx="9"/><path class="svg-line" d="M440 478h182"/><text x="531" y="468" class="svg-label"><tspan x="531" dy="0">MESSAGE</tspan></text><text class="svg-field svg-key" x="454" y="498">id_message</text><text class="svg-field" x="454" y="521">contenu</text><text class="svg-field" x="454" y="544">date_creation</text><text class="svg-field" x="454" y="567">date_envoi</text></g><ellipse class="svg-assoc" cx="342" cy="82" rx="56" ry="21"/><text x="342" y="87" class="svg-label"><tspan x="342" dy="0">Créer</tspan></text><ellipse class="svg-assoc" cx="342" cy="150" rx="56" ry="21"/><text x="342" y="155" class="svg-label"><tspan x="342" dy="0">Traiter</tspan></text><ellipse class="svg-assoc" cx="706" cy="86" rx="56" ry="21"/><text x="706" y="91" class="svg-label"><tspan x="706" dy="0">Concerner</tspan></text><ellipse class="svg-assoc" cx="706" cy="182" rx="56" ry="21"/><text x="706" y="187" class="svg-label"><tspan x="706" dy="0">Classifier</tspan></text><ellipse class="svg-assoc" cx="527" cy="321" rx="56" ry="21"/><text x="527" y="326" class="svg-label"><tspan x="527" dy="0">Contenir</tspan></text><ellipse class="svg-assoc" cx="330" cy="381" rx="56" ry="21"/><text x="330" y="386" class="svg-label"><tspan x="330" dy="0">Écrire</tspan></text><text x="242" y="74" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="74" class="svg-cardinality"><tspan x="418" dy="0">1,1</tspan></text><text x="242" y="142" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="142" class="svg-cardinality"><tspan x="418" dy="0">0,1</tspan></text><text x="635" y="71" class="svg-cardinality"><tspan x="635" dy="0">1,1</tspan></text><text x="773" y="71" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="635" y="167" class="svg-cardinality"><tspan x="635" dy="0">0,1</tspan></text><text x="773" y="167" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="550" y="263" class="svg-cardinality"><tspan x="550" dy="0">0,N</tspan></text><text x="550" y="433" class="svg-cardinality"><tspan x="550" dy="0">1,1</tspan></text><text x="138" y="252" class="svg-cardinality"><tspan x="138" dy="0">0,N</tspan></text><text x="421" y="479" class="svg-cardinality"><tspan x="421" dy="0">1,1</tspan></text>
     </svg>
   </div>
 </figure>
@@ -257,7 +289,7 @@
 <h3>MLD préliminaire</h3>
 <p>PK désigne la clé primaire. FK désigne une clé étrangère. Un champ nullable peut être absent.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Relations et références"><table><caption>Relations et références</caption><thead><tr><th scope="col">Relation</th><th scope="col">PK</th><th scope="col">Autres attributs</th><th scope="col">FK et règles de nullabilité</th></tr></thead><tbody>
-<tr><td>UTILISATEUR</td><td>id_utilisateur</td><td>nom, prenom, email, password_hash, role, nom_entreprise</td><td>Rôle CLIENT ou TECHNICIAN. nom_entreprise facultatif, à confirmer.</td></tr>
+<tr><td>UTILISATEUR</td><td>id_utilisateur</td><td>nom, prenom, email, password_hash, role, nom_entreprise</td><td>Rôle CLIENT ou TECHNICIAN. Email unique. <code>nom_entreprise</code> obligatoire à l’inscription CLIENT. Autres attributs à préciser en Q01.</td></tr>
 <tr><td>PRODUIT</td><td>id_produit</td><td>nom, description, version</td><td>—</td></tr>
 <tr><td>CATEGORIE</td><td>id_categorie</td><td>libelle</td><td>—</td></tr>
 <tr><td>TICKET</td><td>id_ticket</td><td>titre, description, statut, priorite, date_creation, date_cloture</td><td>id_client → UTILISATEUR (obligatoire, CLIENT). id_technicien → UTILISATEUR (nullable, TECHNICIAN). id_produit → PRODUIT (obligatoire). id_categorie → CATEGORIE (nullable). priorite nullable en attente du tri, date_cloture renseignée à la clôture.</td></tr>
@@ -274,7 +306,7 @@
     <svg viewBox="0 0 820 235" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="architecture-svg-title">Architecture technique</title>
       <desc id="architecture-svg-desc">React appelle l’API Fastify. Fastify communique avec PostgreSQL et avec le service IA.</desc>
-<defs><marker id="architecture-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="22" y="32" width="210" height="62" rx="12"/><text x="127" y="60" class="svg-label"><tspan x="127" dy="0">React</tspan><tspan x="127" dy="21">TanStack Query</tspan></text><rect class="svg-box" x="305" y="32" width="210" height="62" rx="12"/><text x="410" y="60" class="svg-label"><tspan x="410" dy="0">Node.js · Fastify</tspan><tspan x="410" dy="21">API REST</tspan></text><rect class="svg-box" x="588" y="32" width="210" height="62" rx="12"/><text x="693" y="60" class="svg-label"><tspan x="693" dy="0">PostgreSQL</tspan><tspan x="693" dy="21">Données métier</tspan></text><rect class="svg-box" x="305" y="153" width="210" height="62" rx="12"/><text x="410" y="181" class="svg-label"><tspan x="410" dy="0">Service IA</tspan><tspan x="410" dy="21">LLM externe ou local</tspan></text><path class="svg-line" d="M232 63 H303" marker-end="url(#architecture-svg-arrow)"/><path class="svg-line" d="M515 63 H586" marker-end="url(#architecture-svg-arrow)"/><path class="svg-line" d="M410 94 V150" marker-end="url(#architecture-svg-arrow)"/>
+<defs><marker id="architecture-svg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs><rect class="svg-box" x="22" y="32" width="210" height="62" rx="12"/><text x="127" y="60" class="svg-label"><tspan x="127" dy="0">React</tspan><tspan x="127" dy="21">TanStack Query</tspan></text><rect class="svg-box" x="305" y="32" width="210" height="62" rx="12"/><text x="410" y="60" class="svg-label"><tspan x="410" dy="0">Node.js · Fastify</tspan><tspan x="410" dy="21">API REST</tspan></text><rect class="svg-box" x="588" y="32" width="210" height="62" rx="12"/><text x="693" y="60" class="svg-label"><tspan x="693" dy="0">PostgreSQL</tspan><tspan x="693" dy="21">Données métier</tspan></text><rect class="svg-box" x="305" y="153" width="210" height="62" rx="12"/><text x="410" y="181" class="svg-label"><tspan x="410" dy="0">Service IA</tspan><tspan x="410" dy="21">API REST externe</tspan></text><path class="svg-line" d="M232 63 H303" marker-end="url(#architecture-svg-arrow)"/><path class="svg-line" d="M515 63 H586" marker-end="url(#architecture-svg-arrow)"/><path class="svg-line" d="M410 94 V150" marker-end="url(#architecture-svg-arrow)"/>
     </svg>
   </div>
 </figure>
@@ -288,7 +320,8 @@
 <p><strong>Validation et sécurité</strong> · Zod, JWT, RBAC à deux rôles, hachage des mots de passe et requêtes SQL paramétrées.</p>
 <p><strong>Outillage</strong> · Git, GitHub et Postman. <strong>Exclusions du brief</strong> · Express et Docker.</p>
 <p><strong>Fastify</strong> · L’étudiant a confirmé le 30 novembre 2026 que le choix du framework est libre dans le cadre scolaire et que Fastify est accepté.</p>
-<p><span class="badge badge-warn">À confirmer</span> JavaScript ou TypeScript, routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM et hébergement.</p>
+<p><span class="badge badge-ok">Choix U3 approuvés</span> TypeScript côté client et serveur, Tailwind CSS, React Router, Vite et PostgreSQL via <code>pg</code> avec SQL direct. JWT en cookie HttpOnly avec protections adaptées, hachage Argon2id, timeout IA configurable à 30 s par défaut, sans relance automatique et avec traitement manuel. Ces choix restent à formaliser dans les DEC lors de S00-T03.</p>
+<p><span class="badge badge-warn">Questions ouvertes</span> OpenRouter est un candidat LLM. Le fournisseur définitif, le renouvellement des JWT et l’hébergement restent à arbitrer (Q07, Q08 et Q11).</p>
 </section>
 <section class="chapter" id="securite" aria-labelledby="h-securite">
 <h2 id="h-securite">Sécurité</h2>
@@ -296,15 +329,16 @@
 <p>Mesures à mettre en œuvre et à vérifier pendant les sprints concernés.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Contrôles de sécurité"><table><caption>Contrôles de sécurité</caption><thead><tr><th scope="col">Domaine</th><th scope="col">Mesure</th></tr></thead><tbody>
 <tr><td>Secrets</td><td>Injecter les secrets et clés IA dans les variables d’environnement du backend. Exclure de Git les fichiers contenant des secrets et renseigner seulement des valeurs factices dans le fichier d’exemple. Révoquer toute clé exposée.</td></tr>
-<tr><td>Mots de passe</td><td>Stocker un hachage sécurisé avec sel via une bibliothèque éprouvée. Exclure les mots de passe et hachages des réponses et des journaux.</td></tr>
+<tr><td>Mots de passe</td><td>Stocker un hachage Argon2id. Exclure les mots de passe et hachages des réponses et des journaux.</td></tr>
 <tr><td>Validation</td><td>Valider côté serveur avec Zod les corps, paramètres de route et filtres. Encadrer formats, longueurs et valeurs permises.</td></tr>
-<tr><td>Authentification</td><td>Vérifier signature, expiration et claims nécessaires du JWT. Arrêter la stratégie de stockage, d’expiration et de renouvellement en S03.</td></tr>
+<tr><td>Authentification</td><td>Vérifier la signature et l’expiration du JWT côté serveur. Utiliser un cookie HttpOnly, Secure en production, avec SameSite et protection CSRF adaptés. Les durées, le renouvellement et l’invalidation restent à préciser (Q07).</td></tr>
 <tr><td>Autorisations</td><td>Contrôler le rôle puis la propriété sur les opérations concernées. Vérifier les accès à chaque ressource, y compris les messages.</td></tr>
 <tr><td>SQL</td><td>Utiliser des paramètres pour les valeurs et une liste fermée de colonnes pour les tris.</td></tr>
 <tr><td>Confidentialité IA</td><td>Limiter les données envoyées et filtrer les données personnelles avant tout transfert externe. Éviter leur présence dans les journaux et messages d’erreur.</td></tr>
-<tr><td>Disponibilité IA</td><td>Définir des délais maximum, gérer erreurs et quotas, conserver le ticket si le tri échoue et permettre une réponse manuelle.</td></tr>
+<tr><td>Disponibilité IA</td><td>Gérer les erreurs et quotas avec un timeout configurable, initialement 30 s. Conserver le ticket, signaler le tri manquant et poursuivre manuellement sans relance automatique.</td></tr>
+<tr><td>Production et abus</td><td>Utiliser HTTPS, des origines CORS restrictives et une limitation des tentatives de connexion et appels IA. Journaliser les erreurs techniques en excluant les secrets et les données personnelles inutiles.</td></tr>
 <tr><td>Validation humaine</td><td>Garder l’ébauche hors de la vue client jusqu’à la validation et à l’envoi explicites par un technicien.</td></tr>
-<tr><td>Injections de prompt</td><td>Traiter les tickets et la base de connaissances comme des données non fiables. Isoler les instructions, contrôler la sortie et limiter les capacités du modèle. Évaluer les protections renforcées en bonus.</td></tr>
+<tr><td>Injections de prompt</td><td>Traiter les tickets et les échanges comme des données non fiables. Isoler les instructions, contrôler la sortie et limiter les capacités du modèle. Évaluer les protections renforcées en bonus.</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter" id="api" aria-labelledby="h-api">
@@ -312,16 +346,15 @@
 
 <p><span class="badge badge-proposal">Proposition</span> Contrats préliminaires à valider en S03. Réponses JSON envisagées sous les formes <code>{ data }</code>, <code>{ data, meta }</code> pour une liste paginée, ou <code>{ error: { code, message } }</code>.</p>
 <p>Codes proposés · 200 lecture ou modification, 201 création, 400 saisie invalide, 401 authentification requise ou invalide, 403 rôle interdit, 404 ressource absente ou hors périmètre, 409 conflit métier, 429 limite atteinte, 503 IA indisponible, 504 délai IA dépassé.</p>
-<p>Le tri IA intervient en interne après la création du ticket. Les écritures de produits ou de comptes dépendront des règles à valider. L’envoi d’une réponse intervient après la validation humaine.</p>
+<p>Le tri IA intervient en interne après la création du ticket. L’inscription publique CLIENT est prévue. Les comptes TECHNICIAN et les produits sont préparés par seed. Les routes et contrats restent à définir (Q06). La validation humaine précède l’envoi de toute ébauche IA.</p>
 <details class="accordion" data-search-block open><summary>Authentication</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Authentication"><table><caption>Endpoints · Authentication</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
-<tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/auth/login</code></td><td>Public</td><td>Objet avec jeton d’accès et profil minimal</td><td>200, 400, 401, 429</td></tr>
+<tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/auth/login</code></td><td>Public</td><td>Cookie de session HttpOnly. Les informations de session exposées restent à préciser (Q07).</td><td>200, 400, 401, 429</td></tr>
 </tbody></table></div>
 </details>
 <details class="accordion" data-search-block><summary>Users</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Users"><table><caption>Endpoints · Users</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
 <tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/users/me</code></td><td>Les deux rôles</td><td>Profil de l’utilisateur courant</td><td>200, 401</td></tr>
-<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/users?role=TECHNICIAN</code></td><td>TECHNICIAN, si attribution retenue</td><td>Liste de profils minimaux</td><td>200, 400, 401, 403</td></tr>
 </tbody></table></div>
 </details>
 <details class="accordion" data-search-block><summary>Products</summary>
@@ -334,9 +367,9 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Tickets"><table><caption>Endpoints · Tickets</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
 <tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/tickets</code></td><td>CLIENT</td><td>Ticket créé, priorité et catégorie éventuellement nulles</td><td>201, 400, 401, 403, 404</td></tr>
 <tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets</code></td><td>CLIENT (les siens), TECHNICIAN (filtres d’urgence)</td><td>Liste paginée de tickets</td><td>200, 400, 401</td></tr>
-<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id</code></td><td>CLIENT propriétaire ou TECHNICIAN</td><td>Détail du ticket</td><td>200, 401, 404</td></tr>
-<tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/assignment</code></td><td>TECHNICIAN, si option retenue</td><td>Ticket avec attribution actualisée</td><td>200, 400, 401, 403, 404, 409</td></tr>
-<tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/status</code></td><td>TECHNICIAN</td><td>Ticket avec statut actualisé, y compris clôture</td><td>200, 400, 401, 403, 404, 409</td></tr>
+<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id</code></td><td>CLIENT propriétaire ou TECHNICIAN habilité (Q02)</td><td>Détail du ticket</td><td>200, 401, 404</td></tr>
+<tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/assignment</code></td><td>TECHNICIAN pour la prise volontaire, responsable actuel pour la libération</td><td>Ticket avec attribution et statut actualisés</td><td>200, 400, 401, 403, 404, 409</td></tr>
+<tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/status</code></td><td>TECHNICIAN responsable pour la clôture confirmée depuis EN_COURS</td><td>Ticket fermé</td><td>200, 400, 401, 403, 404, 409</td></tr>
 </tbody></table></div>
 </details>
 <details class="accordion" data-search-block><summary>Categories</summary>
@@ -346,8 +379,8 @@
 </details>
 <details class="accordion" data-search-block><summary>Messages</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Messages"><table><caption>Endpoints · Messages</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
-<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id/messages</code></td><td>CLIENT propriétaire (messages envoyés) ou TECHNICIAN</td><td>Liste de messages visibles</td><td>200, 401, 404</td></tr>
-<tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/tickets/:id/messages</code></td><td>TECHNICIAN après validation humaine. CLIENT propriétaire si option retenue</td><td>Message envoyé</td><td>201, 400, 401, 403, 404, 409</td></tr>
+<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id/messages</code></td><td>CLIENT propriétaire (messages envoyés) ou TECHNICIAN habilité (Q02)</td><td>Liste de messages visibles</td><td>200, 401, 404</td></tr>
+<tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/tickets/:id/messages</code></td><td>Ticket EN_COURS, CLIENT propriétaire ou TECHNICIAN responsable. Validation humaine obligatoire pour l’ébauche IA.</td><td>Message envoyé</td><td>201, 400, 401, 403, 404, 409</td></tr>
 </tbody></table></div>
 </details>
 <details class="accordion" data-search-block><summary>AI</summary>
@@ -524,14 +557,15 @@
 </section>
 <section class="chapter" id="decisions" aria-labelledby="h-decisions">
 <h2 id="h-decisions">Décisions de conception</h2>
+<p>Les choix U1–U3 approuvés sont dans le <a href="REQUIREMENTS.md">cahier des charges</a>. Leur formalisation dans le <a href="DECISIONS.md">journal des décisions</a> est prévue pour S00-T03.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Journal des décisions"><table><caption>Journal des décisions</caption><thead><tr><th scope="col">ID</th><th scope="col">État</th><th scope="col">Décision</th><th scope="col">Détail</th></tr></thead><tbody>
 <tr><td><code>DEC-001</code></td><td><span class="badge badge-ok">Validée</span></td><td>Deux rôles et une seule entité UTILISATEUR</td><td>CLIENT et TECHNICIAN sont les deux seuls rôles. L’IA intervient en tant que service.</td></tr>
 <tr><td><code>DEC-002</code></td><td><span class="badge badge-ok">Validée</span></td><td>Cardinalités corrigées et catégorie dédiée</td><td>Les cardinalités acceptées figurent au MCD. Le ticket peut exister sans technicien, catégorie ou priorité selon les règles décrites.</td></tr>
 <tr><td><code>DEC-003</code></td><td><span class="badge badge-ok">Validée par l’étudiant</span></td><td>Stack principale</td><td>React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus. Fastify accepté dans le cadre scolaire, où le choix du framework est libre, selon la confirmation de l’étudiant du 30 novembre 2026.</td></tr>
-<tr><td><code>DEC-004</code></td><td><span class="badge badge-ok">Validée</span></td><td>Contrôle humain de l’envoi</td><td>Le technicien modifie et valide le texte avant l’envoi. Seul le backend accède au LLM.</td></tr>
-<tr><td><code>DEC-005</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Navigation, cycle de vie et politique métier</td><td>Routes, transitions précises, réouverture, réponse après clôture, création des comptes et des produits, attribution et réaffectation.</td></tr>
-<tr><td><code>DEC-006</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Options fonctionnelles et données</td><td>Historique et échange de messages, recherche avancée, statistiques, base JSON/Markdown et nom_entreprise facultatif.</td></tr>
-<tr><td><code>DEC-007</code></td><td><span class="badge badge-warn">À confirmer</span></td><td>Choix d’implémentation</td><td>JavaScript ou TypeScript, bibliothèque de routage, CSS, fournisseur LLM, stockage et renouvellement JWT, driver SQL ou ORM et hébergement.</td></tr>
+<tr><td><code>DEC-004</code></td><td><span class="badge badge-ok">Validée</span></td><td>Contrôle humain de l’envoi</td><td>Le responsable relit, modifie si nécessaire et valide l’ébauche avant envoi. Seul le backend accède au LLM. Clarification du libellé prévue en S00-T03.</td></tr>
+<tr><td><code>DEC-005</code></td><td><span class="badge badge-info">Formalisation prévue</span></td><td>Navigation, cycle de vie et politique métier</td><td>Les choix métier approuvés sont résumés dans les <a href="#parcours">parcours</a>. Les routes et droits précis restent ouverts.</td></tr>
+<tr><td><code>DEC-006</code></td><td><span class="badge badge-info">Formalisation prévue</span></td><td>Options fonctionnelles et données</td><td>Voir le <a href="#exigences">périmètre V1 et les fonctionnalités reportées</a>. Le nom d’entreprise est obligatoire à l’inscription CLIENT.</td></tr>
+<tr><td><code>DEC-007</code></td><td><span class="badge badge-info">Formalisation prévue</span></td><td>Choix d’implémentation</td><td>Voir les <a href="#architecture">choix U3 approuvés</a> et les questions techniques encore ouvertes.</td></tr>
 <tr><td><code>DEC-008</code></td><td><span class="badge badge-proposal">Proposition</span></td><td>Contrat REST et MLD</td><td>Les endpoints et le MLD servent de base de travail aux sprints S02 et S03. Le MPD et le SQL relèvent du sprint S02.</td></tr>
 </tbody></table></div>
 </section>

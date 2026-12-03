@@ -2,6 +2,8 @@
 
 Les validations ci-dessous sont issues du brief de l’étudiant. L’exigence officielle du sujet reste prioritaire lorsque les PDF de référence sont disponibles. Consulter [l’état du projet](PROJECT_STATE.md) pour l’avancement.
 
+Les choix U1–U3 approuvés figurent dans le [cahier des charges consolidé](REQUIREMENTS.md). Leur formalisation dans les décisions concernées est prévue pour S00-T03.
+
 ## DEC-001 — Deux rôles et une seule entité UTILISATEUR
 
 **Validée**
