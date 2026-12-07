@@ -44,7 +44,7 @@ Les sections 2–9 du catalogue importé utilisées pour le traitement présente
 | SCR-004 | Mes tickets | CLIENT | Consulter ses tickets, recherche/filtres selon Q05 | US-002, US-007, US-020, US-021, US-022 | SCR-003/006, navigation client | SCR-005/006, SCR-003 ; déconnexion |
 | SCR-005 | Créer un ticket | CLIENT | Déposer une demande liée à un produit existant | US-001, US-007, US-016 | SCR-003/004 | SCR-006 après création ; SCR-004 en retour |
 | SCR-006 | Détail du ticket client | CLIENT propriétaire | Lire le suivi et les messages envoyés ; écrire uniquement EN_COURS | US-001, US-002, US-007, US-013, US-016 | SCR-003/004/005, URL directe autorisée | SCR-004/003 ; déconnexion |
-| SCR-007 | Tableau de bord technicien | TECHNICIAN | Identifier les urgences et indicateurs autorisés (Q05) | US-006, US-007, US-008, US-019, US-023 | Connexion, /technician, navigation technicien | SCR-008/009 ; déconnexion |
+| SCR-007 | Tableau de bord technicien | TECHNICIAN | Filtrer les tickets par urgence et consulter les indicateurs autorisés (Q05) | US-006, US-007, US-008, US-019, US-023 | Connexion, /technician, navigation technicien | SCR-008/009 ; déconnexion |
 | SCR-008 | Gestion des tickets | TECHNICIAN | Trois vues : Disponibles, Mes tickets, Traités ; filtres selon Q05 | US-003, US-007, US-008, US-009, US-010, US-011, US-012, US-019, US-020, US-021, US-022 | SCR-007/009, navigation technicien | SCR-009/007 ; déconnexion |
 | SCR-009 | Traitement / détail technicien | TECHNICIAN habilité | Consulter, prendre, libérer, répondre, assister, clôturer, corriger ou relancer selon droits | US-003, US-004, US-007, US-008, US-009, US-010, US-011, US-012, US-014, US-015, US-017, US-018 | SCR-007/008, URL directe autorisée | SCR-008/007 ; lecture seule si FERME ; déconnexion |
 | SCR-010 | Accès interdit | Partagé — aucune donnée protégée | Informer sans divulgation | US-002, US-006, US-008 | Refus de rôle ou de ressource ; URL directe | Tableau de bord autorisé ou SCR-001 |
@@ -57,7 +57,7 @@ Les sections 2–9 du catalogue importé utilisées pour le traitement présente
 |---|---|
 | Navigation et déconnexion | Tous les écrans protégés ; liens vers tableau de bord et liste autorisés ; UF-003/004. |
 | Formulaires et validation | SCR-001/002/005/006/009 ; erreurs de saisie compréhensibles, sans mutation non autorisée ; CT-002. |
-| Liste et filtres | SCR-004/007/008 ; onglets technicien dans SCR-008 uniquement, filtres et recherche selon Q05. |
+| Liste et filtres | SCR-004/007/008 ; filtre d’urgence obligatoire en SCR-007 ; onglets technicien dans SCR-008 uniquement ; autres filtres et recherche selon Q05. |
 | Détail et messagerie texte | SCR-006/009 ; lire les échanges envoyés si habilité ; composer uniquement EN_COURS, selon propriété/responsabilité ; CT-004. |
 | Copilote et rédaction | SCR-009 ; génération, brouillon privé, édition, validation et envoi distincts ; fallback manuel. |
 | Actions métier | SCR-009 ; attribution, libération, confirmation de clôture ; correction/relance conditionnelles Q02/Q04. |
@@ -253,15 +253,15 @@ flowchart TD
 **Questions ouvertes :** Q04, Q05, Q06  
 **DEC / CT de référence :** CT-001, CT-002, DEC-002, DEC-003, DEC-005, DEC-006  
 **Exigences liées par les US :** EF-012, EF-019, EF-030, EF-035, EF-036, EF-037, EF-041, ES-004, ES-005, ES-006, ES-007, ES-016  
-**Entrée :** Vue autorisée ; périmètre et filtres activés selon Q05.
+**Entrée :** Vue autorisée ; filtre d’urgence disponible en SCR-007 (EF-019, US-019) ; autres filtres et recherche selon Q05.
 
-Urgence obligatoire au tableau de bord technicien (SCR-007), proposée aussi en SCR-008. Statut parmi trois valeurs, catégorie parmi trois valeurs, recherche titre/numéro. Attribution de ces filtres par rôle/vue, correspondance exacte/partielle et combinaison à préciser Q05. Pas de fuite par résultats, y compris recherche de numéro interdit ; entrée hostile rejetée/traitée sans altérer droits ni base. Tri absent identifiable, jamais inventé.
+Le tableau de bord technicien (SCR-007) fournit le filtre d’urgence obligatoire (EF-019, US-019). Son extension à SCR-008 est proposée. Statut parmi trois valeurs, catégorie parmi trois valeurs, recherche titre/numéro. Q05 reste ouverte pour la portée et les modalités des filtres, dont les options par rôle et par vue, la correspondance exacte ou partielle et la combinaison. La branche « Non » s’applique uniquement à une option conditionnelle. Pas de fuite par résultats, y compris recherche de numéro interdit ; entrée hostile rejetée/traitée sans altérer droits ni base. Tri absent identifiable, jamais inventé.
 
 ```mermaid
 flowchart TD
     A["SCR-004 / SCR-007 / SCR-008 — Vue autorisée"]
-    B{"Filtre ou recherche disponible selon Q05 ?"}
-    C["Conserver vue sans cette action"]
+    B{"Filtre d’urgence en SCR-007 ou option Q05 disponible ?"}
+    C["Conserver la vue sans cette option Q05"]
     D["Saisir recherche ou sélectionner filtre"]
     E{"Paramètres autorisés et valides ?"}
     F["Erreur appropriée — aucune donnée supplémentaire"]
@@ -851,7 +851,7 @@ Jeux de situations fictifs : client A possède un ticket, client B ne le possèd
 | UF-013 | A→B→D→F→H→I→J : clôture confirmée, dernier responsable et messages conservés | B→C→J : autre technicien/statut invalide ; D→E→A/J : annulation ; F→G→J : conflit ; aucun envoi/réouverture après FERME | Q03/Q09 |
 | UF-014 | A→B→D→E→G→I→J : correction valide si habilité | B→C→J : non habilité ; E→F→A/J : valeur invalide ; G→H→J : concurrence non arbitrée | Q02/Q04 |
 | UF-015 | A→B→D→E→G→H : relance manuelle valide si éligible | B→C→H : non habilité ; E→F→H : panne/timeout/quota/invalide/conflit, aucun retry automatique | Q02/Q04/Q08 |
-| UF-016 | A→B→D→E→G→I→K→L : résultats autorisés ; K→D : changer filtre | B→C→M : non activé ; E→F→D/M : invalide ; G→H→D/M : erreur ; I→J→D/M : vide ; numéro interdit ne révèle rien | Q04/Q05/Q06 |
+| UF-016 | A→B→D→E→G→I→K→L : résultats autorisés ; K→D : changer filtre | B→C→M : option Q05 indisponible ; E→F→D/M : invalide ; G→H→D/M : erreur ; I→J→D/M : vide ; numéro interdit ne révèle rien | Q04/Q05/Q06 |
 | UF-017 | A→B→D→F→H→I : indicateur défini sur données autorisées | B→C→I : non habilité ; D→E→A/I : erreur ; F→G→I : zéro ou vide applicable | Q05 |
 
 
