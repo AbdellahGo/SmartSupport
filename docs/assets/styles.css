@@ -165,6 +165,7 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--subtle) 46%, var
 #regles table, #decisions table { min-width: 33rem; }
 tbody th { font-weight: normal; }
 .copy-id { white-space: nowrap; color: var(--accent); min-height: auto; font-size: .83rem; }
+#decisions td:first-child code { white-space: nowrap; }
 .diagram { margin: .9rem 0; padding: .55rem; }
 .diagram-scroll { padding: .25rem; }
 .diagram svg { display: block; width: 100%; min-width: 39rem; margin: 0 auto; }

@@ -5,8 +5,8 @@
 **Auteur :** 01 — Business Analysis & User Flows  
 **Validation PM :** ACCEPTED le 03/12/2026 par 00 — Project Management.  
 **Approbation étudiante :** choix U1–U3 approuvés, dont la validation groupée U3 (19/19).  
-**Intégration :** `docs/REQUIREMENTS.md` dans le dépôt local.  
-**GitHub vérifié le 03/12/2026 :** issue #2 ouverte, deux critères cochés, statut `IN PROGRESS` dans Project #5.
+**Intégration :** `docs/REQUIREMENTS.md` présent sur `main`.\
+**GitHub vérifié le 03/12/2026 lors de la finalisation de S00 :** issue #2 fermée avec le motif `completed`, deux critères cochés et carte `DONE` dans Project #5.
 
 ## 1. Contexte et objectif
 
@@ -30,7 +30,7 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | U2 | Réponse de l'étudiant à l'étape 2 | Nom d'entreprise obligatoire, refus de messages avant attribution, autres règles |
 | U3 | Validation groupée du 03/12/2026 (19/19) | Choix techniques, sécurité, règles et documentation |
 
-**Nature :** O = obligatoire selon le sujet officiel ; C = complément projet (contraignant lorsqu'il est retenu) ; B = bonus. **Priorité :** H = HIGH, M = MEDIUM, L = LOW. Ces priorités ne sont pas celles des issues. Les lignes marquées « reporté » ne font pas partie du périmètre de livraison V1. Les choix U1–U3 sont approuvés par l'étudiant, mais restent à consigner et à valider selon W ; ils ne sont pas présentés comme des DEC déjà modifiées. Les identifiants EF/ET/ES complètent, sans remplacer, les RG et DEC existantes. La numérotation reprend les références de travail de la conversation et ajoute les exigences manquantes.
+**Nature :** O = obligatoire selon le sujet officiel ; C = complément projet (contraignant lorsqu'il est retenu) ; B = bonus. **Priorité :** H = HIGH, M = MEDIUM, L = LOW. Ces priorités ne sont pas celles des issues. Les lignes marquées « reporté » ne font pas partie du périmètre de livraison V1. Les choix U1–U3, approuvés par l’étudiant, sont formalisés dans [DECISIONS.md v1.1](DECISIONS.md), accepté le 03/12/2026 par Project Management. Les identifiants EF/ET/ES complètent, sans remplacer, les RG et DEC existantes. La numérotation reprend les références de travail de la conversation et ajoute les exigences manquantes.
 
 ## 3. Acteurs et périmètre
 
@@ -47,9 +47,9 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | EF-002 | Consulter la liste de ses propres tickets. | I ; TB | C | H | RG-003 ; DEC-001 |
 | EF-003 | Consulter les détails et suivre le statut de son ticket. | P1 ; I | O | H | RG-003 ; DEC-005 |
 | EF-004 | Lire les réponses effectivement envoyées par le technicien. | I ; TB | C | H | DEC-004 ; RG-003 |
-| EF-005 | Envoyer des messages uniquement sur ses tickets EN_COURS. | U1 ; U2 ; U3 | C | H | DEC-006 à compléter ; RG-014 |
-| EF-006 | Consulter les tickets fermés en lecture seule. | U1 | C | H | DEC-005 à compléter ; RG-011 |
-| EF-007 | S'inscrire avec email unique, mot de passe et nom d'entreprise obligatoire ; rôle CLIENT imposé. | U1 ; U2 ; D | C | H | DEC-001 ; DEC-005/006 à compléter ; Q01 |
+| EF-005 | Envoyer des messages uniquement sur ses tickets EN_COURS. | U1 ; U2 ; U3 | C | H | DEC-006 ; RG-014 |
+| EF-006 | Consulter les tickets fermés en lecture seule. | U1 | C | H | DEC-005 ; RG-011 |
+| EF-007 | S'inscrire avec email unique, mot de passe et nom d'entreprise obligatoire ; rôle CLIENT imposé. | U1 ; U2 ; D | C | H | DEC-001 ; DEC-005/006 ; Q01 |
 | EF-008 | Se connecter avec email et mot de passe. | I ; U1 | C | H | DEC-003 |
 | EF-009 | Se déconnecter. | U1 | C | H | DEC-007 ; Q07 |
 | EF-010 | Consulter son profil. | U1 | C | L | Reporté |
@@ -57,7 +57,7 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | EF-012 | Classifier automatiquement le ticket à sa création : Bug, Demande d'information, Facturation. | P1 ; H1 | O | H | RG-005 ; DEC-002 |
 | EF-013 | Déterminer automatiquement l'urgence : FAIBLE, MOYEN, CRITIQUE. | P1 ; H1 | O | H | RG-005 ; DEC-002 |
 | EF-014 | Générer une ébauche de solution cohérente à partir du ticket, sur demande du technicien. | P1 | O | H | DEC-004 ; RG-008 |
-| EF-015 | Générer une nouvelle ébauche à partir des échanges pertinents, filtrés. | U1 ; U3 | C | H | DEC-006 à compléter |
+| EF-015 | Générer une nouvelle ébauche à partir des échanges pertinents, filtrés. | U1 ; U3 | C | H | DEC-006 |
 | EF-016 | Maintenir le traitement manuel en cas de panne IA, sans perdre le ticket. | TB ; D ; U3 | C | H | DEC-002 ; RG-006 |
 | EF-017 | Permettre au technicien de se connecter et se déconnecter. | U1 ; I | C | H | DEC-003 ; Q07 |
 | EF-018 | Consulter les tickets disponibles à l'attribution ; les tickets attribués ne figurent plus dans cette file. | U1 ; I | C | H | DEC-005 ; Q02 |
@@ -72,7 +72,7 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | EF-027 | Relire et modifier si nécessaire l'ébauche, puis la valider explicitement avant envoi ; jamais d'envoi automatique. | P1 ; H1 ; D | O | H | DEC-004 ; RG-008 |
 | EF-028 | Échanger plusieurs messages dans un même ticket EN_COURS ; conserver les auteurs et le contenu. | U1 ; U3 ; I | C | H | DEC-006 ; RG-009/014 |
 | EF-029 | Clôturer un ticket par le technicien responsable. | P1 ; U1 | O | H | RG-004 ; DEC-005 |
-| EF-030 | Utiliser trois statuts : OUVERT, EN_COURS, FERME ; pas de réouverture en V1. | U1 | C | H | DEC-005 ; RG-010/011 à actualiser |
+| EF-030 | Utiliser trois statuts : OUVERT, EN_COURS, FERME ; pas de réouverture en V1. | U1 | C | H | DEC-005 ; RG-010/011 |
 | EF-031 | Confirmer la clôture avant de l'exécuter. | U2 | C | H | DEC-005 ; Q03 |
 | EF-032 | Préparer les comptes techniciens par seed, avec mots de passe hachés. | U1 | C | H | DEC-005 ; RG-012 |
 | EF-033 | Préparer le référentiel produits par seed. | U1 | C | H | DEC-005 ; RG-012 |
@@ -98,11 +98,11 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | ET-005 | Frontend React, TanStack Query, architecture par composants et pages ; API REST HTTP/JSON. | D ; U2 | C | H | DEC-003 ; Q06 |
 | ET-006 | Backend Node.js et Fastify ; séparation routes, contrôleurs, modèles et validation. | D ; U2 | C | H | DEC-003 ; Q06 |
 | ET-007 | PostgreSQL. | D | C | H | DEC-003 |
-| ET-008 | TypeScript frontend et backend. | U3 | C | H | DEC-007 à compléter |
-| ET-009 | Tailwind CSS. | U3 | C | H | DEC-007 à compléter |
-| ET-010 | React Router. | U3 | C | H | DEC-007 à compléter ; Q06 |
-| ET-011 | Vite. | U3 | C | H | DEC-007 à compléter |
-| ET-012 | node-postgres (pg) et SQL direct, sans ORM. | U3 | C | H | DEC-007 à compléter |
+| ET-008 | TypeScript frontend et backend. | U3 | C | H | DEC-007 |
+| ET-009 | Tailwind CSS. | U3 | C | H | DEC-007 |
+| ET-010 | React Router. | U3 | C | H | DEC-007 ; Q06 |
+| ET-011 | Vite. | U3 | C | H | DEC-007 |
+| ET-012 | node-postgres (pg) et SQL direct, sans ORM. | U3 | C | H | DEC-007 |
 | ET-013 | Git, GitHub et Postman ; ni Express ni Docker. | D | C | H | DEC-003 |
 | ET-014 | Zod pour validation serveur, et frontend pour ergonomie ; ne pas se fier au contrôle client. | D ; U2 | C | H | DEC-003 ; ES-006 |
 | ET-015 | Timeout IA configurable, valeur initiale 30 secondes ; aucune relance automatique en V1 ; traitement manuel sans fournisseur de secours. | U3 | C | H | DEC-007 ; Q08 |
@@ -168,23 +168,25 @@ Source : DEC-001/002, Task Brief et index.html. Le créateur est CLIENT ; le res
 
 ## 9. Écarts et résolutions
 
+Les écarts ci-dessous ont été relevés lors de S00-T02 le 03/12/2026. Les renvois aux décisions tiennent compte de la formalisation effectuée pendant S00-T03.
+
 | Écart / ambiguïté | Résolution ou question |
 |---|---|
 | P1 mentionne « Technicien / Admin » | DEC-001 : toutes les fonctions imposées sont assurées par TECHNICIAN ; aucun ADMIN distinct. |
 | H1 liste client/technicien puis une fusion utilisateur | DEC-001 : seule UTILISATEUR. |
 | H1 impose des cardinalités 1,N/1,1 et message 1,1 | DEC-002 : cardinalités corrigées, section 8 ; ticket sans technicien/catégorie autorisé ; plusieurs messages. |
 | H1 présente une catégorie enum | DEC-002 : entité CATEGORIE conservée ; trois valeurs officielles. |
-| H1 comporte téléphone, noms/prénoms ; I prévoit nom_entreprise facultatif | U2 : entreprise obligatoire pour CLIENT ; autres attributs Q01 ; DEC-006 à actualiser. |
+| H1 comporte téléphone, noms/prénoms ; I prévoyait nom_entreprise facultatif | U2 : entreprise obligatoire pour CLIENT, consignée dans DEC-006 ; autres attributs Q01. |
 | P2 cite Express ; U2 semblait exclure MVC pour React | DEC-003 : Fastify accepté selon confirmation étudiante du 30/11 ; MVC backend conservée, React par composants. Pas de confirmation indépendante du professeur. |
 | P1 évoque la base de connaissances | U1 : reportée ; le PDF la présente comme une possibilité. |
-| I propose quatre statuts dont RESOLU | U1 : trois statuts ; RG-010/011 et DEC-005 à actualiser. |
-| I laisse attribution, comptes, produits et messagerie ouverts | U1/U2/U3 : attribution volontaire, seeds, échanges EN_COURS, pas de réouverture ; Q01–Q05. |
-| DEC-004 parle de modification avant envoi | P1/U1 : modification si nécessaire, validation systématique ; préciser le libellé DEC-004 sans affaiblir le contrôle humain. |
-| DEC-007 laisse les choix techniques ouverts | U3 : choix listés section 5/6 ; fournisseur, renouvellement JWT et hébergement restent ouverts. |
+| I proposait quatre statuts dont RESOLU | U1 : trois statuts, repris dans RG-010/011 et DEC-005. |
+| I laissait attribution, comptes, produits et messagerie ouverts | U1/U2/U3 : attribution volontaire, seeds, échanges EN_COURS, pas de réouverture ; Q01–Q05. |
+| Le libellé initial de DEC-004 parlait de modification avant envoi | P1/U1 : DEC-004 v1.1 précise la modification si nécessaire et la validation systématique. |
+| L’ancien libellé de DEC-007 laissait les choix techniques ouverts | U3 : choix des sections 5/6 consignés dans DEC-007 v1.1. Fournisseur, renouvellement JWT et hébergement restent ouverts. |
 | U2 évoque le décodage du JWT frontend ; U3 retient HttpOnly | Le frontend ne lit pas le cookie HttpOnly ; informations de session via réponse serveur autorisée, modalités Q07. |
 | P1 évoque les demandes d'évolution dans le contexte | Les trois catégories imposées sont conservées ; traitement des demandes d'évolution à préciser Q04, sans nouvelle catégorie automatique. |
 | P2 présente la protection renforcée contre prompt injection comme approfondissement | ES-023 socle projet, ES-024 bonus. |
-| PROJECT_STATE contient des paragraphes de suivi anciens | Relevé BACKLOG : #1 DONE, #2 IN PROGRESS ; état direct Project #5 non vérifié. Synchronisation par PM/Codex. |
+| PROJECT_STATE contenait des paragraphes de suivi anciens | Le relevé BACKLOG consulté pendant S00-T02 indiquait #1 DONE et #2 IN PROGRESS. Lors de la finalisation de S00, la lecture directe de Project #5 a confirmé #1 et #2 en DONE. |
 
 ## 10. Questions ouvertes et périmètre reporté
 
@@ -217,6 +219,6 @@ Reportés hors V1 : base de connaissances, profil, vérification email, 2FA, ré
 
 ## 12. Validation et maintenance
 
-Le rapport de remise proposait `IN REVIEW` avant la revue PM. Le 03/12/2026, 00 — Project Management a validé le livrable (`ACCEPTED`) et proposé `DONE`. La lecture directe du même jour confirme que l’issue #2 est ouverte, ses deux critères cochés et son statut Project #5 encore `IN PROGRESS`. La clôture officielle et le rafraîchissement du relevé GitHub attendent l’autorisation de l’étudiant.
+Le rapport de remise du 03/12/2026 proposait `IN REVIEW` avant la revue PM. Project Management a validé le livrable le même jour (`ACCEPTED`). Lors de l’intégration initiale, l’issue #2 était ouverte, ses deux critères cochés et sa carte `IN PROGRESS`. La vérification ultérieure du 03/12/2026, lors de la finalisation de S00, a confirmé la fermeture `completed` de l’issue #2 et son statut `DONE` dans Project #5.
 
-Le handbook résume et référence le présent cahier des charges. La formalisation des choix dans DEC-005, DEC-006 et DEC-007 ainsi que la clarification de DEC-004 sont prévues pour S00-T03, sous la responsabilité de Project Management.
+Le handbook résume le cahier des charges. [DECISIONS.md v1.1](DECISIONS.md) consigne les choix de DEC-005 à DEC-007 et la clarification de DEC-004 validés au titre de S00-T03. Q01 à Q11 restent ouvertes.

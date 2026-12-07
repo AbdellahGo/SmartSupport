@@ -4,9 +4,10 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 
 | Élément | État attesté | Source |
 | --- | --- | --- |
-| Sprint S00 au cadrage | En cours | Brief |
+| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Clôture de la milestone en attente. | [Sprint Review S00](#sprint-review-s00) |
 | Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
-| Cahier des charges | Validé techniquement par Project Management le 3 décembre 2026 et intégré en local. | [Cahier des charges consolidé](REQUIREMENTS.md) |
+| Cahier des charges | Validé par Project Management le 3 décembre 2026 et intégré sur `main`. | [Cahier des charges consolidé](REQUIREMENTS.md) |
+| Journal des décisions | Version 1.1 acceptée par Project Management le 3 décembre 2026. | [Journal des décisions](DECISIONS.md) |
 | Rôles CLIENT et TECHNICIAN | Validés | Brief |
 | Stack principale | Validée. Fastify est accepté dans le cadre scolaire, où le choix du framework est libre. | Confirmation de l’étudiant, 30 novembre 2026 |
 | Corrections de cardinalités | Acceptées | Brief |
@@ -20,7 +21,8 @@ Le handbook décrit le cadrage et rassemble les propositions de conception. Les 
 
 ## Points à traiter
 
-- Préparer l’attribution de S00-T03 après la clôture officielle de S00-T02. La formalisation des choix approuvés dans le journal des décisions relève de S00-T03.
+- Finaliser la clôture administrative de S00 après autorisation.
+- S01-T01 est la prochaine tâche prévue. Elle reste en `TODO` jusqu’à son attribution par Project Management.
 - Traiter les onze questions ouvertes pendant les sprints concernés et finaliser les modèles Merise en S02.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
@@ -42,7 +44,21 @@ L’étudiant a accepté l’[organisation de la collaboration IA v1.1](AI_WORKS
 
 Le contrôle local confirme 87 exigences à identifiants uniques, dont 43 EF, 19 ET et 25 ES. La matrice compte 17 entrées obligatoires officielles, 69 compléments incluant les reports et 1 bonus, avec six champs renseignés par entrée et onze questions ouvertes. Les vérifications sont documentaires.
 
-**GitHub vérifié le 3 décembre 2026** · L’issue #2 est ouverte, ses deux critères sont cochés et le Project #5 l’affiche en `IN PROGRESS`. Sa dépendance #1 est satisfaite. La clôture et le passage officiel à `DONE` attendent l’autorisation. S00-T03, prochaine tâche prévue, est ouverte en `TODO`.
+**GitHub vérifié le 3 décembre 2026 lors de la finalisation de S00** · L’issue #2 est fermée avec le motif `completed`, ses deux critères sont cochés et sa carte est en `DONE` dans Project #5. Sa dépendance #1 est satisfaite.
+
+## Revue documentaire S00-T03
+
+**Validation technique ACCEPTED — 3 décembre 2026.** Project Management a accepté [DECISIONS.md v1.1](DECISIONS.md), sans correction bloquante. Le [rapport du spécialiste](HANDOFF_S00-T03.md) est conservé comme trace de la remise avant revue.
+
+La revue PM a confirmé les huit identifiants DEC, la préservation des arbitrages DEC-001 à DEC-003 et de l’acceptation scolaire de Fastify, la clarification du contrôle humain dans DEC-004, la conformité de DEC-005 à DEC-007 aux choix U1–U3 et le caractère proposé de DEC-008. Elle a vérifié la couverture des 87 références EF/ET/ES, l’absence de référence inconnue et la concordance des onze couples question/sprints avec le cahier des charges.
+
+**GitHub vérifié le 3 décembre 2026** · L’issue #3 est fermée avec le motif `completed`, ses deux critères sont cochés et sa carte est en `DONE`. Sa dépendance #1 est satisfaite. La consignation de la validation PM sur l’issue attend l’autorisation.
+
+## Sprint Review S00
+
+**ACCEPTED — 3 décembre 2026.** Les trois issues de S00 sont fermées avec le motif `completed`, leurs six critères sont cochés et leurs trois cartes sont en `DONE`. La [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) est encore ouverte avec zéro issue ouverte. Sa clôture administrative attend l’autorisation.
+
+[S01-T01](https://github.com/AbdellahGo/SmartSupport/issues/4) est la prochaine tâche prévue. Ses dépendances #2 et #3 sont fermées. L’issue #4 reste ouverte, à 0/2 critères, et sa carte reste en `TODO`.
 
 ## Suivi GitHub
 
@@ -52,9 +68,9 @@ Vues du projet · [Table](https://github.com/users/AbdellahGo/projects/5/views/1
 
 <!-- github-summary:start -->
 
-Relevé GitHub · **31 issues**, **11 milestones**, **1 tâches terminées**. 29 TODO, 1 IN PROGRESS, 0 IN REVIEW, 0 BLOCKED, 1 DONE.
+Relevé GitHub · **31 issues**, **11 milestones**, **3 tâches terminées**. 28 TODO, 0 IN PROGRESS, 0 IN REVIEW, 0 BLOCKED, 3 DONE.
 
-Sprint de suivi · [S00](https://github.com/AbdellahGo/SmartSupport/milestone/1), `IN PROGRESS`.
+Sprint de suivi · [S01](https://github.com/AbdellahGo/SmartSupport/milestone/2), `TODO`.
 
 <!-- github-summary:end -->
 

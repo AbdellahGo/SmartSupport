@@ -1,8 +1,8 @@
 # Décisions SmartSupport
 
-**Version proposée 1.1 — 03/12/2026 — S00-T03 / [Issue #3](https://github.com/AbdellahGo/SmartSupport/issues/3)**
+**Version 1.1 · Validation PM : ACCEPTED · 03/12/2026 · S00-T03 / [Issue #3](https://github.com/AbdellahGo/SmartSupport/issues/3)**
 
-Journal unique destiné à remplacer `docs/DECISIONS.md` après revue de Project Management. Les choix U1–U3 ont été approuvés par l'étudiant et acceptés par PM le 03/12/2026 (rapport S00-T02). La validation du présent journal reste en attente. Le sujet officiel SmartSupport.pdf p. 1–2 prévaut ; le modèle historique n'écrase pas les cardinalités acceptées. Voir [REQUIREMENTS.md](REQUIREMENTS.md) v1.0, [PROJECT_STATE.md](PROJECT_STATE.md) et [HANDOFF_S00-T02.md](HANDOFF_S00-T02.md). Les références EF/ET/ES désignent les exigences existantes, non de nouvelles tâches. Les références Q renvoient à la section 10 de REQUIREMENTS.md.
+Project Management a accepté ce journal le 03/12/2026 au titre de S00-T03. Les choix U1–U3 ont été approuvés par l’étudiant et acceptés lors de la revue S00-T02. Le sujet officiel SmartSupport.pdf p. 1–2 prévaut et les cardinalités acceptées s’appliquent au modèle. Voir [REQUIREMENTS.md](REQUIREMENTS.md) v1.0, [PROJECT_STATE.md](PROJECT_STATE.md) et le [rapport de remise S00-T03](HANDOFF_S00-T03.md). Les références EF/ET/ES renvoient aux exigences existantes et les références Q à la section 10 du cahier des charges.
 
 ## DEC-001 — Deux rôles et une seule entité UTILISATEUR
 
