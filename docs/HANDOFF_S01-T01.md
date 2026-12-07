@@ -1,9 +1,9 @@
 # HANDOFF REPORT — SmartSupport
 
 - **Task ID / Issue / Assistant / Date :** S01-T01 — Rédiger les User Stories et leurs critères / [#4](https://github.com/AbdellahGo/SmartSupport/issues/4) / 01 — Business Analysis & User Flows / 07/12/2026.
-- **Destinataire :** 00 — Project Management, après revue de l’étudiant.
+- **Destinataire :** 00 — Project Management, validation étudiante obtenue le 07/12/2026 à 16 h 08 (heure de Paris).
 - **Travail réalisé :** organisation des six Epics, rédaction du catalogue fonctionnel, critères nominaux et cas d’échec/limites, critères transverses, matrice des 87 exigences, maintien de Q01–Q11 et contrôle documentaire.
-- **Livrable :** `USER_STORIES.md` v1.0 proposée ; destination après acceptation `docs/USER_STORIES.md`.
+- **Livrable :** `USER_STORIES.md` v1.0 approuvée par l’étudiant, soumise à PM ; destination après acceptation `docs/USER_STORIES.md`.
 - **Fichiers modifiés :** deux fichiers de remise dans ChatGPT (`USER_STORIES.md`, `HANDOFF_S01-T01.md`) ; aucun fichier du dépôt, aucun MCD, contrat API, code, issue ou statut modifié.
 
 ## Critères d’acceptation
@@ -38,19 +38,25 @@ Aucun test applicatif, Postman, SQL, sécurité dynamique, test de concurrence r
 ## Décisions appliquées et propositions
 
 - DEC-001 à DEC-007 appliquées sans modification ; DEC-008 demeure une proposition. Les six Epics, la convention EP/US/CA/CT, les quatre exemples et les séparations fonctionnelles ont été approuvés par l’étudiant avant rédaction.
-- Les 19 stories supplémentaires, les 10 groupes CT, la granularité des critères, les renvois et l’ordre du document constituent des propositions de formalisation à valider. Les critères conditionnels Q02/Q03/Q04/Q05 ne fixent ni nouvelles permissions, ni transitions détaillées, ni compteurs définitifs. Le contrôle du texte final validé avant envoi découle de DEC-004 ; aucun stockage particulier de brouillon ou nombre de boutons n’est imposé.
+- Les 19 stories supplémentaires, les 10 groupes CT, la granularité des critères, les renvois et l’ordre du document sont des choix de formalisation approuvés par l’étudiant ; revue PM en attente. Les critères conditionnels Q02/Q03/Q04/Q05 ne fixent ni nouvelles permissions, ni transitions détaillées, ni compteurs définitifs. Le contrôle du texte final validé avant envoi découle de DEC-004 ; aucun stockage particulier de brouillon ou nombre de boutons n’est imposé.
 - Les seeds, contraintes de sécurité, stack et obligations de production ne deviennent pas artificiellement des stories avec un troisième rôle.
 
 ## Blocages et risques
 
 - Q01–Q11 restent ouvertes : notamment permissions technicien, concurrence libération/clôture/envoi, tri et correction/relance, portée des filtres/indicateurs, JWT, fournisseur IA, RGPD et hébergement. Les scénarios concernés devront être précisés dans les sprints affectés. Aucun blocage à la revue du catalogue.
 - Statut direct Project #5 non vérifié. BACKLOG distant affiche S00 DONE et S01-T01 TODO ; PM a autorisé l’activation pédagogique et demandé IN PROGRESS. Ne pas confondre ce statut demandé avec celui enregistré. PROJECT_STATE contient encore une mention administrative de clôture S00 en attente malgré la confirmation de l’étudiant.
-- Catalogue complet en attente de validation de l’étudiant puis PM ; les futurs critères de test dépendant de questions ouvertes ne sont pas considérés comme exécutables dans leur intégralité à ce stade.
+- Catalogue complet approuvé par l’étudiant ; validation PM en attente ; les futurs critères de test dépendant de questions ouvertes ne sont pas considérés comme exécutables dans leur intégralité à ce stade.
+
+## Validation étudiante finale — 07/12/2026, 16 h 08 (heure de Paris)
+
+Les huit éléments sont acceptés : les 23 stories et leur périmètre, les 129 critères, les priorités HIGH/MEDIUM, les dix groupes CT, la matrice des 87 exigences, les onze questions ouvertes, les reports et le bonus, et les deux livrables. Aucun élément à revoir ni remarque. Aucun changement fonctionnel demandé.
+
+Contrôle de transmission effectué : comparaison Python exacte des sections 2 à 9 du catalogue avant/après mise à jour des seules mentions de validation ; contenu identique. Comptage renouvelé : 23 stories, 129 critères US distincts, 27 critères CT distincts, 87 lignes d’exigences distinctes et 11 questions distinctes. Nouvelle lecture de l’issue #4 et de BACKLOG.md sur main : issue ouverte, 0/2 critères cochés, backlog TODO (blob inchangé). Statut direct Project #5 toujours non vérifié. Aucun test applicatif ni modification distante.
 
 ## Validation / statut
 
-- **Validation technique :** revue documentaire du spécialiste satisfaisante ; validation du catalogue complet par l’étudiant et PM en attente.
-- **Statut proposé :** IN REVIEW après accord de l’étudiant ; pas DONE.
+- **Validation technique :** revue documentaire du spécialiste satisfaisante ; validation étudiante ACCEPTED le 07/12/2026 (8/8, aucune remarque) ; validation PM en attente.
+- **Statut proposé :** IN REVIEW ; pas DONE.
 - **État GitHub constaté :** #4 ouverte, 0/2 critères cochés ; dernier BACKLOG TODO ; statut direct Project #5 NON VÉRIFIÉ. Aucun changement distant.
 
 ## Métadonnées et synchronisations
@@ -63,4 +69,4 @@ Aucun test applicatif, Postman, SQL, sécurité dynamique, test de concurrence r
   - BACKLOG.md : `9797369961edf355a0fa943676cf23249cfc2324`
   - PROJECT_STATE.md : `94a315d47b42573bcbc7a90d3693322d6c2a4610`
 - **Documentation actualisée :** seulement les deux livrables ChatGPT. Après validation, PM/Codex vérifie l’absence de doublon puis intègre `docs/USER_STORIES.md`, ajoute un lien et une synthèse dans `docs/index.html`, consigne la revue dans `PROJECT_STATE.md`, et rafraîchit le suivi via `node docs/refresh-github-project.cjs` après les opérations autorisées. Conserver REQUIREMENTS, DECISIONS, Q et modèles sans changement. Ne pas écraser une version plus récente sans comparaison.
-- **Prochaine action :** étudiant relit et valide ou demande correction ; PM vérifie le catalogue et les critères #4, confirme le statut direct du projet, coordonne l’intégration et la mise à jour des cases/statuts après autorisation. Ne commencer S01-T02 qu’après validation de S01-T01 et confirmation de ses prérequis. S01-T03 reste hors périmètre.
+- **Prochaine action :** validation étudiante obtenue sans réserve ; PM vérifie le catalogue et les critères #4, confirme le statut direct du projet, coordonne l’intégration et la mise à jour des cases/statuts après autorisation. Ne commencer S01-T02 qu’après validation de S01-T01 et confirmation de ses prérequis. S01-T03 reste hors périmètre.

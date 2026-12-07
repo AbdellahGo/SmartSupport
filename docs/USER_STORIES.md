@@ -1,8 +1,8 @@
 # SmartSupport — Catalogue des User Stories
 
-**Version 1.0 proposée · 07/12/2026 · S01-T01 · [Issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4)**
+**Version 1.0 — approuvée par l’étudiant, soumise à PM · 07/12/2026 · S01-T01 · [Issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4)**
 
-**Auteur :** 01 — Business Analysis & User Flows. **Validation :** catalogue complet soumis à l’étudiant puis à 00 — Project Management. Les quatre exemples US-001 à US-004 et l’organisation ont été approuvés par l’étudiant ; les autres stories et leur découpage sont proposés pour revue.
+**Auteur :** 01 — Business Analysis & User Flows. **Validation :** catalogue complet approuvé par l’étudiant le 07/12/2026 à 16 h 08 (heure de Paris), sans remarque ni correction demandée. Validation finale de 00 — Project Management en attente.
 
 ## 1. Objectif et sources
 
@@ -17,7 +17,7 @@ Traduire le cahier des charges accepté en besoins et résultats vérifiables po
 | PROJECT_STATE.md sur main | blob `94a315d47b42573bcbc7a90d3693322d6c2a4610` |
 | SmartSupport.pdf | p. 1–2, texte extrait et relu le 07/12/2026 |
 | Issue #4 et Task Brief | 07/12/2026 ; activation pédagogique autorisée par PM |
-| Validation de l’étudiant | US-001–004, six Epics, convention des IDs et séparations approuvées |
+| Validation de l’étudiant | Organisation et quatre exemples approuvés ; validation finale des huit éléments du catalogue le 07/12/2026, sans réserve |
 
 Les SHA ci-dessus sont des SHA de blobs, non un commit HEAD. Les données de la matrice importée (ID, libellé, source, nature, priorité) et les lignes Q01–Q11 correspondent aux données distantes consultées : 98 lignes comparées via empreinte FNV-1a sur ces champs, identique (`2639037780`). Les anciens renvois DEC de la copie ne sont pas utilisés comme décisions actuelles : la version distante v1.1 fait foi.
 
@@ -779,8 +779,8 @@ Formulation et rattachement repris de REQUIREMENTS.md §10. Le catalogue ne clô
 
 ### Limites et statut
 
-Aucun test applicatif, Postman, SQL, sécurité dynamique ou rendu du handbook exécuté. Aucun working tree local ou commit HEAD contrôlé. Aucun accès direct au champ Status du Project #5. Issue #4 ouverte, critères non cochés ; dernier BACKLOG TODO, activation pédagogique PM autorisée et statut demandé IN PROGRESS. Clôture S00 attestée par l’étudiant et les trois issues fermées lors de la vérification initiale du 07/12/2026. PROJECT_STATE contient encore une mention administrative ancienne à synchroniser.
+Aucun test applicatif, Postman, SQL, sécurité dynamique ou rendu du handbook exécuté. Aucun working tree local ou commit HEAD contrôlé. Aucun accès direct au champ Status du Project #5. Issue #4 ouverte, critères non cochés ; dernier BACKLOG TODO, activation pédagogique PM autorisée et statut demandé IN PROGRESS. Issue #4 et BACKLOG revérifiés en lecture seule le 07/12/2026 lors de la transmission finale. Clôture S00 attestée par l’étudiant et les trois issues fermées lors de la vérification initiale du 07/12/2026. PROJECT_STATE contient encore une mention administrative ancienne à synchroniser.
 
-Les règles de portée et modalités non déterminées restent conditionnelles : droits de lecture/correction/relance, conditions détaillées de clôture et concurrence, recherches/compteurs, formats et limites, actualisation, fournisseur, sessions et production. Les références supplémentaires, titres et découpage sont des propositions de documentation, sans nouvel arbitrage métier.
+Les règles de portée et modalités non déterminées restent conditionnelles : droits de lecture/correction/relance, conditions détaillées de clôture et concurrence, recherches/compteurs, formats et limites, actualisation, fournisseur, sessions et production. Les références supplémentaires, titres et découpage constituent une formalisation documentaire approuvée par l’étudiant, sans nouvel arbitrage métier ; revue PM en attente.
 
-**Validation étudiante du catalogue complet : en attente. Validation finale PM : en attente. Statut proposé à PM : IN REVIEW après revue étudiante ; aucun changement distant.** S01-T02 et S01-T03 non commencées. Après acceptation, intégrer ce fichier unique dans docs/ et synchroniser le handbook et PROJECT_STATE par PM/Codex sur autorisation.
+**Validation étudiante du catalogue complet : ACCEPTED le 07/12/2026, 8/8 éléments approuvés, aucune remarque. Validation finale PM : en attente. Statut proposé à PM : IN REVIEW ; aucun changement distant.** S01-T02 et S01-T03 non commencées. Après acceptation, intégrer ce fichier unique dans docs/ et synchroniser le handbook et PROJECT_STATE par PM/Codex sur autorisation.
