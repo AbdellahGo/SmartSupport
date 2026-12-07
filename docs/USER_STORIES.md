@@ -1,8 +1,8 @@
 # SmartSupport — Catalogue des User Stories
 
-**Version 1.0 — approuvée par l’étudiant, soumise à PM · 07/12/2026 · S01-T01 · [Issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4)**
+**Version 1.0 · Validation étudiante et PM ACCEPTED le 07/12/2026 · S01-T01 · [Issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4)**
 
-**Auteur :** 01 — Business Analysis & User Flows. **Validation :** catalogue complet approuvé par l’étudiant le 07/12/2026 à 16 h 08 (heure de Paris), sans remarque ni correction demandée. Validation finale de 00 — Project Management en attente.
+**Auteur** · 01 — Business Analysis & User Flows. L’étudiant a approuvé le catalogue complet le 07/12/2026 à 16 h 08 (heure de Paris), sans remarque ni correction demandée. 00 — Project Management a accepté la revue documentaire le même jour.
 
 ## 1. Objectif et sources
 
@@ -772,15 +772,15 @@ Formulation et rattachement repris de REQUIREMENTS.md §10. Le catalogue ne clô
 
 ### Critères officiels de l’issue #4
 
-| Critère | Résultat proposé pour revue |
+| Critère | Résultat de la revue PM |
 |---|---|
 | Chaque story relie un acteur, un but et des critères observables. | Satisfait documentaire : §§4–6 ; critères conditionnels signalés. |
-| Le livrable et les vérifications sont disponibles pour revue. | Satisfait pour remise : présent catalogue, matrice §8 et rapport Handoff. |
+| Le livrable et les vérifications sont disponibles pour revue. | Satisfait au niveau documentaire. Voir le présent catalogue, la matrice §8 et le rapport de remise. |
 
 ### Limites et statut
 
-Aucun test applicatif, Postman, SQL, sécurité dynamique ou rendu du handbook exécuté. Aucun working tree local ou commit HEAD contrôlé. Aucun accès direct au champ Status du Project #5. Issue #4 ouverte, critères non cochés ; dernier BACKLOG TODO, activation pédagogique PM autorisée et statut demandé IN PROGRESS. Issue #4 et BACKLOG revérifiés en lecture seule le 07/12/2026 lors de la transmission finale. Clôture S00 attestée par l’étudiant et les trois issues fermées lors de la vérification initiale du 07/12/2026. PROJECT_STATE contient encore une mention administrative ancienne à synchroniser.
+Lors de la remise du 07/12/2026, le spécialiste avait relevé l’issue #4 ouverte, ses deux critères décochés et un backlog versionné à `TODO`. Le [rapport de remise](HANDOFF_S01-T01.md) conserve les observations et limites de cette vérification.
 
-Les règles de portée et modalités non déterminées restent conditionnelles : droits de lecture/correction/relance, conditions détaillées de clôture et concurrence, recherches/compteurs, formats et limites, actualisation, fournisseur, sessions et production. Les références supplémentaires, titres et découpage constituent une formalisation documentaire approuvée par l’étudiant, sans nouvel arbitrage métier ; revue PM en attente.
+Les règles de portée et modalités non déterminées restent conditionnelles : droits de lecture/correction/relance, conditions détaillées de clôture et concurrence, recherches/compteurs, formats et limites, actualisation, fournisseur, sessions et production. Les références supplémentaires, titres et découpage constituent une formalisation documentaire approuvée par l’étudiant et Project Management, sans nouvel arbitrage métier.
 
-**Validation étudiante du catalogue complet : ACCEPTED le 07/12/2026, 8/8 éléments approuvés, aucune remarque. Validation finale PM : en attente. Statut proposé à PM : IN REVIEW ; aucun changement distant.** S01-T02 et S01-T03 non commencées. Après acceptation, intégrer ce fichier unique dans docs/ et synchroniser le handbook et PROJECT_STATE par PM/Codex sur autorisation.
+**Validation PM ACCEPTED le 07/12/2026.** Les deux critères officiels sont satisfaits au niveau documentaire. Project Management propose `DONE`. La vérification directe du même jour confirme l’issue #4 ouverte, ses deux cases décochées et sa carte `IN PROGRESS` dans Project #5. La clôture officielle attend l’autorisation de l’étudiant. Les constats figurent dans [PROJECT_STATE.md](PROJECT_STATE.md#revue-documentaire-s01-t01).

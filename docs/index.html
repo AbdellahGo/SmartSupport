@@ -13,7 +13,7 @@
 <aside class="sidebar" aria-label="Sommaire">
   <a class="brand" href="#apercu"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v12h-8l-4 3v-3H4z"/><path d="M8 9h8m-8 4h5"/></svg></span><span><strong>SmartSupport</strong><small>Documentation de projet</small></span></a>
   <button class="menu-button js-control" id="menu-toggle" type="button" aria-expanded="false" aria-controls="toc">Sommaire</button>
-  <nav id="toc" aria-label="Sections du handbook"><div class="nav-group"><p>Cadrage</p><a href="#apercu" aria-current="location">Vue d’ensemble</a><a href="#exigences">Périmètre et rôles</a><a href="#sitemap">Pages proposées</a><a href="#parcours">Parcours utilisateur</a><a href="#regles">Règles métier</a></div>
+  <nav id="toc" aria-label="Sections du handbook"><div class="nav-group"><p>Cadrage</p><a href="#apercu" aria-current="location">Vue d’ensemble</a><a href="#exigences">Périmètre et rôles</a><a href="#user-stories">User Stories</a><a href="#sitemap">Pages proposées</a><a href="#parcours">Parcours utilisateur</a><a href="#regles">Règles métier</a></div>
 <div class="nav-group"><p>Conception</p><a href="#donnees">Modèle de données</a><a href="#architecture">Architecture technique</a><a href="#securite">Sécurité</a><a href="#api">API REST</a></div>
 <div class="nav-group"><p>Pilotage</p><a href="#roadmap">Roadmap</a><a href="#backlog">Backlog</a><a href="#decisions">Décisions</a><a href="#methode">Méthode pédagogique</a><a href="#environnement-ia">Environnement IA</a></div></nav>
 </aside>
@@ -89,6 +89,35 @@
 <tr><th scope="row">Q10</th><td>Conservation, droits RGPD, suppression légitime distincte de la suppression fonctionnelle et contenu des logs.</td><td>S01/S09</td></tr>
 <tr><th scope="row">Q11</th><td>Hébergement, configuration de HTTPS en production et gestion des secrets.</td><td>S10</td></tr>
 </tbody></table></div>
+</section>
+<section class="chapter" id="user-stories" aria-labelledby="h-user-stories">
+<h2 id="h-user-stories">User Stories</h2>
+<p><span class="badge badge-ok">Étudiant et PM · ACCEPTED</span> Le catalogue v1.0 de S01-T01 a été accepté le 7 décembre 2026. La validation porte sur le catalogue et ses critères documentaires. <a href="USER_STORIES.md">Ouvrir le catalogue complet</a> · <a href="PROJECT_STATE.md#revue-documentaire-s01-t01">Consulter la preuve de revue</a></p>
+<div class="overview-grid" aria-label="Statistiques des User Stories">
+  <article class="card"><p class="card-label">User Stories</p><h3>23</h3><p class="small">6 Epics · 18 HIGH · 5 MEDIUM</p></article>
+  <article class="card"><p class="card-label">Critères d’acceptation</p><h3>129</h3><p class="small">27 contrôles supplémentaires dans 10 groupes CT</p></article>
+  <article class="card"><p class="card-label">Exigences référencées</p><h3>87 sur 87</h3><p class="small">43 fonctionnelles, 19 techniques, 25 de sécurité</p></article>
+</div>
+<div class="two-col">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Les six Epics">
+    <table><caption>Les six Epics</caption><thead><tr><th scope="col">Epic</th><th scope="col">Domaine</th><th scope="col">Stories</th></tr></thead><tbody>
+      <tr><th scope="row">EP-01</th><td>Authentification et accès</td><td>3</td></tr>
+      <tr><th scope="row">EP-02</th><td>Gestion des tickets client</td><td>2</td></tr>
+      <tr><th scope="row">EP-03</th><td>Prise en charge des tickets</td><td>6</td></tr>
+      <tr><th scope="row">EP-04</th><td>Messagerie et échanges</td><td>3</td></tr>
+      <tr><th scope="row">EP-05</th><td>Assistance intelligente</td><td>4</td></tr>
+      <tr><th scope="row">EP-06</th><td>Recherche et tableaux de bord</td><td>5</td></tr>
+    </tbody></table>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Répartition des User Stories par acteur et priorité">
+    <table><caption>Répartition par acteur et priorité</caption><thead><tr><th scope="col">Acteur</th><th scope="col">HIGH</th><th scope="col">MEDIUM</th><th scope="col">Total</th></tr></thead><tbody>
+      <tr><th scope="row">CLIENT</th><td>5</td><td>0</td><td>5</td></tr>
+      <tr><th scope="row">TECHNICIAN</th><td>10</td><td>2</td><td>12</td></tr>
+      <tr><th scope="row">CLIENT ou TECHNICIAN, selon habilitation</th><td>3</td><td>3</td><td>6</td></tr>
+    </tbody><tfoot><tr><th scope="row">Total</th><td>18</td><td>5</td><td>23</td></tr></tfoot></table>
+  </div>
+</div>
+<p>La matrice relie 63 exigences à des stories et 19 à des contrôles transverses uniquement. Elle recense aussi un jalon d’arbitrage, trois exigences reportées et un bonus. Les critères conditionnels restent liés aux <a href="#questions-ouvertes">onze questions ouvertes</a>.</p>
 </section>
 <section class="chapter" id="sitemap" aria-labelledby="h-sitemap">
 <h2 id="h-sitemap">Pages proposées</h2>

@@ -4,10 +4,11 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 
 | Élément | État attesté | Source |
 | --- | --- | --- |
-| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Clôture de la milestone en attente. | [Sprint Review S00](#sprint-review-s00) |
+| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Milestone #1 encore ouverte le 7 décembre, avec les trois cartes en DONE. | [Sprint Review S00](#sprint-review-s00) |
 | Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
 | Cahier des charges | Validé par Project Management le 3 décembre 2026 et intégré sur `main`. | [Cahier des charges consolidé](REQUIREMENTS.md) |
 | Journal des décisions | Version 1.1 acceptée par Project Management le 3 décembre 2026. | [Journal des décisions](DECISIONS.md) |
+| Catalogue des User Stories | Version 1.0 acceptée par l’étudiant et Project Management le 7 décembre 2026. | [Revue documentaire S01-T01](#revue-documentaire-s01-t01) |
 | Rôles CLIENT et TECHNICIAN | Validés | Brief |
 | Stack principale | Validée. Fastify est accepté dans le cadre scolaire, où le choix du framework est libre. | Confirmation de l’étudiant, 30 novembre 2026 |
 | Corrections de cardinalités | Acceptées | Brief |
@@ -21,8 +22,8 @@ Le handbook décrit le cadrage et rassemble les propositions de conception. Les 
 
 ## Points à traiter
 
-- Finaliser la clôture administrative de S00 après autorisation.
-- S01-T01 est la prochaine tâche prévue. Elle reste en `TODO` jusqu’à son attribution par Project Management.
+- La milestone S00 est ouverte après vérification sur GitHub.
+- Finaliser la clôture de S01-T01 sur autorisation. S01-T02 est la prochaine tâche prévue, en `TODO`.
 - Traiter les onze questions ouvertes pendant les sprints concernés et finaliser les modèles Merise en S02.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
@@ -56,9 +57,19 @@ La revue PM a confirmé les huit identifiants DEC, la préservation des arbitrag
 
 ## Sprint Review S00
 
-**ACCEPTED — 3 décembre 2026.** Les trois issues de S00 sont fermées avec le motif `completed`, leurs six critères sont cochés et leurs trois cartes sont en `DONE`. La [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) est encore ouverte avec zéro issue ouverte. Sa clôture administrative attend l’autorisation.
+**ACCEPTED — 3 décembre 2026.** Lors de la revue, les trois issues de S00 étaient fermées avec le motif `completed` et leurs six critères cochés. La lecture directe du 7 décembre confirme les trois cartes `DONE` et la [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) ouverte, avec trois issues fermées et zéro issue ouverte.
 
-[S01-T01](https://github.com/AbdellahGo/SmartSupport/issues/4) est la prochaine tâche prévue. Ses dépendances #2 et #3 sont fermées. L’issue #4 reste ouverte, à 0/2 critères, et sa carte reste en `TODO`.
+## Revue documentaire S01-T01
+
+**Validation étudiante et PM ACCEPTED — 7 décembre 2026.** Project Management a validé le [catalogue v1.0](USER_STORIES.md) et le [rapport de remise](HANDOFF_S01-T01.md), sans correction bloquante ni nouvel arbitrage métier ou technique.
+
+La revue a confirmé 6 Epics, 23 User Stories (18 HIGH, 5 MEDIUM), 129 critères d’acceptation distincts et 27 contrôles distincts répartis en 10 groupes CT. Le contrôle local confirme les 87 exigences, leurs libellés, natures et priorités, la correspondance des renvois dans les deux sens et les 11 questions ouvertes avec leurs sprints. Les reports et le bonus sont conservés.
+
+Les deux critères officiels sont satisfaits au niveau documentaire. Chaque story relie un acteur, un but et des critères observables. Le catalogue et le rapport de remise fournissent les vérifications. Aucun test applicatif n’a été exécuté.
+
+**GitHub vérifié le 7 décembre 2026** · [L’issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4) est ouverte avec 0/2 cases cochées. Ses dépendances #2 et #3 sont fermées avec le motif `completed` et leurs cartes sont en `DONE`. Project #5 affiche S01-T01 en `IN PROGRESS`, alors que le backlog versionné affiche `TODO`. La mise à jour de l’issue, le passage à `DONE` et le rafraîchissement du relevé attendent les opérations autorisées.
+
+S01-T02 est la prochaine tâche prévue. Les issues #5 et #6 sont ouvertes, chacune dépend de #4 et leurs cartes restent en `TODO`.
 
 ## Suivi GitHub
 
