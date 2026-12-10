@@ -87,6 +87,8 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 | EF-042 | Permettre au LLM de s'appuyer sur une base de connaissances JSON/Markdown. | P1 (à envisager) ; U1 | C | L | Reporté, DEC-006 |
 | EF-043 | Limiter l'application à CLIENT et TECHNICIAN ; aucun ADMIN. | TB ; D | C | H | DEC-001 ; RG-001 |
 
+**Précision EF-041 (ARB-13).** En cas d’échec du tri initial, catégorie et priorité restent absentes en l’absence de correction humaine valide concurrente. Une correction humaine valide est conservée et le résultat d’une analyse devenue obsolète est ignoré. Voir [DEC-002 et DEC-007](DECISIONS.md) et [RG-005/006](BUSINESS_RULES.md#7-classement-et-validation-ia).
+
 ## 5. Matrice de traçabilité technique
 
 | ID | Exigence | Source | Nature | Priorité | Décision / question |
@@ -147,11 +149,11 @@ Le projet vise les compétences du BTS SIO SLAM mentionnées dans le sujet : ass
 |---|---|---|---|
 | Création | — | OUVERT | Client authentifié ; aucun technicien ; produit obligatoire |
 | Attribution | OUVERT | EN_COURS | Technicien authentifié ; une seule prise concurrente réussit |
-| Libération | EN_COURS | OUVERT | Responsable actuel ; retirer l'attribution, conserver tous les messages |
+| Libération | EN_COURS | OUVERT | Responsable actuel ; confirmation explicite ; retirer l'attribution, conserver tous les messages |
 | Échange | EN_COURS | EN_COURS | Client propriétaire ou technicien responsable uniquement |
-| Clôture | EN_COURS | FERME | Responsable actuel ; confirmation ; conserver dernier responsable |
+| Clôture | EN_COURS | FERME | Responsable actuel ; confirmation ; conserver dernier responsable et messages ; réponse préalable, accord client et classement complet non requis |
 
-OUVERT et FERME : lecture des messages déjà envoyés autorisée aux acteurs habilités, aucun nouveau message. FERME : pas de réouverture en V1. Les modalités précises (dont clôture et correction manuelle, droits de lecture des techniciens) sont à formaliser en S01. L'historique « mes tickets traités » ne représente pas un historique exhaustif des attributions.
+OUVERT et FERME : lecture des messages déjà envoyés autorisée aux acteurs habilités, aucun nouveau message. FERME : pas de réouverture en V1. Les droits de lecture, la correction et les conditions des transitions sont détaillés dans [BUSINESS_RULES.md](BUSINESS_RULES.md) et [DECISIONS.md v1.2](DECISIONS.md). L'historique « mes tickets traités » ne représente pas un historique exhaustif des attributions.
 
 ## 8. Contraintes de données (sans MCD définitif)
 
@@ -164,7 +166,7 @@ OUVERT et FERME : lecture des messages déjà envoyés autorisée aux acteurs ha
 | TICKET — Contenir — MESSAGE | 0,N | 1,1 |
 | UTILISATEUR — Écrire — MESSAGE | 0,N | 1,1 |
 
-Source : DEC-001/002, Task Brief et index.html. Le créateur est CLIENT ; le responsable, s'il existe, est TECHNICIAN. Chaque message a un auteur et un ticket. CATEGORIE reste une entité dédiée. La priorité peut être absente. Le nom d'entreprise est obligatoire à l'inscription CLIENT, pas nécessairement pour TECHNICIAN. La définition exacte des attributs (nom, prénom, téléphone, dates, contraintes) relève de S01/S02. Aucun changement de cardinalité proposé.
+Source : DEC-001/002, Task Brief et index.html. Le créateur est CLIENT ; le responsable, s'il existe, est TECHNICIAN. Chaque message a un auteur et un ticket. CATEGORIE reste une entité dédiée. La priorité peut être absente. Le nom d'entreprise est obligatoire à l'inscription CLIENT, pas nécessairement pour TECHNICIAN. Les attributs métier des comptes et des produits sont validés dans [BUSINESS_RULES §6](BUSINESS_RULES.md#6-attributs-métier-comptes-et-produits). Les types et contraintes physiques relèvent de S02/S04. Aucun changement de cardinalité proposé.
 
 ## 9. Écarts et résolutions
 
@@ -190,19 +192,19 @@ Les écarts ci-dessous ont été relevés lors de S00-T02 le 03/12/2026. Les ren
 
 ## 10. Questions ouvertes et périmètre reporté
 
-| Réf. | Question à traiter | Sprint responsable |
-|---|---|---|
-| Q01 | Attributs obligatoires des comptes hors email, mot de passe et entreprise CLIENT ; téléphone ; modalités sécurisées des seeds. | S01/S02/S04 |
-| Q02 | Droits de lecture des techniciens sur tickets attribués à d'autres, droits de correction et de relance du tri. | S01 |
-| Q03 | Conditions précises de clôture/libération, maintien du responsable final et cas de concurrence avec envoi. | S01/S02 |
-| Q04 | Catégorisation des demandes d'évolution, tri absent visible, correction et relance concurrentes, traitement des valeurs invalides. | S01/S06 |
-| Q05 | Portée des filtres/recherche/statistiques par rôle, compteurs, modalités d'actualisation des échanges. | S01/S07/S08 |
-| Q06 | Routes et contrats API, structure des dossiers, erreurs et configuration des origines. | S01/S03 |
-| Q07 | Durées, renouvellement, déconnexion/invalidation JWT, protection CSRF, informations de session frontend, limites de connexion. | S03/S04 |
-| Q08 | Fournisseur/modèle LLM définitif, coût/quota, modalités de timeout, filtrage, validation et cadrage des prompts. | S06 |
-| Q09 | MCD/MLD/MPD définitifs, contraintes SQL, atomicité de l'attribution. | S02/S05 |
-| Q10 | Conservation des données, droits RGPD, suppression légitime distincte de l'interdiction de suppression fonctionnelle, contenu des logs. | S01/S09 |
-| Q11 | Hébergement, HTTPS, configuration production et gestion des secrets. | S10 |
+| Réf. | Question d’origine | Sprints d’origine | Résolution après S01 |
+|---|---|---|---|
+| Q01 | Attributs obligatoires des comptes hors email, mot de passe et entreprise CLIENT ; téléphone ; modalités sécurisées des seeds. | S01/S02/S04 | Partielle |
+| Q02 | Droits de lecture des techniciens sur tickets attribués à d'autres, droits de correction et de relance du tri. | S01 | Résolue métier |
+| Q03 | Conditions précises de clôture/libération, maintien du responsable final et cas de concurrence avec envoi. | S01/S02 | Partielle |
+| Q04 | Catégorisation des demandes d'évolution, tri absent visible, correction et relance concurrentes, traitement des valeurs invalides. | S01/S06 | Partielle |
+| Q05 | Portée des filtres/recherche/statistiques par rôle, compteurs, modalités d'actualisation des échanges. | S01/S07/S08 | Partielle |
+| Q06 | Routes et contrats API, structure des dossiers, erreurs et configuration des origines. | S01/S03 | Partielle |
+| Q07 | Durées, renouvellement, déconnexion/invalidation JWT, protection CSRF, informations de session frontend, limites de connexion. | S03/S04 | Ouverte |
+| Q08 | Fournisseur/modèle LLM définitif, coût/quota, modalités de timeout, filtrage, validation et cadrage des prompts. | S06 | Ouverte |
+| Q09 | MCD/MLD/MPD définitifs, contraintes SQL, atomicité de l'attribution. | S02/S05 | Ouverte |
+| Q10 | Conservation des données, droits RGPD, suppression légitime distincte de l'interdiction de suppression fonctionnelle, contenu des logs. | S01/S09 | Partielle |
+| Q11 | Hébergement, HTTPS, configuration production et gestion des secrets. | S10 | Ouverte |
 
 Reportés hors V1 : base de connaissances, profil, vérification email, 2FA, récupération du mot de passe, réouverture. Pas d'audit complexe. Pièces jointes, notifications email et messagerie temps réel ne sont pas retenues dans le socle (recommandations de report, non exigences officielles). Aucun ajout d'ADMIN. Le bonus ES-024 reste distinct du socle obligatoire de sécurité.
 
@@ -221,4 +223,4 @@ Reportés hors V1 : base de connaissances, profil, vérification email, 2FA, ré
 
 Le rapport de remise du 03/12/2026 proposait `IN REVIEW` avant la revue PM. Project Management a validé le livrable le même jour (`ACCEPTED`). Lors de l’intégration initiale, l’issue #2 était ouverte, ses deux critères cochés et sa carte `IN PROGRESS`. La vérification ultérieure du 03/12/2026, lors de la finalisation de S00, a confirmé la fermeture `completed` de l’issue #2 et son statut `DONE` dans Project #5.
 
-Le handbook résume le cahier des charges. [DECISIONS.md v1.1](DECISIONS.md) consigne les choix de DEC-005 à DEC-007 et la clarification de DEC-004 validés au titre de S00-T03. Q01 à Q11 restent ouvertes.
+Le handbook résume le cahier des charges. [DECISIONS.md v1.1](DECISIONS.md) consigne les choix de DEC-005 à DEC-007 et la clarification de DEC-004 validés au titre de S00-T03. [DECISIONS.md v1.2](DECISIONS.md) intègre les arbitrages S01-T03. La section 10 conserve les questions d’origine, leurs sprints et l’état de chacune. Les modalités restantes sont précisées dans [BUSINESS_RULES §11](BUSINESS_RULES.md#11-questions-restantes).

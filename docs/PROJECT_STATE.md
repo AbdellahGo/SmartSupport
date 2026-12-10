@@ -4,27 +4,28 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 
 | Élément | État attesté | Source |
 | --- | --- | --- |
-| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Milestone #1 encore ouverte le 7 décembre, avec les trois cartes en DONE. | [Sprint Review S00](#sprint-review-s00) |
+| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Milestone #1 toujours ouverte le 10 décembre, avec les trois cartes en DONE. | [Sprint Review S00](#sprint-review-s00) |
 | Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
 | Cahier des charges | Validé par Project Management le 3 décembre 2026 et intégré sur `main`. | [Cahier des charges consolidé](REQUIREMENTS.md) |
-| Journal des décisions | Version 1.1 acceptée par Project Management le 3 décembre 2026. | [Journal des décisions](DECISIONS.md) |
+| Journal des décisions | Version 1.2 acceptée par Project Management le 10 décembre 2026 et intégrée localement. | [Journal des décisions](DECISIONS.md) |
 | Catalogue des User Stories | Version 1.0 acceptée par l’étudiant et Project Management le 7 décembre 2026. | [Revue documentaire S01-T01](#revue-documentaire-s01-t01) |
 | Rôles CLIENT et TECHNICIAN | Validés | Brief |
 | Stack principale | Validée. Fastify est accepté dans le cadre scolaire, où le choix du framework est libre. | Confirmation de l’étudiant, 30 novembre 2026 |
 | Corrections de cardinalités | Acceptées | Brief |
 | Table CATEGORIE | Validée | Brief |
-| Règles métier | Cadrage approuvé. Les détails restants sont répartis entre les questions Q01 à Q11. | [Cahier des charges](REQUIREMENTS.md) |
+| Règles métier | 19 règles et 22 arbitrages acceptés le 10 décembre et intégrés localement. | [Catalogue métier](BUSINESS_RULES.md) |
+| Sprint S01 | Sprint Review documentaire ACCEPTED. Clôture administrative à autoriser. | [Sprint Review S01](#sprint-review-s01) |
 | MCD définitif | À finaliser | Brief |
-| S01 à S10 | À faire lors du cadrage initial | Brief |
+| S02-T01 | Prochaine tâche prévue, carte TODO et issue #7 ouverte. | [Issue #7](https://github.com/AbdellahGo/SmartSupport/issues/7) |
 | Développement applicatif au 26 novembre 2026 | Non commencé | Brief et inspection locale |
 
 Le handbook décrit le cadrage et rassemble les propositions de conception. Les tests de ce handbook concernent uniquement la documentation. Aucun résultat de test de l’application ni aucune échéance de livraison n’est renseigné.
 
 ## Points à traiter
 
-- La milestone S00 est ouverte après vérification sur GitHub.
-- Finaliser la clôture de S01-T01 sur autorisation. S01-T02 est la prochaine tâche prévue, en `TODO`.
-- Traiter les onze questions ouvertes pendant les sprints concernés et finaliser les modèles Merise en S02.
+- Préparer la clôture de S01-T03 et de la milestone S01. La milestone S00 reste ouverte malgré trois issues fermées.
+- Traiter les modalités restantes selon les sprints d’origine. Q02 est résolue métier, six questions sont partielles et quatre sont ouvertes. Voir le [détail](BUSINESS_RULES.md#11-questions-restantes).
+- S02-T01 est l’étape prévue après clôture, carte TODO et dépendances #5 et #6. Son activation relève de Project Management.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
 
@@ -53,11 +54,11 @@ Le contrôle local confirme 87 exigences à identifiants uniques, dont 43 EF, 19
 
 La revue PM a confirmé les huit identifiants DEC, la préservation des arbitrages DEC-001 à DEC-003 et de l’acceptation scolaire de Fastify, la clarification du contrôle humain dans DEC-004, la conformité de DEC-005 à DEC-007 aux choix U1–U3 et le caractère proposé de DEC-008. Elle a vérifié la couverture des 87 références EF/ET/ES, l’absence de référence inconnue et la concordance des onze couples question/sprints avec le cahier des charges.
 
-**GitHub vérifié le 3 décembre 2026** · L’issue #3 est fermée avec le motif `completed`, ses deux critères sont cochés et sa carte est en `DONE`. Sa dépendance #1 est satisfaite. La consignation de la validation PM sur l’issue attend l’autorisation.
+**GitHub vérifié le 3 décembre 2026** · L’issue #3 est fermée avec le motif `completed`, ses deux critères sont cochés et sa carte est en `DONE`. Sa dépendance #1 est satisfaite. La Sprint Review S00 est consignée ci-dessous.
 
 ## Sprint Review S00
 
-**ACCEPTED — 3 décembre 2026.** Lors de la revue, les trois issues de S00 étaient fermées avec le motif `completed` et leurs six critères cochés. La lecture directe du 7 décembre confirme les trois cartes `DONE` et la [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) ouverte, avec trois issues fermées et zéro issue ouverte.
+**ACCEPTED — 3 décembre 2026.** Lors de la revue, les trois issues de S00 étaient fermées avec le motif `completed` et leurs six critères cochés. La lecture directe du 10 décembre confirme les trois cartes `DONE` et la [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) ouverte, avec trois issues fermées et zéro issue ouverte.
 
 ## Revue documentaire S01-T01
 
@@ -67,9 +68,25 @@ La revue a confirmé 6 Epics, 23 User Stories (18 HIGH, 5 MEDIUM), 129 critères
 
 Les deux critères officiels sont satisfaits au niveau documentaire. Chaque story relie un acteur, un but et des critères observables. Le catalogue et le rapport de remise fournissent les vérifications. Aucun test applicatif n’a été exécuté.
 
-**GitHub vérifié le 7 décembre 2026** · [L’issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4) est ouverte avec 0/2 cases cochées. Ses dépendances #2 et #3 sont fermées avec le motif `completed` et leurs cartes sont en `DONE`. Project #5 affiche S01-T01 en `IN PROGRESS`, alors que le backlog versionné affiche `TODO`. La mise à jour de l’issue, le passage à `DONE` et le rafraîchissement du relevé attendent les opérations autorisées.
+**GitHub vérifié le 10 décembre 2026** · [L’issue #4](https://github.com/AbdellahGo/SmartSupport/issues/4) est fermée avec le motif completed, 2/2 critères cochés et sa carte est DONE. Les dépendances #2 et #3 sont fermées completed.
 
-S01-T02 est la prochaine tâche prévue. Les issues #5 et #6 sont ouvertes, chacune dépend de #4 et leurs cartes restent en `TODO`.
+## Revue documentaire S01-T02
+
+**Validation définitive ACCEPTED.** Project Management a levé la réserve Mermaid. Le [rapport historique](reviews/S01-T02-mermaid/REPORT.md) atteste 18 parsings, rendus SVG et inspections visuelles réussis. Le [catalogue](USER_FLOWS.md) présente 11 écrans, 14 routes et 17 parcours qui couvrent les 23 stories. La lecture du 10 décembre confirme [#5](https://github.com/AbdellahGo/SmartSupport/issues/5) fermée completed, 2/2 critères cochés, carte DONE.
+
+## Revue documentaire S01-T03
+
+**Validation étudiante et PM ACCEPTED — 10 décembre 2026.** Les [règles métier v1.0](BUSINESS_RULES.md) ont été validées et les 22 arbitrages sont intégrés localement au [journal v1.2](DECISIONS.md). Le [handoff](HANDOFF_S01-T03.md) conserve les observations à la remise. PM-01 complète les renvois de RG-019 avec UF-007.
+
+La revue PM a confirmé 19 RG dont les 15 historiques, 22 ARB avec renvois réciproques, 14 invariants, huit transitions, 120/120 cellules de permissions, 40/40 exigences fonctionnelles non reportées, 23/23 US et 17/17 UF couverts, 11/11 questions et leurs sprints, ainsi que les six associations. Les deux critères officiels de #6 sont satisfaits au niveau documentaire. Les 47 simulations abstraites PASS proviennent du spécialiste. PM ne les a pas réexécutées.
+
+L’intégration a conservé les 87 exigences, 23 stories, 129 identifiants de critères initiaux, 17 parcours, 11 écrans, 14 routes et les cardinalités. US-010-CA07 vérifie l’annulation de la libération. Voir le [rapport de contrôle S01-T03](reviews/S01-T03-mermaid/REPORT.md) pour les vérifications Mermaid et les scénarios documentaires. Aucun test applicatif, SQL, Postman ou de concurrence réelle n’est attesté.
+
+**GitHub vérifié le 10 décembre 2026** · [#6](https://github.com/AbdellahGo/SmartSupport/issues/6) est ouverte, 0/2 critères cochés et carte IN PROGRESS. Sa dépendance #4 est fermée. S02-T01, [#7](https://github.com/AbdellahGo/SmartSupport/issues/7), reste TODO et dépend de #5 et #6.
+
+## Sprint Review S01
+
+**ACCEPTED au niveau documentaire — 10 décembre 2026.** La [milestone S01](https://github.com/AbdellahGo/SmartSupport/milestone/2) est ouverte, avec deux issues fermées et une ouverte. La lecture directe de Project #5 compte 31 cartes, 5 DONE, 1 IN PROGRESS et 25 TODO, avec 11 milestones. Le relevé généré ci-dessous est antérieur à cette lecture. La clôture de #6 et de S01, puis le rafraîchissement du relevé, restent soumis à autorisation. La milestone S00 est également ouverte en dépit de ses trois cartes DONE.
 
 ## Suivi GitHub
 

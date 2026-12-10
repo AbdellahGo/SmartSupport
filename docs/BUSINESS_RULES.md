@@ -1,11 +1,11 @@
 # SmartSupport — Catalogue des règles métier
 
 **Version 1.0 — validation étudiante ACCEPTED · S01-T03 · [Issue #6](https://github.com/AbdellahGo/SmartSupport/issues/6) · 10/12/2026**  
-**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9 éléments, aucune réserve ni correction demandée) ; revue PM : en attente.** Statut proposé IN REVIEW, sans mutation de GitHub.
+**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9 éléments, aucune réserve ni correction demandée). Revue PM ACCEPTED le 10/12/2026.** La clôture administrative reste à effectuer après autorisation.
 
 ## 1. Objectif, sources et périmètre
 
-Finaliser les règles métier V1, sans refaire les exigences, stories ou parcours. Les 15 RG historiques de `index.html` sont maintenues ; RG-016 à RG-019 sont des identifiants complémentaires proposés pour des besoins déjà approuvés, pas de nouvelles fonctionnalités. Ce catalogue précise les parties métier de Q01–Q06 et Q10. Il ne fixe ni MCD/MLD/MPD, ni SQL, ni endpoints, ni mécanismes JWT, ni fournisseur IA. Les exigences officielles restent prioritaires ; DEC-001 à DEC-007 acceptées, DEC-008 seulement proposition. Les 22 arbitrages sont approuvés par l’étudiant et soumis à PM avec ce document.
+Finaliser les règles métier V1, sans refaire les exigences, stories ou parcours. Les 15 RG historiques de `index.html` sont maintenues ; RG-016 à RG-019 sont des identifiants complémentaires validés pour des besoins déjà approuvés, pas de nouvelles fonctionnalités. Ce catalogue précise les parties métier de Q01–Q06 et Q10. Il ne fixe ni MCD/MLD/MPD, ni SQL, ni endpoints, ni mécanismes JWT, ni fournisseur IA. Les exigences officielles restent prioritaires ; DEC-001 à DEC-007 acceptées, DEC-008 seulement proposition. Les 22 arbitrages ont été approuvés par l’étudiant et acceptés par PM.
 
 | Source distante sur main | Version/état | SHA de blob |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Finaliser les règles métier V1, sans refaire les exigences, stories ou parcour
 | BACKLOG.md | relevé ancien | 9797369961edf355a0fa943676cf23249cfc2324 |
 | index.html | RG-001–015 historiques | 17859706e2a9dab6770d4f7b9d49370527fa2381 |
 
-Sources complémentaires : SmartSupport.pdf p. 1–2 (texte extrait le 10/12), data base end project instraction.pdf p. 1 (historique, texte extrait le 10/12), Task Brief S01-T03, rapport PM de levée de réserve Mermaid et validations ARB-01–22 de la conversation. SHA de blobs ≠ commit HEAD. Les issues #4 et #5 sont fermées `completed`, 2/2 cases chacune ; #6 ouverte, 0/2. Les statuts DONE de #4/#5 ont été confirmés par l’étudiant. Les 18/18 PASS parsing/rendu SVG/inspection visuelle proviennent du rapport PM, non d’un nouveau test de cet assistant. Le backlog indique encore TODO pour S01 et le suivi PM distant est ancien. Project #5 direct et working tree local non vérifiés. Activation pédagogique autorisée, aucun changement distant.
+Sources et observations historiques du spécialiste, relevées le 10/12/2026 avant la revue PM : SmartSupport.pdf p. 1–2 (texte extrait le 10/12), data base end project instraction.pdf p. 1 (historique, texte extrait le 10/12), Task Brief S01-T03, rapport PM de levée de réserve Mermaid et validations ARB-01–22 de la conversation. SHA de blobs ≠ commit HEAD. Les issues #4 et #5 sont fermées `completed`, 2/2 cases chacune ; #6 ouverte, 0/2. Les statuts DONE de #4/#5 ont été confirmés par l’étudiant. Les 18/18 PASS parsing/rendu SVG/inspection visuelle proviennent du rapport PM, non d’un nouveau test de cet assistant. Le backlog indique encore TODO pour S01 et le suivi PM distant est ancien. Project #5 direct et working tree local non vérifiés. Activation pédagogique autorisée, aucun changement distant.
 
 ## 2. Conventions et invariants
 
@@ -240,7 +240,7 @@ Titre, description et produit initiaux du ticket non modifiables et non supprima
 
 **Exigences :** EF-040, EF-006, EF-028, ES-008, ES-009, ES-010, ES-012, ES-022.  
 **User Stories :** US-001, US-002, US-010, US-011, US-012, US-013, US-014, US-015, US-004.  
-**User Flows :** UF-001, UF-005, UF-006, UF-009, UF-010, UF-011, UF-012, UF-013.  
+**User Flows :** UF-001, UF-005, UF-006, UF-007, UF-009, UF-010, UF-011, UF-012, UF-013.\
 **Décisions de référence :** DEC-004, DEC-005, DEC-006, DEC-007.  
 **Arbitrages liés :** ARB-22.
 
@@ -388,7 +388,7 @@ Portées : CLIENT = ses tickets ; TECHNICIAN = union des trois vues autorisées,
 
 Les quatre compteurs client satisfont Total = OUVERT + EN_COURS + FERME. Le compteur critique technicien recouvre les deux premiers ; ne pas les additionner. Compteurs de référence à zéro sans données. Présentation, éventuel lien visuel entre filtre actif et indicateur, pagination et détails de cache restent S07/S08 ; aucun indicateur global des tickets interdits. Actualisation à l’ouverture, après action réussie et sur demande manuelle ; aucun besoin de temps réel imposé.
 
-## 9. Arbitrages étudiant — décisions à soumettre à PM
+## 9. Arbitrages acceptés par l’étudiant et Project Management
 
 | ID | Option | Décision approuvée | Q | RG | DEC à compléter | US / UF / CT |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -415,7 +415,7 @@ Les quatre compteurs client satisfont Total = OUVERT + EN_COURS + FERME. Le comp
 | ARB-21 | A | Même message générique pour ticket interdit/inexistant ; comportement de navigation par session/rôle/route. | Q06 | RG-003, RG-004, RG-016, RG-018 | DEC-005, DEC-007 | US-002, US-006, US-008, US-021 / UF-003, UF-005, UF-007, UF-016 |
 | ARB-22 | A | Historique préservé, aucune suppression utilisateur ; politique de conservation et RGPD distincte à définir en S09. | Q10 | RG-008, RG-009, RG-019 | DEC-004, DEC-005, DEC-006, DEC-007 | US-002, US-010, US-011, US-012, US-015 / UF-005, UF-009, UF-013, UF-012 |
 
-Les arbitrages sont approuvés par l’étudiant ; leur formalisation et leur intégration au journal attendent PM. Le fichier DECISIONS_UPDATE_PROPOSAL.md contient les insertions ciblées proposées. Pas de remplacement du journal existant avant acceptation.
+Les 22 arbitrages sont intégrés au [journal des décisions v1.2](DECISIONS.md). La [proposition d’édition](DECISIONS_UPDATE_PROPOSAL.md) conserve la trace de la préparation.
 
 ## 10. Traçabilité et synchronisations
 
@@ -447,7 +447,7 @@ Les arbitrages sont approuvés par l’étudiant ; leur formalisation et leur in
 
 La traçabilité EF/ET/ES, DEC et ARB est fournie dans chaque RG. Les exigences techniques/sécurité restent dans REQUIREMENTS et CT ; ce catalogue ne prétend pas remplacer la matrice des 87 exigences. Aucun EF/ET/ES ou US supprimé, renuméroté ou réécrit. Les 3 fonctionnalités reportées EF-010, EF-011 et EF-042, la vérification email, 2FA, récupération du mot de passe, réouverture et bonus ES-024 restent hors socle ; pas de nouvel ADMIN, pièces jointes, notifications email ou temps réel imposés.
 
-### Rapprochements nécessaires après acceptation PM
+### Plan de rapprochement à la remise (historique)
 
 | Document | Modification ciblée à préparer (pas exécutée ici) |
 | --- | --- |
@@ -460,9 +460,9 @@ La traçabilité EF/ET/ES, DEC et ARB est fournie dans chaque RG. Les exigences 
 
 ## 11. Questions restantes
 
-Les onze références et leurs sprints d’origine sont conservés. « Résolue métier » signifie que la question de politique est arbitrée par l’étudiant, sous réserve de PM ; l’implémentation et ses tests restent à faire. « Partielle » signifie que des décisions ou modalités restent effectivement ouvertes. Aucun nouveau sprint responsable ne remplace le rattachement initial.
+Les onze références et leurs sprints d’origine sont conservés. « Résolue métier » signifie que la question de politique est arbitrée par l’étudiant et acceptée par PM ; l’implémentation et ses tests restent à faire. « Partielle » signifie que des décisions ou modalités restent effectivement ouvertes. Aucun nouveau sprint responsable ne remplace le rattachement initial.
 
-| Q | Sprints d’origine | État proposé | Partie approuvée | Reste |
+| Q | Sprints d’origine | État après validation métier | Partie approuvée | Reste |
 | --- | --- | --- | --- | --- |
 | Q01 | S01/S02/S04 | Partielle | ARB-05–09 : attributs, téléphone, email, produit, seeds non destructifs | Formats, contraintes, mécanisme et sécurité des seeds |
 | Q02 | S01 | Résolue métier | ARB-01/10 : lecture, correction et relance | Implémentation/test des permissions en sprints concernés, pas de nouvel arbitrage métier identifié |
@@ -566,9 +566,9 @@ Les courses sont simulées dans les deux ordres d’enregistrement ; aucune exé
 
 | Critère | Évaluation documentaire | Preuve |
 |---|---|---|
-| Les règles validées et les questions restantes sont explicitement tracées. | Satisfait pour revue, non validé officiellement | §2–11 ; 22 ARB, 19 RG, 11 Q, matrices et traçabilité. |
-| Le livrable et les vérifications sont disponibles pour revue. | Satisfait pour transmission | BUSINESS_RULES.md, DECISIONS_UPDATE_PROPOSAL.md, HANDOFF_S01-T03.md ; contrôles ci-dessus. |
+| Les règles validées et les questions restantes sont explicitement tracées. | Satisfait lors de la revue PM | §2–11 ; 22 ARB, 19 RG, 11 Q, matrices et traçabilité. |
+| Le livrable et les vérifications sont disponibles pour revue. | Satisfait lors de la revue PM | BUSINESS_RULES.md, DECISIONS_UPDATE_PROPOSAL.md, HANDOFF_S01-T03.md ; contrôles ci-dessus. |
 
-Tests non exécutés : application, SQL, Postman, sécurité runtime, concurrence réelle, fournisseur IA, RGPD juridique/organisationnel ; aucun nouveau test Mermaid nécessaire ici (aucun diagramme de USER_FLOWS.md modifié). Les tests Mermaid antérieurs sont attestés par PM uniquement.
+Lors de la remise du spécialiste, aucun test applicatif, SQL, Postman, de sécurité à l’exécution, de concurrence réelle, de fournisseur IA ou de conformité RGPD n’a été exécuté. Les 47 simulations ci-dessus relèvent du modèle abstrait du spécialiste. Les preuves Mermaid d’intégration sont consignées dans le [rapport S01-T03](reviews/S01-T03-mermaid/REPORT.md).
 
-Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9), sans réserve. Validation PM : en attente. Statut proposé IN REVIEW. Issue #6 ouverte 0/2 cases ; backlog distant TODO, statut direct Project #5 non vérifié. Aucun changement de dépôt, statut, MCD ou code ; aucun début S02.
+Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9), sans réserve. Validation PM ACCEPTED le 10/12/2026. La lecture directe du même jour confirme #6 ouverte, 0/2 cases cochées, carte IN PROGRESS. Clôture et passage à DONE soumis à autorisation.

@@ -13,7 +13,7 @@
 <aside class="sidebar" aria-label="Sommaire">
   <a class="brand" href="#apercu"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v12h-8l-4 3v-3H4z"/><path d="M8 9h8m-8 4h5"/></svg></span><span><strong>SmartSupport</strong><small>Documentation de projet</small></span></a>
   <button class="menu-button js-control" id="menu-toggle" type="button" aria-expanded="false" aria-controls="toc">Sommaire</button>
-  <nav id="toc" aria-label="Sections du handbook"><div class="nav-group"><p>Cadrage</p><a href="#apercu" aria-current="location">Vue d’ensemble</a><a href="#exigences">Périmètre et rôles</a><a href="#user-stories">User Stories</a><a href="#sitemap">Pages proposées</a><a href="#parcours">Parcours utilisateur</a><a href="#regles">Règles métier</a></div>
+  <nav id="toc" aria-label="Sections du handbook"><div class="nav-group"><p>Cadrage</p><a href="#apercu" aria-current="location">Vue d’ensemble</a><a href="#exigences">Périmètre et rôles</a><a href="#user-stories">User Stories</a><a href="#sitemap">Routes frontend</a><a href="#parcours">Parcours utilisateur</a><a href="#regles">Règles métier</a></div>
 <div class="nav-group"><p>Conception</p><a href="#donnees">Modèle de données</a><a href="#architecture">Architecture technique</a><a href="#securite">Sécurité</a><a href="#api">API REST</a></div>
 <div class="nav-group"><p>Pilotage</p><a href="#roadmap">Roadmap</a><a href="#backlog">Backlog</a><a href="#decisions">Décisions</a><a href="#methode">Méthode pédagogique</a><a href="#environnement-ia">Environnement IA</a></div></nav>
 </aside>
@@ -46,18 +46,19 @@
         <article class="card" id="github-progress"><p class="card-label">Tâches terminées</p><h2>3 / 31</h2><progress value="3" max="31" aria-label="3 tâche(s) terminée(s) sur 31">3 sur 31</progress></article>
         <article class="card"><p class="card-label">Suivi du projet</p><h2>GitHub Projects</h2><p class="small"><a href="https://github.com/users/AbdellahGo/projects/5">Ouvrir le projet privé</a></p></article>
       </div>
-      <div class="callout"><strong>Sprint Review S00 · ACCEPTED le 3 décembre 2026</strong><p>Project Management a validé le cahier des charges v1.0 et le journal des décisions v1.1. La <a href="PROJECT_STATE.md#sprint-review-s00">revue du sprint</a> précise l’état de la clôture administrative. Le modèle de données définitif et les questions ouvertes seront traités dans les sprints concernés.</p>
+      <div class="callout"><strong>Sprint Review S01 · ACCEPTED le 10 décembre 2026</strong><p>Project Management a accepté les User Stories, les parcours et les 22 arbitrages métier. La <a href="PROJECT_STATE.md#sprint-review-s01">revue du sprint</a> documente la validation et la clôture administrative.</p>
+      <p class="small">Lecture directe de GitHub le 10 décembre avant clôture : 5 tâches sur 31 en DONE, S01 à 2/3 et S02 à faire. Les cartes et filtres de suivi proviennent du dernier relevé généré, en attente de rafraîchissement.</p>
       <div class="file-links"><a href="REQUIREMENTS.md">Cahier des charges consolidé</a><a href="PROJECT_STATE.md">État du projet</a><a href="BACKLOG.md">Backlog Markdown</a><a href="DECISIONS.md">Journal des décisions</a></div></div>
     </section>
 <section class="chapter" id="exigences" aria-labelledby="h-exigences">
 <h2 id="h-exigences">Périmètre et rôles</h2>
 
 <p>TechSolutions France est une entreprise fictive qui développe des logiciels de gestion pour les PME. Son équipe support reçoit de nombreuses demandes, les classe manuellement et rédige souvent des réponses similaires.</p>
-<p><span class="badge badge-ok">Validation PM · ACCEPTED</span> Le <a href="REQUIREMENTS.md">cahier des charges consolidé v1.0</a> contient la matrice complète et les sources. Les choix U1–U3 approuvés par l’étudiant sont consignés dans le <a href="DECISIONS.md">journal des décisions v1.1</a>.</p>
+<p><span class="badge badge-ok">Validation PM · ACCEPTED</span> Le <a href="REQUIREMENTS.md">cahier des charges consolidé v1.0</a> contient la matrice complète et les sources. Les choix U1–U3 et les arbitrages approuvés en S01 sont consignés dans le <a href="DECISIONS.md">journal des décisions v1.2</a>.</p>
 <div class="overview-grid" aria-label="Statistiques du cahier des charges">
   <article class="card"><p class="card-label">Exigences</p><h3>87</h3><p class="small">43 fonctionnelles (EF), 19 techniques (ET), 25 de sécurité (ES)</p></article>
   <article class="card"><p class="card-label">Nature des exigences</p><h3>17 obligatoires officielles</h3><p class="small">69 compléments, dont les reports, et 1 bonus</p></article>
-  <article class="card"><p class="card-label">Questions ouvertes</p><h3>11</h3><p class="small"><a href="#questions-ouvertes">Consulter Q01 à Q11</a></p></article>
+  <article class="card"><p class="card-label">Questions suivies</p><h3>11</h3><p class="small"><a href="#questions-ouvertes">Consulter Q01 à Q11</a></p></article>
 </div>
 <div class="two-col">
   <article class="card"><h3>CLIENT</h3><p>S’inscrire avec un email unique, un mot de passe et un nom d’entreprise obligatoire. Créer et suivre ses propres tickets. Échanger des messages avec le responsable pendant le traitement.</p></article>
@@ -66,7 +67,7 @@
 <p>L’application compte deux rôles, CLIENT et TECHNICIAN. Les comptes techniciens et le catalogue produits sont préparés par seed, sans interface d’administration. Seul le backend appelle le LLM.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Périmètre V1 et fonctionnalités reportées"><table><caption>Périmètre de livraison V1</caption><thead><tr><th scope="col">Niveau</th><th scope="col">Périmètre</th></tr></thead><tbody>
 <tr><td><span class="badge badge-info">Socle officiel</span></td><td>Création et suivi des tickets, tri et urgence par IA, tableau de bord technicien par urgence, génération d’ébauche à la demande, validation humaine et clôture.</td></tr>
-<tr><td><span class="badge badge-ok">Compléments retenus</span></td><td>Authentification, prise volontaire et libération, messagerie texte en cours de traitement, historique, filtres, recherche et statistiques simples. Correction ou relance manuelle du tri selon les droits à préciser. Les tickets fermés restent consultables en lecture seule et apparaissent dans l’historique de leur dernier responsable.</td></tr>
+<tr><td><span class="badge badge-ok">Compléments retenus</span></td><td>Authentification, prise volontaire et libération, messagerie texte en cours de traitement, historique, filtres, recherche et statistiques simples. Correction et relance du tri échoué incomplet par le responsable EN_COURS. Les tickets fermés restent consultables en lecture seule et apparaissent dans l’historique de leur dernier responsable.</td></tr>
 <tr><td><span class="badge badge-neutral">Reportés hors V1</span></td><td>Base de connaissances, profil, vérification email, 2FA, récupération du mot de passe et réouverture.</td></tr>
 <tr><td><span class="badge badge-neutral">Hors socle</span></td><td>Audit complexe, pièces jointes, notifications email et messagerie en temps réel.</td></tr>
 <tr><td><span class="badge badge-proposal">Bonus</span></td><td>Évaluation d’une protection renforcée contre les injections de prompt (ES-024).</td></tr>
@@ -74,20 +75,20 @@
 <p><strong>Catégories initiales</strong> · Bug, Demande d’information, Facturation.</p>
 <p><strong>Priorités</strong> · <code>FAIBLE</code>, <code>MOYEN</code>, <code>CRITIQUE</code>.</p>
 <p><strong>S00-T01 · Analyse initiale</strong> · Validation documentaire par Project Management le 30 novembre 2026. La <a href="PROJECT_STATE.md#revue-documentaire-s00-t01">preuve de revue</a> est consignée dans l’état du projet.</p>
-<h3 id="questions-ouvertes">Onze questions ouvertes</h3>
-<p>Les responsables de sprint et les références sont repris de la section 10 du cahier des charges.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Questions ouvertes du cahier des charges"><table><caption>Points à préciser</caption><thead><tr><th scope="col">Réf.</th><th scope="col">Question</th><th scope="col">Sprint</th></tr></thead><tbody>
-<tr><th scope="row">Q01</th><td>Autres attributs des comptes, téléphone et modalités sécurisées des seeds.</td><td>S01/S02/S04</td></tr>
-<tr><th scope="row">Q02</th><td>Droits de lecture des techniciens sur les tickets d’autrui, de correction et de relance du tri.</td><td>S01</td></tr>
-<tr><th scope="row">Q03</th><td>Conditions précises de clôture et de libération, maintien du responsable final et concurrence avec un envoi.</td><td>S01/S02</td></tr>
-<tr><th scope="row">Q04</th><td>Demandes d’évolution, visibilité du tri absent, corrections et relances concurrentes, valeurs invalides.</td><td>S01/S06</td></tr>
-<tr><th scope="row">Q05</th><td>Portée des recherches, filtres et statistiques par rôle, compteurs et actualisation des échanges.</td><td>S01/S07/S08</td></tr>
-<tr><th scope="row">Q06</th><td>Routes et contrats API, structure des dossiers, erreurs et configuration des origines.</td><td>S01/S03</td></tr>
-<tr><th scope="row">Q07</th><td>Durées, renouvellement et invalidation JWT, CSRF, informations de session et limites de connexion.</td><td>S03/S04</td></tr>
-<tr><th scope="row">Q08</th><td>Fournisseur et modèle LLM, coût et quotas, détails du timeout, filtrage, validation et cadrage des prompts.</td><td>S06</td></tr>
-<tr><th scope="row">Q09</th><td>Modèles de données définitifs, contraintes SQL et atomicité de l’attribution.</td><td>S02/S05</td></tr>
-<tr><th scope="row">Q10</th><td>Conservation, droits RGPD, suppression légitime distincte de la suppression fonctionnelle et contenu des logs.</td><td>S01/S09</td></tr>
-<tr><th scope="row">Q11</th><td>Hébergement, configuration de HTTPS en production et gestion des secrets.</td><td>S10</td></tr>
+<h3 id="questions-ouvertes">Onze questions suivies</h3>
+<p>Q02 est résolue métier, six questions sont partiellement résolues et quatre restent ouvertes. Les sprints d’origine sont conservés. Le détail figure dans <a href="BUSINESS_RULES.md#11-questions-restantes">le catalogue métier</a>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Suivi des questions du cahier des charges"><table><caption>Arbitrages et points restants</caption><thead><tr><th scope="col">Réf.</th><th scope="col">État</th><th scope="col">Reste à traiter</th><th scope="col">Sprints d’origine</th></tr></thead><tbody>
+<tr><th scope="row">Q01</th><td>Partielle</td><td>Formats, contraintes et sécurité opérationnelle des seeds</td><td>S01/S02/S04</td></tr>
+<tr><th scope="row">Q02</th><td>Résolue métier</td><td>Implémentation et vérification des permissions de lecture, correction et relance</td><td>S01</td></tr>
+<tr><th scope="row">Q03</th><td>Partielle</td><td>Garanties atomiques et traitement des résultats incertains</td><td>S01/S02</td></tr>
+<tr><th scope="row">Q04</th><td>Partielle</td><td>Suivi des analyses, invalidation et modalités de validation</td><td>S01/S06</td></tr>
+<tr><th scope="row">Q05</th><td>Partielle</td><td>Ergonomie, articulation filtres/compteurs, pagination et cache</td><td>S01/S07/S08</td></tr>
+<tr><th scope="row">Q06</th><td>Partielle</td><td>Contrats API, codes d’erreur, dossiers et origines</td><td>S01/S03</td></tr>
+<tr><th scope="row">Q07</th><td>Ouverte</td><td>JWT, sessions, CSRF et limites de connexion</td><td>S03/S04</td></tr>
+<tr><th scope="row">Q08</th><td>Ouverte</td><td>Fournisseur et modèle LLM, coûts, quotas et configuration</td><td>S06</td></tr>
+<tr><th scope="row">Q09</th><td>Ouverte</td><td>Modèles de données, contraintes SQL et atomicité</td><td>S02/S05</td></tr>
+<tr><th scope="row">Q10</th><td>Partielle</td><td>Durées de conservation, procédures RGPD et contenu des logs</td><td>S01/S09</td></tr>
+<tr><th scope="row">Q11</th><td>Ouverte</td><td>Hébergement, configuration de HTTPS et gestion des secrets</td><td>S10</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter" id="user-stories" aria-labelledby="h-user-stories">
@@ -95,7 +96,7 @@
 <p><span class="badge badge-ok">Étudiant et PM · ACCEPTED</span> Le catalogue v1.0 de S01-T01 a été accepté le 7 décembre 2026. La validation porte sur le catalogue et ses critères documentaires. <a href="USER_STORIES.md">Ouvrir le catalogue complet</a> · <a href="PROJECT_STATE.md#revue-documentaire-s01-t01">Consulter la preuve de revue</a></p>
 <div class="overview-grid" aria-label="Statistiques des User Stories">
   <article class="card"><p class="card-label">User Stories</p><h3>23</h3><p class="small">6 Epics · 18 HIGH · 5 MEDIUM</p></article>
-  <article class="card"><p class="card-label">Critères d’acceptation</p><h3>129</h3><p class="small">27 contrôles supplémentaires dans 10 groupes CT</p></article>
+  <article class="card"><p class="card-label">Critères d’acceptation</p><h3>130</h3><p class="small">129 initiaux + annulation de la libération · 27 contrôles supplémentaires dans 10 groupes CT</p></article>
   <article class="card"><p class="card-label">Exigences référencées</p><h3>87 sur 87</h3><p class="small">43 fonctionnelles, 19 techniques, 25 de sécurité</p></article>
 </div>
 <div class="two-col">
@@ -117,36 +118,47 @@
     </tbody><tfoot><tr><th scope="row">Total</th><td>18</td><td>5</td><td>23</td></tr></tfoot></table>
   </div>
 </div>
-<p>La matrice relie 63 exigences à des stories et 19 à des contrôles transverses uniquement. Elle recense aussi un jalon d’arbitrage, trois exigences reportées et un bonus. Les critères conditionnels restent liés aux <a href="#questions-ouvertes">onze questions ouvertes</a>.</p>
+<p>La matrice relie 63 exigences à des stories et 19 à des contrôles transverses uniquement. Elle recense aussi un jalon d’arbitrage, trois exigences reportées et un bonus. Les modalités restantes sont reprises dans le <a href="#questions-ouvertes">suivi des questions</a>.</p>
 </section>
 <section class="chapter" id="sitemap" aria-labelledby="h-sitemap">
-<h2 id="h-sitemap">Pages proposées</h2>
-
-<p><span class="badge badge-proposal">Proposition</span> Les routes seront confirmées pendant S01 (Q06), y compris celle de l’inscription publique CLIENT.</p>
+<h2 id="h-sitemap">Routes frontend</h2>
+<p><span class="badge badge-ok">S01-T02 · ACCEPTED</span> 11 écrans et 14 routes, dont trois redirections sans écran propre. Les contrats HTTP restent suivis en Q06.</p>
 <figure class="diagram">
-  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Sitemap proposé">
-    <svg viewBox="0 0 820 367" role="img" aria-labelledby="sitemap-svg-title sitemap-svg-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="sitemap-svg-title">Sitemap proposé</title>
-      <desc id="sitemap-svg-desc">Le point d’entrée public mène à l’espace client ou à l’espace technicien selon le rôle.</desc>
-<path class="svg-line" d="M410 67 V86 H213 V108 M410 86 H607 V108 M213 152 V176 H35 V334 M35 202 H62 M35 246 H62 M35 290 H62 M35 334 H62 M607 152 V176 H429 V290 M429 202 H456 M429 246 H456 M429 290 H456"/><rect class="svg-box" x="292" y="16" width="236" height="51" rx="12"/><text x="410" y="38.5" class="svg-label"><tspan x="410" dy="0">/login</tspan><tspan x="410" dy="21">Public</tspan></text><rect class="svg-box" x="63" y="108" width="300" height="44" rx="12"/><text x="213" y="135" class="svg-label"><tspan x="213" dy="0">Espace CLIENT</tspan></text><rect class="svg-box" x="457" y="108" width="300" height="44" rx="12"/><text x="607" y="135" class="svg-label"><tspan x="607" dy="0">Espace TECHNICIAN</tspan></text><rect class="svg-box" x="62" y="184" width="300" height="36" rx="12"/><text x="212" y="207" class="svg-label"><tspan x="212" dy="0">/client/dashboard</tspan></text><rect class="svg-box" x="62" y="228" width="300" height="36" rx="12"/><text x="212" y="251" class="svg-label"><tspan x="212" dy="0">/client/tickets</tspan></text><rect class="svg-box" x="62" y="272" width="300" height="36" rx="12"/><text x="212" y="295" class="svg-label"><tspan x="212" dy="0">/client/tickets/create</tspan></text><rect class="svg-box" x="62" y="316" width="300" height="36" rx="12"/><text x="212" y="339" class="svg-label"><tspan x="212" dy="0">/client/tickets/:id</tspan></text><rect class="svg-box" x="456" y="184" width="300" height="36" rx="12"/><text x="606" y="207" class="svg-label"><tspan x="606" dy="0">/technician/dashboard</tspan></text><rect class="svg-box" x="456" y="228" width="300" height="36" rx="12"/><text x="606" y="251" class="svg-label"><tspan x="606" dy="0">/technician/tickets</tspan></text><rect class="svg-box" x="456" y="272" width="300" height="36" rx="12"/><text x="606" y="295" class="svg-label"><tspan x="606" dy="0">/technician/tickets/:id</tspan></text>
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Espaces du sitemap">
+    <svg viewBox="0 0 820 180" role="img" aria-labelledby="sitemap-svg-title sitemap-svg-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="sitemap-svg-title">Sitemap validé</title>
+      <desc id="sitemap-svg-desc">Le point d’entrée redirige selon la session vers la connexion ou le tableau de bord du rôle. Les écrans d’erreur sont partagés.</desc>
+      <defs><marker id="sitemap-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+      <rect class="svg-box" x="290" y="12" width="240" height="46" rx="8"/>
+      <text class="svg-label" x="410" y="41">/ · Redirection selon la session</text>
+      <path class="svg-line" d="M410 58 V86 H105 V111 M410 86 H305 V111 M410 86 H515 V111 M410 86 H715 V111"/>
+      <path class="svg-line" d="M105 110 V124" marker-end="url(#sitemap-arrow)"/>
+      <path class="svg-line" d="M305 110 V124" marker-end="url(#sitemap-arrow)"/>
+      <path class="svg-line" d="M515 110 V124" marker-end="url(#sitemap-arrow)"/>
+      <path class="svg-line" d="M715 110 V124" marker-end="url(#sitemap-arrow)"/>
+      <rect class="svg-box" x="15" y="128" width="180" height="42" rx="8"/>
+      <rect class="svg-box" x="215" y="128" width="180" height="42" rx="8"/>
+      <rect class="svg-box" x="425" y="128" width="180" height="42" rx="8"/>
+      <rect class="svg-box" x="625" y="128" width="180" height="42" rx="8"/>
+      <text class="svg-label" x="105" y="154">Public</text><text class="svg-label" x="305" y="154">CLIENT</text>
+      <text class="svg-label" x="515" y="154">TECHNICIAN</text><text class="svg-label" x="715" y="154">États partagés</text>
     </svg>
   </div>
 </figure>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Objectif de chaque page"><table><caption>Objectif de chaque page</caption><thead><tr><th scope="col">Route</th><th scope="col">Objectif</th></tr></thead><tbody>
-<tr><td><code>/login</code></td><td>S’authentifier puis être redirigé selon son rôle.</td></tr>
-<tr><td><code>/client/dashboard</code></td><td>Voir les tickets récents et leur état.</td></tr>
-<tr><td><code>/client/tickets</code></td><td>Consulter la liste de ses tickets.</td></tr>
-<tr><td><code>/client/tickets/create</code></td><td>Soumettre un ticket pour un produit.</td></tr>
-<tr><td><code>/client/tickets/:id</code></td><td>Suivre un ticket et consulter les réponses envoyées.</td></tr>
-<tr><td><code>/technician/dashboard</code></td><td>Repérer les demandes urgentes et les tickets à traiter.</td></tr>
-<tr><td><code>/technician/tickets</code></td><td>Parcourir les tickets et appliquer les filtres.</td></tr>
-<tr><td><code>/technician/tickets/:id</code></td><td>Traiter un ticket, valider et envoyer une réponse, puis le clôturer.</td></tr>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Routes par espace"><table><caption>Navigation validée</caption>
+<thead><tr><th scope="col">Espace</th><th scope="col">Routes des écrans</th></tr></thead><tbody>
+<tr><th scope="row">Public</th><td><code>/login</code>, <code>/register</code> (inscription CLIENT)</td></tr>
+<tr><th scope="row">CLIENT</th><td><code>/client/dashboard</code>, <code>/client/tickets</code>, <code>/client/tickets/create</code>, <code>/client/tickets/:id</code></td></tr>
+<tr><th scope="row">TECHNICIAN</th><td><code>/technician/dashboard</code>, <code>/technician/tickets</code>, <code>/technician/tickets/:id</code></td></tr>
+<tr><th scope="row">Partagé</th><td><code>/403</code>, <code>*</code> (route inconnue)</td></tr>
 </tbody></table></div>
+<p><code>/</code>, <code>/client</code> et <code>/technician</code> redirigent selon la session et le rôle. <a href="reviews/S01-T02-mermaid/SITEMAP.svg">Ouvrir le sitemap SVG</a> · <a href="USER_FLOWS.md#5-routes-frontend">Consulter les routes et leurs gardes</a></p>
 </section>
 <section class="chapter" id="parcours" aria-labelledby="h-parcours">
 <h2 id="h-parcours">Parcours utilisateur</h2>
+<p>Les 17 parcours couvrent les 23 User Stories. Le <a href="USER_FLOWS.md">catalogue des parcours</a> contient les branches nominales et alternatives et les renvois aux règles. Les schémas ci-dessous résument les parcours principaux.</p>
 
-<p><span class="badge badge-proposal">Proposition</span> Les diagrammes décrivent les enchaînements à valider en S01.</p>
+<p><span class="badge badge-ok">Parcours validés</span> La confirmation de libération, les permissions et les conditions du tri suivent les arbitrages de S01-T03.</p>
 <details class="accordion" data-search-block><summary>Connexion et redirection</summary>
   <figure class="diagram">
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="Connexion et redirection">
@@ -193,7 +205,7 @@
     </svg>
   </div>
 </figure>
-  <p>Le ticket est sauvegardé avant l’appel IA. Si le tri échoue, la catégorie et la priorité peuvent rester vides et le tri manquant est identifiable. Le traitement manuel reste possible. La relance du tri est manuelle, selon les permissions à préciser (Q02, Q04).</p>
+  <p>Le ticket est sauvegardé avant l’appel IA. Un échec initial laisse les champs manquants identifiables et préserve toute correction humaine valide concurrente. Le responsable EN_COURS peut relancer un tri échoué incomplet si aucune analyse n’est active. Le traitement manuel reste possible.</p>
 </details>
 <details class="accordion" data-search-block><summary>Consultation des tickets</summary>
   <figure class="diagram">
@@ -257,36 +269,56 @@
 </details>
 <div class="callout"><strong>Cycle de vie approuvé pour la V1</strong>
   <p><code>OUVERT</code> → <code>EN_COURS</code> → <code>FERME</code></p>
-  <p>La libération ramène le ticket de <code>EN_COURS</code> à <code>OUVERT</code>. Elle retire l’attribution et conserve les messages.</p>
+  <p>La libération confirmée ramène le ticket de <code>EN_COURS</code> à <code>OUVERT</code>. Elle retire l’attribution et conserve les messages.</p>
   <button class="js-control" type="button" data-copy="OUVERT → EN_COURS → FERME · Libération : EN_COURS → OUVERT">Copier le cycle de vie</button>
 </div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Transitions des tickets"><table><caption>Transitions et conditions</caption><thead><tr><th scope="col">Événement</th><th scope="col">Transition</th><th scope="col">Condition</th></tr></thead><tbody>
 <tr><th scope="row">Création</th><td>→ <code>OUVERT</code></td><td>Client authentifié et produit obligatoire. Le ticket est initialement sans responsable.</td></tr>
 <tr><th scope="row">Attribution</th><td><code>OUVERT</code> → <code>EN_COURS</code></td><td>Prise volontaire par un technicien authentifié. Une seule prise réussit.</td></tr>
-<tr><th scope="row">Libération</th><td><code>EN_COURS</code> → <code>OUVERT</code></td><td>Responsable actuel. Retrait de l’attribution, conservation des échanges.</td></tr>
+<tr><th scope="row">Libération</th><td><code>EN_COURS</code> → <code>OUVERT</code></td><td>Confirmation du responsable actuel, sans motif obligatoire. Retrait de l’attribution et conservation des échanges.</td></tr>
 <tr><th scope="row">Échange</th><td><code>EN_COURS</code> → <code>EN_COURS</code></td><td>Client propriétaire ou technicien responsable uniquement.</td></tr>
-<tr><th scope="row">Clôture</th><td><code>EN_COURS</code> → <code>FERME</code></td><td>Confirmation du responsable actuel, conservé comme dernier responsable.</td></tr>
+<tr><th scope="row">Clôture</th><td><code>EN_COURS</code> → <code>FERME</code></td><td>Confirmation du responsable actuel, conservé comme dernier responsable. Aucune réponse préalable, aucun accord client et aucun classement complet requis.</td></tr>
 </tbody></table></div>
-<p>En <code>OUVERT</code> et en <code>FERME</code>, seuls les acteurs habilités peuvent lire les messages existants. L’envoi est réservé à <code>EN_COURS</code>. Les détails de concurrence et d’autorisation restent ouverts (Q02, Q03).</p>
+<p>En <code>OUVERT</code> et en <code>FERME</code>, seuls les acteurs habilités peuvent lire les messages existants. L’envoi est réservé à <code>EN_COURS</code>. Les droits et l’état sont revérifiés à chaque enregistrement. Un message déjà enregistré est conservé. Une mutation devenue incompatible est refusée.</p>
 </section>
 <section class="chapter" id="regles" aria-labelledby="h-regles">
 <h2 id="h-regles">Règles métier</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Catalogue des règles"><table><caption>Catalogue des règles</caption><thead><tr><th scope="col">ID</th><th scope="col">Niveau</th><th scope="col">Règle</th></tr></thead><tbody>
-<tr><td><code>RG-001</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Seuls les rôles CLIENT et TECHNICIAN sont disponibles.</td></tr>
-<tr><td><code>RG-002</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>Un client crée un ticket avec un titre, une description et un produit. Le serveur identifie le créateur.</td></tr>
-<tr><td><code>RG-003</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>Un client consulte uniquement ses tickets, leur statut et les réponses envoyées.</td></tr>
-<tr><td><code>RG-004</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>Le technicien consulte, filtre par urgence, traite, répond et clôture.</td></tr>
-<tr><td><code>RG-005</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>L’IA propose une catégorie et une priorité parmi les valeurs autorisées. Le backend contrôle le résultat.</td></tr>
-<tr><td><code>RG-006</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Un ticket peut être enregistré sans catégorie ni priorité si l’IA est indisponible.</td></tr>
-<tr><td><code>RG-007</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Le créateur est CLIENT. Un ticket peut être sans technicien assigné. Tout technicien assigné est TECHNICIAN.</td></tr>
-<tr><td><code>RG-008</code></td><td><span class="badge badge-info">Exigence du brief</span></td><td>Une ébauche IA doit être relue et validée par un technicien avant envoi.</td></tr>
-<tr><td><code>RG-009</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Chaque message a un auteur et appartient à un ticket. Un ticket peut contenir plusieurs messages.</td></tr>
-<tr><td><code>RG-010</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>OUVERT → EN_COURS → FERME. La libération ramène EN_COURS à OUVERT et conserve les échanges.</td></tr>
-<tr><td><code>RG-011</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Clôture confirmée par le responsable. FERME reste en lecture seule, sans réouverture en V1. Précisions en Q03.</td></tr>
-<tr><td><code>RG-012</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Inscription autonome CLIENT avec entreprise obligatoire. Comptes techniciens et produits préparés par seed. Détails en Q01.</td></tr>
-<tr><td><code>RG-013</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Attribution volontaire, un seul responsable par ticket et une seule prise concurrente possible. Droits précis en Q02 et Q03.</td></tr>
-<tr><td><code>RG-014</code></td><td><span class="badge badge-ok">Cadrage approuvé</span></td><td>Échanges texte en EN_COURS entre le client propriétaire et le technicien responsable. Actualisation à préciser en Q05.</td></tr>
-<tr><td><code>RG-015</code></td><td><span class="badge badge-ok">Confirmé</span></td><td>Les catégories sont stockées dans une table dédiée et les mots de passe sont hachés.</td></tr>
+<p><span class="badge badge-ok">PM ACCEPTED · 10 décembre 2026</span> 19 règles et 22 arbitrages intégrés au <a href="DECISIONS.md">journal v1.2</a>. Le <a href="BUSINESS_RULES.md">catalogue complet</a> détaille les 14 invariants, huit transitions et 120 cellules de permissions.</p>
+<div class="two-col">
+  <article class="card"><h3>Permissions et cycle de vie</h3><p>Le client consulte ses tickets. Le technicien consulte les disponibles, ses tickets en cours et ceux qu’il a clôturés comme dernier responsable. Seul le responsable EN_COURS peut libérer, clôturer, corriger ou relancer le tri selon les conditions de la règle.</p><p><a href="#parcours">Voir les transitions</a> · <a href="BUSINESS_RULES.md#4-matrice-des-permissions">Matrice des permissions</a></p></article>
+  <article class="card"><h3>Comptes et produits</h3><p>Email unique tous rôles, comparé sans distinction de casse ni espaces extérieurs. Nom et prénom facultatifs pour CLIENT, requis pour TECHNICIAN. Entreprise obligatoire CLIENT, non requise TECHNICIAN. Téléphone absent de la V1.</p><p>Produit : identifiant et nom requis, description et version facultatives. Produits et comptes TECHNICIAN initialisés par des seeds non destructifs.</p></article>
+</div>
+<details class="accordion" data-search-block><summary>Synthèse des 22 arbitrages</summary>
+<ul>
+<li>ARB-01 à 04 : permissions de lecture, confirmations et ordre des opérations concurrentes.</li>
+<li>ARB-05 à 09 : attributs, email, produits et initialisation.</li>
+<li>ARB-10 à 15 : correction, relance admissible, analyses obsolètes et distinction des valeurs absentes.</li>
+<li>ARB-16 à 20 : filtres par écran, recherche, compteurs et actualisation.</li>
+<li>ARB-21 et 22 : refus générique, historique et conservation.</li>
+</ul>
+<p><a href="BUSINESS_RULES.md#9-arbitrages-acceptés-par-létudiant-et-project-management">Table des arbitrages</a> · <a href="#questions-ouvertes">Modalités restantes</a></p>
+</details>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Catalogue des règles"><table><caption>Règles métier validées</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Synthèse</th></tr></thead><tbody>
+<tr><th scope="row"><code>RG-001</code></th><td>CLIENT et TECHNICIAN sont les deux rôles. Le LLM intervient côté backend.</td></tr>
+<tr><th scope="row"><code>RG-002</code></th><td>Le CLIENT authentifié crée un ticket OUVERT avec titre, description et produit existant.</td></tr>
+<tr><th scope="row"><code>RG-003</code></th><td>Le CLIENT lit ses tickets et messages envoyés. Un ticket interdit ou inexistant produit le même refus générique.</td></tr>
+<tr><th scope="row"><code>RG-004</code></th><td>Le technicien lit les OUVERT disponibles, ses EN_COURS et ses FERME comme dernier responsable.</td></tr>
+<tr><th scope="row"><code>RG-005</code></th><td>Le tri respecte les trois catégories et trois priorités. Le responsable EN_COURS peut corriger chaque champ indépendamment.</td></tr>
+<tr><th scope="row"><code>RG-006</code></th><td>Le ticket est conservé si le tri échoue. La relance manuelle valide complète uniquement les champs absents, sans écraser une correction humaine.</td></tr>
+<tr><th scope="row"><code>RG-007</code></th><td>Le créateur est CLIENT. Le responsable et le dernier responsable sont TECHNICIAN. Un ticket OUVERT n’a pas de responsable.</td></tr>
+<tr><th scope="row"><code>RG-008</code></th><td>Générer, valider et envoyer sont des actions distinctes. Seul le texte final explicitement validé est envoyé.</td></tr>
+<tr><th scope="row"><code>RG-009</code></th><td>Les messages envoyés restent associés à leur auteur et à leur ticket et sont conservés lors des transitions.</td></tr>
+<tr><th scope="row"><code>RG-010</code></th><td>Prise volontaire puis passage EN_COURS. Libération confirmée vers OUVERT, sans perte de messages.</td></tr>
+<tr><th scope="row"><code>RG-011</code></th><td>Le responsable confirme la clôture même sans réponse, accord client ou tri complet. FERME reste en lecture seule.</td></tr>
+<tr><th scope="row"><code>RG-012</code></th><td>Email normalisé unique tous rôles, entreprise requise pour CLIENT, nom et prénom requis pour TECHNICIAN, sans téléphone V1. Seeds non destructifs.</td></tr>
+<tr><th scope="row"><code>RG-013</code></th><td>Une seule prise concurrente réussit. Les mutations suivent l’ordre des enregistrements valides.</td></tr>
+<tr><th scope="row"><code>RG-014</code></th><td>Seuls le CLIENT propriétaire et le responsable TECHNICIAN échangent en EN_COURS.</td></tr>
+<tr><th scope="row"><code>RG-015</code></th><td>CATEGORIE reste dédiée. Les mots de passe sont hachés et les rôles sont contrôlés.</td></tr>
+<tr><th scope="row"><code>RG-016</code></th><td>Recherche par titre partiel ou numéro exact et filtres combinés par ET. Urgence réservée au technicien. Les valeurs absentes sont identifiables.</td></tr>
+<tr><th scope="row"><code>RG-017</code></th><td>Quatre compteurs par rôle dans le périmètre autorisé. Le compteur critique recoupe disponibles et mes EN_COURS.</td></tr>
+<tr><th scope="row"><code>RG-018</code></th><td>Actualisation à l’ouverture, après action réussie et sur demande manuelle. Accès contrôlés, y compris via URL directe.</td></tr>
+<tr><th scope="row"><code>RG-019</code></th><td>Contenu initial et messages envoyés immuables par les actions ordinaires. Brouillons privés et traitement RGPD distinct.</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter" id="donnees" aria-labelledby="h-donnees">
@@ -318,7 +350,7 @@
 <h3>MLD préliminaire</h3>
 <p>PK désigne la clé primaire. FK désigne une clé étrangère. Un champ nullable peut être absent.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Relations et références"><table><caption>Relations et références</caption><thead><tr><th scope="col">Relation</th><th scope="col">PK</th><th scope="col">Autres attributs</th><th scope="col">FK et règles de nullabilité</th></tr></thead><tbody>
-<tr><td>UTILISATEUR</td><td>id_utilisateur</td><td>nom, prenom, email, password_hash, role, nom_entreprise</td><td>Rôle CLIENT ou TECHNICIAN. Email unique. <code>nom_entreprise</code> obligatoire à l’inscription CLIENT. Autres attributs à préciser en Q01.</td></tr>
+<tr><td>UTILISATEUR</td><td>id_utilisateur</td><td>nom, prenom, email, password_hash, role, nom_entreprise</td><td>Rôle CLIENT ou TECHNICIAN. Email unique. Les <a href="BUSINESS_RULES.md#6-attributs-métier-comptes-et-produits">attributs métier</a> sont validés. Formats et contraintes physiques à préciser.</td></tr>
 <tr><td>PRODUIT</td><td>id_produit</td><td>nom, description, version</td><td>—</td></tr>
 <tr><td>CATEGORIE</td><td>id_categorie</td><td>libelle</td><td>—</td></tr>
 <tr><td>TICKET</td><td>id_ticket</td><td>titre, description, statut, priorite, date_creation, date_cloture</td><td>id_client → UTILISATEUR (obligatoire, CLIENT). id_technicien → UTILISATEUR (nullable, TECHNICIAN). id_produit → PRODUIT (obligatoire). id_categorie → CATEGORIE (nullable). priorite nullable en attente du tri, date_cloture renseignée à la clôture.</td></tr>
@@ -396,7 +428,7 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Tickets"><table><caption>Endpoints · Tickets</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
 <tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/tickets</code></td><td>CLIENT</td><td>Ticket créé, priorité et catégorie éventuellement nulles</td><td>201, 400, 401, 403, 404</td></tr>
 <tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets</code></td><td>CLIENT (les siens), TECHNICIAN (filtres d’urgence)</td><td>Liste paginée de tickets</td><td>200, 400, 401</td></tr>
-<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id</code></td><td>CLIENT propriétaire ou TECHNICIAN habilité (Q02)</td><td>Détail du ticket</td><td>200, 401, 404</td></tr>
+<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id</code></td><td>CLIENT propriétaire ou TECHNICIAN selon RG-004</td><td>Détail du ticket</td><td>200, 401, 404</td></tr>
 <tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/assignment</code></td><td>TECHNICIAN pour la prise volontaire, responsable actuel pour la libération</td><td>Ticket avec attribution et statut actualisés</td><td>200, 400, 401, 403, 404, 409</td></tr>
 <tr><td><span class="badge badge-neutral">PATCH</span></td><td><code>/api/tickets/:id/status</code></td><td>TECHNICIAN responsable pour la clôture confirmée depuis EN_COURS</td><td>Ticket fermé</td><td>200, 400, 401, 403, 404, 409</td></tr>
 </tbody></table></div>
@@ -408,7 +440,7 @@
 </details>
 <details class="accordion" data-search-block><summary>Messages</summary>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Endpoints · Messages"><table><caption>Endpoints · Messages</caption><thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Permissions</th><th scope="col">Réponse en cas de succès</th><th scope="col">Codes HTTP</th></tr></thead><tbody>
-<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id/messages</code></td><td>CLIENT propriétaire (messages envoyés) ou TECHNICIAN habilité (Q02)</td><td>Liste de messages visibles</td><td>200, 401, 404</td></tr>
+<tr><td><span class="badge badge-neutral">GET</span></td><td><code>/api/tickets/:id/messages</code></td><td>CLIENT propriétaire (messages envoyés) ou TECHNICIAN selon RG-004</td><td>Liste de messages visibles</td><td>200, 401, 404</td></tr>
 <tr><td><span class="badge badge-neutral">POST</span></td><td><code>/api/tickets/:id/messages</code></td><td>Ticket EN_COURS, CLIENT propriétaire ou TECHNICIAN responsable. Validation humaine obligatoire pour l’ébauche IA.</td><td>Message envoyé</td><td>201, 400, 401, 403, 404, 409</td></tr>
 </tbody></table></div>
 </details>
@@ -586,13 +618,13 @@
 </section>
 <section class="chapter" id="decisions" aria-labelledby="h-decisions">
 <h2 id="h-decisions">Décisions de conception</h2>
-<p><span class="badge badge-ok">PM ACCEPTED</span> Le <a href="DECISIONS.md">journal des décisions v1.1</a> consigne le cadrage U1–U3 et les points qui restent ouverts. Il a été accepté le 3 décembre 2026 au titre de S00-T03.</p>
+<p><span class="badge badge-ok">PM ACCEPTED</span> Le <a href="DECISIONS.md">journal des décisions v1.2</a> consigne le cadrage U1–U3 et les arbitrages de S01-T03 acceptés le 10 décembre 2026. DEC-008 reste une proposition.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Journal des décisions"><table><caption>Journal des décisions</caption><thead><tr><th scope="col">ID</th><th scope="col">État</th><th scope="col">Décision</th><th scope="col">Détail</th></tr></thead><tbody>
 <tr><td><code>DEC-001</code></td><td><span class="badge badge-ok">Validée</span></td><td>Deux rôles et une seule entité UTILISATEUR</td><td>CLIENT et TECHNICIAN sont les deux seuls rôles. L’IA intervient en tant que service.</td></tr>
 <tr><td><code>DEC-002</code></td><td><span class="badge badge-ok">Validée</span></td><td>Cardinalités corrigées et catégorie dédiée</td><td>Les cardinalités acceptées figurent au MCD. Le ticket peut exister sans technicien, catégorie ou priorité selon les règles décrites.</td></tr>
 <tr><td><code>DEC-003</code></td><td><span class="badge badge-ok">Validée par l’étudiant</span></td><td>Stack principale</td><td>React, TanStack Query, Node.js, Fastify, REST, MVC adaptée aux API, PostgreSQL, Zod, JWT, RBAC à deux rôles, hachage et requêtes SQL paramétrées. Git, GitHub et Postman pour l’outillage. Express et Docker exclus. Fastify accepté dans le cadre scolaire, où le choix du framework est libre, selon la confirmation de l’étudiant du 30 novembre 2026.</td></tr>
 <tr><td><code>DEC-004</code></td><td><span class="badge badge-ok">Clarification validée</span></td><td>Contrôle humain de l’envoi</td><td>Le responsable relit l’ébauche, la modifie si nécessaire et la valide explicitement avant tout envoi. Le brouillon reste invisible au client et seul le backend accède au LLM.</td></tr>
-<tr><td><code>DEC-005</code></td><td><span class="badge badge-ok">Cadrage validé</span></td><td>Navigation, cycle de vie et politique métier</td><td>Le <a href="#parcours">cycle V1 à trois statuts</a>, la prise volontaire, la libération et la clôture confirmée sont actés. Les routes et droits précis restent ouverts.</td></tr>
+<tr><td><code>DEC-005</code></td><td><span class="badge badge-ok">Cadrage validé</span></td><td>Navigation, cycle de vie et politique métier</td><td>Le <a href="#parcours">cycle V1 à trois statuts</a>, la prise volontaire, la libération et la clôture confirmée sont actés. Les parcours et les droits métier sont validés. Les modalités techniques restantes figurent dans le suivi des questions.</td></tr>
 <tr><td><code>DEC-006</code></td><td><span class="badge badge-ok">Périmètre V1 validé</span></td><td>Options fonctionnelles et données</td><td>Voir le <a href="#exigences">périmètre V1 et les fonctionnalités reportées</a>. La messagerie est limitée à EN_COURS et le nom d’entreprise est obligatoire à l’inscription CLIENT.</td></tr>
 <tr><td><code>DEC-007</code></td><td><span class="badge badge-ok">Choix de cadrage validés</span></td><td>Choix d’implémentation</td><td>Voir les <a href="#architecture">choix U3 approuvés</a> et les questions techniques ouvertes. OpenRouter reste un candidat.</td></tr>
 <tr><td><code>DEC-008</code></td><td><span class="badge badge-proposal">Proposition</span></td><td>Contrat REST et MLD</td><td>Les endpoints et le MLD servent de base de travail aux sprints S02 et S03. Le MPD et le SQL relèvent du sprint S02.</td></tr>

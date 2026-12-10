@@ -6,6 +6,8 @@
 
 Ce document est un plan d’édition ciblée, **pas** un remplacement intégral de DECISIONS.md ni un second journal de décisions permanent. Le texte entre les blocs de citation est prêt à être intégré aux sections existantes après approbation. Ne pas copier la proposition dans le journal en lui donnant un statut ACCEPTED avant la revue PM. Le détail normatif des règles, matrices et cas limites est dans `BUSINESS_RULES.md` ; le journal garde la trace des choix. Aucun identifiant DEC existant n’est renuméroté, DEC-008 reste une proposition. Pas de nouvelle décision de stack, modèle de données ou API.
 
+> **Trace historique.** Proposition acceptée le 10/12/2026 et intégrée au [journal DECISIONS.md v1.2](DECISIONS.md). Les mentions d’attente ci-dessous décrivent l’état à la remise.
+
 ## 1. En-tête et historique
 
 Après revue PM acceptée et autorisation d’intégration, passer de v1.1 à v1.2 et ajouter la date réelle et le lien de validation S01-T03 / [#6](https://github.com/AbdellahGo/SmartSupport/issues/6). Conserver la mention historique d’acceptation S00-T03 du 03/12/2026 et des validations U1–U3. Ajouter le renvoi à BUSINESS_RULES.md v1.0 et HANDOFF_S01-T03.md. Ne pas prétendre que la clôture ou la mise à jour est déjà effectuée.
