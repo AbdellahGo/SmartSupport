@@ -2,7 +2,7 @@
 
 **Proposition v1.2 · S01-T03 · Issue #6 · 10/12/2026**  
 **Base :** `docs/DECISIONS.md` v1.1 ACCEPTED, blob `af0136ecb350082f9b8e0843ecdcceeee11dd75d` sur `main`.  
-**Statut :** ARB-01–22 approuvés par l’étudiant ; formalisation et intégration soumises à l’étudiant et à 00 — Project Management. Aucun changement GitHub réalisé.
+**Statut :** ARB-01–22 et proposition d’actualisation v1.2 approuvés par l’étudiant le 10/12/2026 (validation finale groupée 9/9, sans réserve). Revue de la formalisation et autorisation d’intégration par 00 — Project Management encore en attente. DECISIONS.md v1.1 demeure la version de référence acceptée ; aucun changement GitHub réalisé.
 
 Ce document est un plan d’édition ciblée, **pas** un remplacement intégral de DECISIONS.md ni un second journal de décisions permanent. Le texte entre les blocs de citation est prêt à être intégré aux sections existantes après approbation. Ne pas copier la proposition dans le journal en lui donnant un statut ACCEPTED avant la revue PM. Le détail normatif des règles, matrices et cas limites est dans `BUSINESS_RULES.md` ; le journal garde la trace des choix. Aucun identifiant DEC existant n’est renuméroté, DEC-008 reste une proposition. Pas de nouvelle décision de stack, modèle de données ou API.
 

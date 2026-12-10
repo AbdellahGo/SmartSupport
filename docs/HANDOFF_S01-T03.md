@@ -1,9 +1,9 @@
 # HANDOFF REPORT — SmartSupport / S01-T03
 
-**Version 1.0 proposée · 10/12/2026**  
+**Version 1.0 — validation étudiante ACCEPTED · 10/12/2026**  
 **Destinataire :** 00 — Project Management  
 **Arbitrages étudiant :** ACCEPTED, 22/22, quatre groupes sans réserve.  
-**Validation finale des livrables :** en attente de l’étudiant et de PM.  
+**Validation finale des livrables :** ACCEPTED par l’étudiant le 10/12/2026, 9/9 éléments acceptés, aucune réserve ni correction demandée. Revue indépendante PM en attente.  
 **Statut proposé :** IN REVIEW (non appliqué à GitHub).
 
 ## Task ID / Issue / Assistant / Date
@@ -56,6 +56,8 @@ Contrôles Python exécutés le 10/12/2026 sur les documents générés :
 
 Les simulations comprennent accès croisés, absence de session, prise concurrente dans les deux ordres, confirmations de libération/clôture, conservation des échanges, concurrence envoi/libération/clôture, fermeture en lecture seule, validation humaine et envoi distinct, panne/invalidité de tri, correction partielle, résultat obsolète, relance, unicité normalisée, seeds non destructifs, recherches, filtres et compteurs. Les courses sont représentées par les ordres d’enregistrement successifs, pas par du parallélisme effectif. Un modèle de référence écrit pour la revue ne prouve pas que le futur code respecte ces règles.
 
+Contrôle d’intégrité à la validation finale étudiante (10/12/2026) : comparaison Python avant/après des trois fichiers ; sections 2 à 11 de BUSINESS_RULES.md identiques, corps des sections 1 à 8 de DECISIONS_UPDATE_PROPOSAL.md identique, modifications du Handoff limitées aux mentions de validation, de suivi et à cette preuve. Aucune règle, matrice, simulation ou proposition d’édition modifiée. Les 47 simulations antérieures ne sont pas réexécutées lors de cette mise à jour de statut documentaire.
+
 Revue documentaire complémentaire : sujet officiel p. 1–2, écarts du modèle historique p. 1, cohérence des permissions, conservation fonctionnelle, sécurité et reports, liens avec les parcours et critères précédents ; aucun nouvel arbitrage non approuvé. Vérification du document de proposition DEC en tant que plan de modifications, pas application ni test de patch sur le dépôt.
 
 ## Tests non exécutés
@@ -83,15 +85,15 @@ Propositions documentaires (pas de nouvelle décision de périmètre) : RG-016�
 
 ## Validation technique : validée / à corriger / non vérifiée
 
-**Validée au niveau des contrôles documentaires de l’auteur, pour revue.** Validation finale des livrables par l’étudiant et validation indépendante PM non encore effectuées. Tests applicatifs et garanties techniques non vérifiés. Les 22 décisions étudiant sont déjà approuvées sans réserve.
+**Validée au niveau des contrôles documentaires de l’auteur, pour revue.** Validation finale des trois livrables par l’étudiant : ACCEPTED le 10/12/2026 (9/9 éléments, sans réserve). Validation indépendante PM non encore effectuée. Tests applicatifs et garanties techniques non vérifiés. Les 22 décisions étudiant sont déjà approuvées sans réserve.
 
 ## Statut proposé
 
-**IN REVIEW** après approbation étudiante des trois livrables. Ne pas déclarer DONE ou clôturer le sprint S01 avant revue PM et opérations autorisées.
+**IN REVIEW** proposé : approbation étudiante des trois livrables acquise ; mise à jour distante non effectuée. Ne pas déclarer DONE ou clôturer le sprint S01 avant revue PM et opérations autorisées.
 
 ## Statut GitHub réellement constaté / mise à jour en attente
 
-Lecture seule le 10/12/2026 :
+Lecture seule le 10/12/2026 ; nouvelle vérification à la validation finale étudiante : issue #6 ouverte (0/2), blob DECISIONS.md v1.1 et blob BACKLOG.md inchangés :
 
 | Élément | État |
 |---|---|
@@ -106,7 +108,7 @@ Lecture seule le 10/12/2026 :
 
 ## Prochaine action
 
-L’étudiant valide les trois livrables puis les transmet à 00 — Project Management pour revue indépendante. PM vérifie le catalogue, les matrices et les références, arbitre d’éventuels écarts avec les documents acceptés, puis autorise le plan d’intégration ciblée. Après acceptation et autorisation explicite, intégrer le catalogue et le Handoff, actualiser DECISIONS.md et les renvois nécessaires (REQUIREMENTS, USER_STORIES, USER_FLOWS, index.html et PROJECT_STATE), vérifier les changements, synchroniser le suivi depuis GitHub et coordonner la clôture de #6/S01. Ne pas commencer S02 avant validation et autorisation de PM.
+L’étudiant a validé les trois livrables le 10/12/2026 ; les transmettre maintenant à 00 — Project Management pour revue indépendante de S01-T03 et du sprint S01. PM vérifie le catalogue, les matrices et les références, arbitre d’éventuels écarts avec les documents acceptés, puis autorise le plan d’intégration ciblée. Après acceptation et autorisation explicite, intégrer le catalogue et le Handoff, actualiser DECISIONS.md et les renvois nécessaires (REQUIREMENTS, USER_STORIES, USER_FLOWS, index.html et PROJECT_STATE), vérifier les changements, synchroniser le suivi depuis GitHub et coordonner la clôture de #6/S01. Ne pas commencer S02 avant validation et autorisation de PM.
 
 ## Métadonnées de traçabilité et synchronisation
 

@@ -1,7 +1,7 @@
 # SmartSupport — Catalogue des règles métier
 
-**Version 1.0 proposée · S01-T03 · [Issue #6](https://github.com/AbdellahGo/SmartSupport/issues/6) · 10/12/2026**  
-**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation du livrable : à recueillir ; revue PM : en attente.** Statut proposé IN REVIEW, sans mutation de GitHub.
+**Version 1.0 — validation étudiante ACCEPTED · S01-T03 · [Issue #6](https://github.com/AbdellahGo/SmartSupport/issues/6) · 10/12/2026**  
+**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9 éléments, aucune réserve ni correction demandée) ; revue PM : en attente.** Statut proposé IN REVIEW, sans mutation de GitHub.
 
 ## 1. Objectif, sources et périmètre
 
@@ -571,4 +571,4 @@ Les courses sont simulées dans les deux ordres d’enregistrement ; aucune exé
 
 Tests non exécutés : application, SQL, Postman, sécurité runtime, concurrence réelle, fournisseur IA, RGPD juridique/organisationnel ; aucun nouveau test Mermaid nécessaire ici (aucun diagramme de USER_FLOWS.md modifié). Les tests Mermaid antérieurs sont attestés par PM uniquement.
 
-Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des livrables et PM : en attente. Statut proposé IN REVIEW. Issue #6 ouverte 0/2 cases ; backlog distant TODO, statut direct Project #5 non vérifié. Aucun changement de dépôt, statut, MCD ou code ; aucun début S02.
+Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9), sans réserve. Validation PM : en attente. Statut proposé IN REVIEW. Issue #6 ouverte 0/2 cases ; backlog distant TODO, statut direct Project #5 non vérifié. Aucun changement de dépôt, statut, MCD ou code ; aucun début S02.
