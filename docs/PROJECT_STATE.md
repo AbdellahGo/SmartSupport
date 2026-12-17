@@ -4,7 +4,7 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 
 | Élément | État attesté | Source |
 | --- | --- | --- |
-| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Milestone #1 toujours ouverte le 10 décembre, avec les trois cartes en DONE. | [Sprint Review S00](#sprint-review-s00) |
+| Sprint S00 | Sprint Review ACCEPTED le 3 décembre 2026. Milestone #1 fermée, trois cartes DONE. | [Sprint Review S00](#sprint-review-s00) |
 | Analyse initiale | Validée techniquement par Project Management le 30 novembre 2026. | [Revue documentaire S00-T01](#revue-documentaire-s00-t01) |
 | Cahier des charges | Validé par Project Management le 3 décembre 2026 et intégré sur `main`. | [Cahier des charges consolidé](REQUIREMENTS.md) |
 | Journal des décisions | Version 1.3 intégrant les treize choix de modélisation acceptés par PM. | [Journal des décisions](DECISIONS.md) |
@@ -14,18 +14,17 @@ Périmètre observé le 26 novembre 2026. L’état métier provient du brief. L
 | Corrections de cardinalités | Acceptées | Brief |
 | Table CATEGORIE | Validée | Brief |
 | Règles métier | 19 règles et 22 arbitrages acceptés le 10 décembre et intégrés localement. | [Catalogue métier](BUSINESS_RULES.md) |
-| Sprint S01 | Sprint Review documentaire ACCEPTED. Clôture administrative à autoriser. | [Sprint Review S01](#sprint-review-s01) |
+| Sprint S01 | Sprint Review documentaire ACCEPTED. Milestone #2 fermée, trois cartes DONE. | [Sprint Review S01](#sprint-review-s01) |
 | MCD et MLD | Validation définitive PM ACCEPTED | [Dictionnaire](DATA_DICTIONARY.md) · [MCD](MCD.md) · [MLD](MLD.md) |
-| S02-T01 | Livrables acceptés, clôture à autoriser. | [Issue #7](https://github.com/AbdellahGo/SmartSupport/issues/7) |
+| S02-T01 | Livrables acceptés, issue fermée et carte DONE. | [Issue #7](https://github.com/AbdellahGo/SmartSupport/issues/7) |
 | Développement applicatif au 26 novembre 2026 | Non commencé | Brief et inspection locale |
 
 Le handbook décrit le cadrage et rassemble les propositions de conception. Les tests de ce handbook concernent uniquement la documentation. Aucun résultat de test de l’application ni aucune échéance de livraison n’est renseigné.
 
 ## Points à traiter
 
-- Régulariser les milestones S00 et S01 après autorisation. Les six cartes sont DONE.
 - Traiter les modalités restantes selon les sprints d’origine. Q02 est résolue métier, six questions sont partielles et quatre sont ouvertes. Voir le [détail](BUSINESS_RULES.md#11-questions-restantes).
-- Attendre la validation des prérequis avant de démarrer #8. L’étudiant réalisera le SQL.
+- [S02-T02 / #8](https://github.com/AbdellahGo/SmartSupport/issues/8) est en IN PROGRESS. Sa dépendance #7 est satisfaite. L’étudiant réalisera le SQL.
 
 Voir [le backlog](BACKLOG.md) pour le suivi et [le journal des décisions](DECISIONS.md) pour les choix de conception.
 
@@ -58,7 +57,7 @@ La revue PM a confirmé les huit identifiants DEC, la préservation des arbitrag
 
 ## Sprint Review S00
 
-**ACCEPTED — 3 décembre 2026.** Lors de la revue, les trois issues de S00 étaient fermées avec le motif `completed` et leurs six critères cochés. La lecture directe du 10 décembre confirme les trois cartes `DONE` et la [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) ouverte, avec trois issues fermées et zéro issue ouverte.
+**ACCEPTED — 3 décembre 2026.** Lors de la revue, les trois issues de S00 étaient fermées avec le motif `completed` et leurs six critères cochés. La [milestone S00](https://github.com/AbdellahGo/SmartSupport/milestone/1) a été fermée lors de la finalisation administrative de S02-T01, après vérification des trois cartes DONE.
 
 ## Revue documentaire S01-T01
 
@@ -86,7 +85,7 @@ L’intégration a conservé les 87 exigences, 23 stories, 129 identifiants de c
 
 ## Sprint Review S01
 
-**ACCEPTED au niveau documentaire — 10 décembre 2026.** Au contrôle S02-T01, les trois issues de [S01](https://github.com/AbdellahGo/SmartSupport/milestone/2) sont fermées avec le motif completed et leurs critères cochés, comme celles de S00. Les deux milestones restent ouvertes.
+**ACCEPTED au niveau documentaire — 10 décembre 2026.** Au contrôle S02-T01, les trois issues de [S01](https://github.com/AbdellahGo/SmartSupport/milestone/2) sont fermées avec le motif completed et leurs critères cochés, comme celles de S00. Les deux milestones ont été fermées après vérification des six cartes DONE.
 
 ## Revue documentaire S02-T01
 
@@ -94,7 +93,7 @@ L’intégration a conservé les 87 exigences, 23 stories, 129 identifiants de c
 
 PM confirme 5 entités, 23 attributs, 6 associations, 5 relations, 29 attributs, 5 PK et 6 FK. Les 36 scénarios documentaires couvrent les 14 invariants. Les aperçus PNG ont été inspectés. Les deux critères sont satisfaits documentairement. Aucun test SQL. Voir le [rapport](VALIDATION_REPORT.md), la [remise historique](HANDOFF_S02-T01.md) et la [répartition du travail](AI_WORKSPACE.md).
 
-Avant clôture, GitHub indique #7 ouverte avec 0/2 cases cochées et carte IN PROGRESS. Ses dépendances #5 et #6 sont fermées. #8 dépend de #7 et reste TODO. Project #5 compte 6 DONE, 1 IN PROGRESS et 24 TODO sur 31 cartes, pour 11 milestones. Le relevé généré ci-dessous est antérieur à ce contrôle.
+Clôture administrative vérifiée. Les dépendances #5 et #6 sont terminées. L’issue #7 est fermée avec le motif `completed`, ses deux critères cochés et sa carte `DONE`. Le relevé ci-dessous indique l’avancement courant.
 
 ## Suivi GitHub
 
@@ -104,9 +103,9 @@ Vues du projet · [Table](https://github.com/users/AbdellahGo/projects/5/views/1
 
 <!-- github-summary:start -->
 
-Relevé GitHub · **31 issues**, **11 milestones**, **3 tâches terminées**. 28 TODO, 0 IN PROGRESS, 0 IN REVIEW, 0 BLOCKED, 3 DONE.
+Relevé GitHub · **31 issues**, **11 milestones**, **7 tâches terminées**. 23 TODO, 1 IN PROGRESS, 0 IN REVIEW, 0 BLOCKED, 7 DONE.
 
-Sprint de suivi · [S01](https://github.com/AbdellahGo/SmartSupport/milestone/2), `TODO`.
+Sprint de suivi · [S02](https://github.com/AbdellahGo/SmartSupport/milestone/3), `IN PROGRESS`.
 
 <!-- github-summary:end -->
 

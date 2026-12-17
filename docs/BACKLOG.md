@@ -20,7 +20,7 @@ Les statuts, les priorités et l’avancement de ce tableau sont un relevé du [
 
 ## S01 — User Stories et User Flows
 
-- **Statut** — TODO
+- **Statut** — DONE
 - **Milestone GitHub** — [#2](https://github.com/AbdellahGo/SmartSupport/milestone/2)
 - **Objectif** — Formaliser les parcours et les règles métier.
 - **Prérequis** — Cadrage S00.
@@ -30,13 +30,13 @@ Les statuts, les priorités et l’avancement de ce tableau sont un relevé du [
 
 | ID | Tâche | Priorité | Statut | Note | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| S01-T01 | Rédiger les user stories et leurs critères | HIGH | TODO | — | [#4](https://github.com/AbdellahGo/SmartSupport/issues/4) |
-| S01-T02 | Valider les parcours et les routes | HIGH | TODO | — | [#5](https://github.com/AbdellahGo/SmartSupport/issues/5) |
-| S01-T03 | Arbitrer les transitions, l’attribution et la gestion des comptes | HIGH | TODO | — | [#6](https://github.com/AbdellahGo/SmartSupport/issues/6) |
+| S01-T01 | Rédiger les user stories et leurs critères | HIGH | DONE | — | [#4](https://github.com/AbdellahGo/SmartSupport/issues/4) |
+| S01-T02 | Valider les parcours et les routes | HIGH | DONE | — | [#5](https://github.com/AbdellahGo/SmartSupport/issues/5) |
+| S01-T03 | Arbitrer les transitions, l’attribution et la gestion des comptes | HIGH | DONE | — | [#6](https://github.com/AbdellahGo/SmartSupport/issues/6) |
 
 ## S02 — Database Design
 
-- **Statut** — TODO
+- **Statut** — IN PROGRESS
 - **Milestone GitHub** — [#3](https://github.com/AbdellahGo/SmartSupport/milestone/3)
 - **Objectif** — Finaliser les modèles et préparer les requêtes.
 - **Prérequis** — Règles métier S01.
@@ -46,8 +46,8 @@ Les statuts, les priorités et l’avancement de ce tableau sont un relevé du [
 
 | ID | Tâche | Priorité | Statut | Note | GitHub Issue |
 | --- | --- | --- | --- | --- | --- |
-| S02-T01 | Finaliser le MCD et le MLD | HIGH | TODO | — | [#7](https://github.com/AbdellahGo/SmartSupport/issues/7) |
-| S02-T02 | Concevoir le MPD et écrire le SQL | HIGH | TODO | — | [#8](https://github.com/AbdellahGo/SmartSupport/issues/8) |
+| S02-T01 | Finaliser le MCD et le MLD | HIGH | DONE | — | [#7](https://github.com/AbdellahGo/SmartSupport/issues/7) |
+| S02-T02 | Concevoir le MPD et écrire le SQL | HIGH | IN PROGRESS | — | [#8](https://github.com/AbdellahGo/SmartSupport/issues/8) |
 | S02-T03 | Préparer les requêtes et vérifier les contraintes | MEDIUM | TODO | — | [#9](https://github.com/AbdellahGo/SmartSupport/issues/9) |
 
 ## S03 — API Design et architecture technique
