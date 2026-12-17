@@ -168,6 +168,8 @@ tbody th { font-weight: normal; }
 #decisions td:first-child code { white-space: nowrap; }
 .diagram { margin: .9rem 0; padding: .55rem; }
 .diagram-scroll { padding: .25rem; }
+.canonical-model { display: block; width: 100%; height: auto; }
+@media screen { .canonical-model { min-width: 960px; } }
 .diagram svg { display: block; width: 100%; min-width: 39rem; margin: 0 auto; }
 #donnees svg { min-width: 51rem; }
 .svg-label, .svg-cardinality { fill: var(--ink); text-anchor: middle; font-size: 14px; font-weight: 680; }

@@ -1,8 +1,12 @@
 # Dictionnaire des données
 
-**S02-T01 / #7 — 10/12/2026 — Version candidate pour revue PM.**
+**S02-T01 / #7 — 10/12/2026 — Validation définitive PM ACCEPTED.**
 
-Référence : `main` au commit `c103dbef8b184e81f63f6e432286403bff832d04`, BUSINESS_RULES v1.0, DECISIONS v1.2, Task Brief, décisions étudiantes DB-Q01 à DB-Q12 (dont DB-Q02.1), PM Decision Record ACCEPTED du 10/12/2026.
+Les 13 décisions étudiantes sont acceptées et consignées dans [DECISIONS v1.3](DECISIONS.md).
+
+**Base de préparation.**
+
+Référence historique du spécialiste : `main` au commit `c103dbef8b184e81f63f6e432286403bff832d04`, BUSINESS_RULES v1.0, DECISIONS v1.2, Task Brief, décisions étudiantes DB-Q01 à DB-Q12 (dont DB-Q02.1), PM Decision Record ACCEPTED du 10/12/2026.
 
 23 attributs conceptuels ; les six références sont décrites dans le MLD. Les domaines sont logiques, sans types ni tailles SQL.
 

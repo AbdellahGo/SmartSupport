@@ -2,9 +2,15 @@
 
 > **Statut : ACCEPTED — architecture validée par Project Management avec modifications CHG-01 à CHG-05, approuvées par l’étudiant.**  
 > Version : 1.1 — 30 novembre 2026  
-> Emplacement recommandé après validation : `docs/AI_WORKSPACE.md`.
+> Répartition actualisée pour S02-T01 sur instruction de l’étudiant.
 
 ## 1. Objectif et périmètre
+
+L’étudiant écrit le SQL, développe le backend et une partie du frontend, puis assure le déploiement. L’IA prend en charge la documentation, la modélisation, les contrôles répétitifs et les décisions techniques courantes compatibles avec les choix validés.
+
+GitHub est la source documentaire principale. Lire les Markdown versionnés sur la branche de référence, comparer les changements locaux et signaler les écarts avant publication. Les copies ChatGPT servent de contexte. Les statuts relèvent de Projects et les dépendances des issues.
+
+Dans le diagramme de collaboration, l’étape de réalisation par l’étudiant concerne sa part du travail. Un seul responsable regroupe les contrôles et les résultats dans un rapport. Tracer les choix courants et leurs sources sans multiplier les validations intermédiaires. Soumettre les écarts de périmètre, de sécurité, de stack ou de règle validée à PM et à l’étudiant. Conserver la revue des livrables et demander une autorisation explicite groupée avant toute écriture GitHub, tout commit ou push.
 
 Organiser la collaboration entre les conversations ChatGPT, Codex, GitHub et l'étudiant, développeur principal du projet BTS SIO SLAM SmartSupport. Cette organisation doit favoriser l'apprentissage, limiter les répétitions de contexte et éviter les décisions contradictoires.
 
@@ -77,7 +83,7 @@ flowchart TD
 ```
 
 1. Project Management vérifie l'issue existante, son statut et ses dépendances, puis transmet un Task Brief.
-2. Le spécialiste explique l'objectif, les prérequis, les notions, les contraintes, le livrable et les critères d'acceptation. L'étudiant réalise le travail.
+2. Le spécialiste explique l'objectif, les prérequis, les notions, les contraintes, le livrable et les critères d'acceptation. La répartition du §1 détermine qui réalise chaque partie.
 3. Debug & Learning et Codex interviennent uniquement si nécessaire, sans transfert de propriété de la tâche. Les actions locales et distantes respectent les autorisations.
 4. Le spécialiste vérifie le livrable, sollicite QA selon le risque et transmet un Handoff Report avec les preuves disponibles.
 5. Project Management valide ou demande des corrections. Après validation et autorisation, GitHub est actualisé puis le suivi local est synchronisé (`node docs/refresh-github-project.cjs`, si disponible et approprié).
@@ -249,11 +255,11 @@ Ne jamais inventer ces métadonnées. Pour une tâche purement fonctionnelle, ut
 - Ne jamais transmettre de secrets ; préserver les règles de sécurité et de confidentialité du projet.
 - Vérifier l'existence et le contenu d'un éventuel `AGENTS.md` avant d'ajouter des règles pour Codex.
 
-### Documentation visuelle (CHG-05)
+### Documentation visuelle (CHG-05, consigne historique)
 
 Intégrer les quatre diagrammes (organisation, collaboration, cycle de vie, décisions) dans `docs/index.html` via le prompt Codex préparé par Project Management, après autorisation. Vérifier également `AGENTS.md` pour la continuité des instructions. Contrôler le rendu HTML et la compatibilité avec le script de rafraîchissement. Ces actions locales restent à effectuer ou à confirmer ; ce document ne constitue pas une preuve de leur réalisation.
 
-## 8. Validation et points à vérifier
+## 8. Validation et points à vérifier (historique de la v1.1)
 
 État communiqué lors de la préparation : 11 milestones, 31 issues, 53 dépendances, S00-T01 en IN REVIEW et 30 tâches en TODO. **Ces données ne sont pas revérifiées dans le dépôt privé** et ne doivent pas servir de statut actuel sans contrôle.
 

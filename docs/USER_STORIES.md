@@ -177,7 +177,7 @@ En tant que CLIENT, je souhaite créer un ticket d’assistance afin de signaler
 
 | Critère | Scénario | Résultat attendu |
 |---|---|---|
-| US-001-CA01 | Nominal | Un CLIENT authentifié soumet un titre, une description détaillée et un produit du référentiel existant. Un ticket OUVERT est enregistré sans technicien attribué. Le produit est sélectionnable avec son identifiant et son nom même si sa description ou sa version est absente. |
+| US-001-CA01 | Nominal | Un CLIENT authentifié soumet un titre, une description détaillée et un produit du référentiel existant. Un ticket OUVERT est enregistré sans technicien attribué. Le produit est sélectionnable même si sa description ou sa version est absente. Les occurrences de même nom sont distinguées par leur version ou son absence ; la sélection référence l’identifiant de l’occurrence précise. |
 | US-001-CA02 | Entrées invalides | Un champ obligatoire absent ou invalide, ou un produit inexistant, entraîne le refus de la création et un message exploitable ; aucun ticket n’est créé. |
 | US-001-CA03 | Non authentifié | Une demande de création sans session valide est refusée. |
 | US-001-CA04 | Propriétaire | Le créateur enregistré est le CLIENT authentifié, indépendamment de tout identifiant client fourni par le demandeur. |

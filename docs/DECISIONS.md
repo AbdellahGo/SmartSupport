@@ -1,5 +1,9 @@
 # Décisions SmartSupport
 
+**Version 1.3 · S02-T01 / [Issue #7](https://github.com/AbdellahGo/SmartSupport/issues/7) · Validation PM ACCEPTED**
+
+Les treize choix de modélisation sont consignés dans DEC-008. L’historique des arbitrages métier reste inchangé.
+
 **Version 1.2 · Validation PM ACCEPTED le 10/12/2026 · S01-T03 / [Issue #6](https://github.com/AbdellahGo/SmartSupport/issues/6)**
 
 La v1.2 intègre les 22 arbitrages de S01-T03 approuvés par l’étudiant et acceptés par Project Management le 10/12/2026. Voir le [catalogue des règles métier v1.0](BUSINESS_RULES.md) et le [rapport de remise S01-T03](HANDOFF_S01-T03.md). Project Management a accepté la v1.1 le 03/12/2026 au titre de S00-T03 ([issue #3](https://github.com/AbdellahGo/SmartSupport/issues/3)). Les choix U1–U3 ont été approuvés par l’étudiant et acceptés lors de la revue S00-T02. Le sujet officiel SmartSupport.pdf p. 1–2 prévaut et les cardinalités acceptées s’appliquent au modèle. Voir [REQUIREMENTS.md](REQUIREMENTS.md) v1.0, [PROJECT_STATE.md](PROJECT_STATE.md) et le [rapport de remise S00-T03](HANDOFF_S00-T03.md). Les références EF/ET/ES renvoient aux exigences existantes et les références Q à la section 10 du cahier des charges.
@@ -60,6 +64,8 @@ Références : EF-003, EF-006, EF-007, EF-018, EF-019, EF-020, EF-021, EF-022, E
 
 **Comptes et produits (ARB-05 à ARB-09) :** nom et prénom facultatifs pour CLIENT, obligatoires pour TECHNICIAN ; entreprise obligatoire CLIENT, non requise TECHNICIAN ; téléphone non collecté V1. Email unique tous rôles, comparaison sans distinction de casse ni espaces extérieurs, y compris connexion. Produit : identifiant et nom obligatoires, description et version facultatives. Seeds non destructifs préservant les données et associations existantes ; aucune interface ADMIN. Voir RG-012/015 ; Q01 reste partielle pour contraintes et sécurité opérationnelle des seeds.
 
+**Produits (S02-T01)** · Voir DB-Q02, DB-Q02.1 et DB-Q09 à DB-Q12 dans DEC-008. Plusieurs occurrences de PRODUIT peuvent partager un nom si leurs versions diffèrent. Unicité métier de la paire nom/version après retrait des espaces extérieurs et comparaison sans distinction de casse ; conserver la casse d’affichage et les espaces intérieurs. Nom non vide ; version et description vides ou uniquement composées d’espaces deviennent absentes. Version facultative, texte libre sans interprétation numérique ; 1.0 et 1.0.0 restent distinctes. Au maximum une occurrence sans version par nom. Aucun référentiel VERSION indépendant. Le formulaire distingue les occurrences de même nom par la version (ou son absence) ; la référence reste id_produit. Seeds non destructifs.
+
 **Conservation (ARB-22) :** aucun utilisateur ne modifie ou supprime le contenu initial du ticket ni les messages envoyés via les fonctions ordinaires de la V1. Les corrections de tri et transitions autorisées sont distinctes de la modification du contenu initial. L’historique est préservé ; la durée de conservation et les demandes RGPD restent Q10/S09, hors actions ordinaires. Voir RG-019.
 
 ## DEC-006 — Options fonctionnelles et données
@@ -108,9 +114,29 @@ Contraintes découlant des arbitrages S01-T03 (ARB-04/07/09/13/20/21/22) : les m
 
 ## DEC-008 — Contrat REST et MLD
 
-**Proposition**
+**Validation partielle · Modèles acceptés, contrats REST en proposition.**
 
-Les endpoints et le MLD servent de base de travail aux sprints S02 et S03. Le MPD et le SQL relèvent du sprint S02.
+Le [dictionnaire](DATA_DICTIONARY.md), le [MCD](MCD.md) et le [MLD](MLD.md) font référence. Les contrats REST restent à définir en S03. Les choix physiques et le SQL sont hors de S02-T01. Voir le [rapport](VALIDATION_REPORT.md) et la [remise initiale](HANDOFF_S02-T01.md).
+
+### Choix étudiants de S02-T01 · 13/13 ACCEPTED par PM
+
+| Décision | Option | Portée acceptée |
+|---|---|---|
+| DB-Q01 | A | Aucune date de création du compte. |
+| DB-Q02 | C | Unicité métier du couple nom/version normalisé, sans référentiel VERSION. |
+| DB-Q02.1 | A | Pour un même nom normalisé, un seul produit sans version. |
+| DB-Q03 | A | Libellé de catégorie unique parmi les trois valeurs officielles. |
+| DB-Q04 | A | Suivi technique du tri IA à préciser en S05/S06. |
+| DB-Q05 | A | Mécanisme d’invalidation des analyses IA à préciser en S05/S06. |
+| DB-Q06 | A | TICKET conserve une création immuable et une clôture uniquement si FERME, jamais antérieure à la création. |
+| DB-Q07 | B | MESSAGE représente un envoi effectif avec date_envoi pour seule date. |
+| DB-Q08 | A | Persistance éventuelle des brouillons reportée à S05/S06. |
+| DB-Q09 | A | Nom comparé sans espaces extérieurs ni distinction de casse. Casse affichée et espaces intérieurs préservés. |
+| DB-Q10 | A | Nom vide interdit. Version ou description vide ou composée uniquement d’espaces considérée comme absente. |
+| DB-Q11 | A | Version facultative en texte libre. |
+| DB-Q12 | A | Même comparaison pour la version que pour le nom, sans équivalence numérique entre 1.0 et 1.0.0. |
+
+**Historique S00-T03**
 
 Aucun contrat, MCD, MLD, MPD ni SQL n’est finalisé par S00-T03. Références : ET-018 ; Q06, Q09.
 

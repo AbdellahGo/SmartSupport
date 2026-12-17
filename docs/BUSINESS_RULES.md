@@ -1,7 +1,7 @@
 # SmartSupport — Catalogue des règles métier
 
 **Version 1.0 — validation étudiante ACCEPTED · S01-T03 · [Issue #6](https://github.com/AbdellahGo/SmartSupport/issues/6) · 10/12/2026**  
-**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9 éléments, aucune réserve ni correction demandée). Revue PM ACCEPTED le 10/12/2026.** La clôture administrative reste à effectuer après autorisation.
+**Auteur :** 01 — Business Analysis & User Flows. **Arbitrages étudiant : ACCEPTED (22/22)**, quatre groupes sans réserve. **Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9 éléments, aucune réserve ni correction demandée). Revue PM ACCEPTED le 10/12/2026.** Issue #6 fermée avec le motif completed, carte DONE.
 
 ## 1. Objectif, sources et périmètre
 
@@ -166,7 +166,7 @@ Seul le responsable EN_COURS clôture après confirmation explicite ; ni répons
 
 ### RG-012 — Comptes, inscription et référentiel produits
 
-Inscription publique CLIENT : email valide et unique, mot de passe valide, nom d’entreprise non vide ; nom et prénom facultatifs. Pour TECHNICIAN : nom, prénom, email et mot de passe obligatoires ; entreprise non requise. Téléphone non collecté en V1. Même email normalisé (espaces extérieurs supprimés, casse ignorée) considéré identique entre tous les utilisateurs, y compris entre rôles ; même comparaison à la connexion. Un email déjà utilisé ne crée pas de deuxième compte. TECHNICIAN créé par seed, rôle CLIENT imposé à l’inscription publique. Produits initialisés par seed : identifiant et nom obligatoires, description et version facultatives ; aucun catalogue de versions distinct. Le nom permet d’identifier le produit dans le formulaire ; l’identifiant sert de référence. Les seeds préservent les comptes, produits et associations existants ; aucune réinitialisation destructive ou écrasement de données liées. Identifiants distincts, mots de passe hachés, aucun secret réel en clair dans Git. Formats détaillés, contraintes, méthode de seed et sécurité opérationnelle restent S02/S04.
+Inscription publique CLIENT : email valide et unique, mot de passe valide, nom d’entreprise non vide ; nom et prénom facultatifs. Pour TECHNICIAN : nom, prénom, email et mot de passe obligatoires ; entreprise non requise. Téléphone non collecté en V1. Même email normalisé (espaces extérieurs supprimés, casse ignorée) considéré identique entre tous les utilisateurs, y compris entre rôles ; même comparaison à la connexion. Un email déjà utilisé ne crée pas de deuxième compte. TECHNICIAN créé par seed, rôle CLIENT imposé à l’inscription publique. Produits initialisés par seed : identifiant et nom obligatoires, description et version facultatives ; aucun catalogue de versions distinct. Plusieurs occurrences de PRODUIT peuvent partager un nom si leurs versions diffèrent. Unicité métier de la paire nom/version après retrait des espaces extérieurs et comparaison sans distinction de casse ; conserver la casse d’affichage et les espaces intérieurs. Nom non vide ; version et description vides ou uniquement composées d’espaces deviennent absentes. Version facultative, texte libre sans interprétation numérique ; 1.0 et 1.0.0 restent distinctes. Au maximum une occurrence sans version par nom. Aucun référentiel VERSION indépendant. Le formulaire distingue les occurrences de même nom par la version (ou son absence) ; la référence reste id_produit. Seeds non destructifs. Les seeds préservent les comptes, produits et associations existants ; aucune réinitialisation destructive ou écrasement de données liées. Identifiants distincts, mots de passe hachés, aucun secret réel en clair dans Git. Formats détaillés, contraintes, méthode de seed et sécurité opérationnelle restent S02/S04.
 
 **Exigences :** EF-007, EF-008, EF-032, EF-033, EF-043, ET-018, ES-001, ES-002, ES-006, ES-009, ES-014.  
 **User Stories :** US-005, US-006, US-001.  
@@ -339,12 +339,13 @@ Ce tableau est un inventaire de besoins, non un schéma. Les noms physiques, typ
 | Produit | Règle |
 | --- | --- |
 | Identifiant | Obligatoire |
-| Nom | Obligatoire, identifie le logiciel pour le client |
+| Nom | Obligatoire, non vide ; comparaison normalisée |
 | Description | Facultative |
-| Version | Facultative |
+| Version | Facultative ; texte libre ; comparaison normalisée |
+| Unicité | Paire nom/version normalisée ; au maximum une absence de version par nom |
 | Référentiel | Seed non destructif, pas de gestion de versions distincte |
 
-Le modèle historique prévoyait téléphone client et une fusion ambiguë du nom de l’entreprise et du nom utilisateur. ARB-05/06 les précisent sans créer de nouvelles entités. L’email normalisé ne doit pas être unique seulement par rôle. Les comptes TECHNICIAN n’ont pas d’inscription publique ; la sécurité des seeds reste technique. Aucun nouveau choix de date, de taille de champ, de clé ni de schéma.
+Le modèle historique prévoyait téléphone client et une fusion ambiguë du nom de l’entreprise et du nom utilisateur. ARB-05/06 les précisent sans créer de nouvelles entités. L’email normalisé ne doit pas être unique seulement par rôle. Les comptes TECHNICIAN n’ont pas d’inscription publique ; la sécurité des seeds reste technique. Les précisions de S02-T01 figurent dans [le dictionnaire](DATA_DICTIONARY.md). Les tailles, types et mécanismes physiques restent à définir.
 
 ## 7. Classement et validation IA
 
@@ -571,4 +572,4 @@ Les courses sont simulées dans les deux ordres d’enregistrement ; aucune exé
 
 Lors de la remise du spécialiste, aucun test applicatif, SQL, Postman, de sécurité à l’exécution, de concurrence réelle, de fournisseur IA ou de conformité RGPD n’a été exécuté. Les 47 simulations ci-dessus relèvent du modèle abstrait du spécialiste. Les preuves Mermaid d’intégration sont consignées dans le [rapport S01-T03](reviews/S01-T03-mermaid/REPORT.md).
 
-Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9), sans réserve. Validation PM ACCEPTED le 10/12/2026. La lecture directe du même jour confirme #6 ouverte, 0/2 cases cochées, carte IN PROGRESS. Clôture et passage à DONE soumis à autorisation.
+Validation étudiante des 22 arbitrages : ACCEPTED sans réserve. Validation finale des trois livrables : ACCEPTED par l’étudiant le 10/12/2026 (9/9), sans réserve. Validation PM ACCEPTED le 10/12/2026. Avant clôture, la lecture du même jour indiquait #6 ouverte, 0/2 cases cochées et carte IN PROGRESS. Le contrôle S02-T01 confirme #6 fermée, 2/2 et carte DONE.

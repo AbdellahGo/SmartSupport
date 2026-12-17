@@ -1,10 +1,18 @@
 # MLD relationnel
 
-**S02-T01 / #7 — 10/12/2026 — Version candidate pour revue PM.**
+**S02-T01 / #7 — 10/12/2026 — Validation définitive PM ACCEPTED.**
 
-Référence : `main` au commit `c103dbef8b184e81f63f6e432286403bff832d04`, BUSINESS_RULES v1.0, DECISIONS v1.2, Task Brief, décisions étudiantes DB-Q01 à DB-Q12 (dont DB-Q02.1), PM Decision Record ACCEPTED du 10/12/2026.
+Les 13 décisions étudiantes sont acceptées et consignées dans [DECISIONS v1.3](DECISIONS.md).
+
+**Base de préparation.**
+
+Référence historique du spécialiste : `main` au commit `c103dbef8b184e81f63f6e432286403bff832d04`, BUSINESS_RULES v1.0, DECISIONS v1.2, Task Brief, décisions étudiantes DB-Q01 à DB-Q12 (dont DB-Q02.1), PM Decision Record ACCEPTED du 10/12/2026.
 
 ![MLD](MLD.svg)
+
+Le signe « ? » indique une absence possible. La présence de trois champs dépend du rôle. Pour CLIENT, nom et prénom sont facultatifs et l’entreprise est obligatoire. Pour TECHNICIAN, nom et prénom sont obligatoires et l’entreprise est facultative.
+
+Un ticket OUVERT est sans responsable. EN_COURS exige un responsable et FERME conserve le dernier responsable. La clôture est datée si et seulement si le ticket est FERME, au plus tôt à sa création. Catégorie et priorité peuvent rester absentes.
 
 ## Relations
 

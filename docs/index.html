@@ -47,14 +47,14 @@
         <article class="card"><p class="card-label">Suivi du projet</p><h2>GitHub Projects</h2><p class="small"><a href="https://github.com/users/AbdellahGo/projects/5">Ouvrir le projet privé</a></p></article>
       </div>
       <div class="callout"><strong>Sprint Review S01 · ACCEPTED le 10 décembre 2026</strong><p>Project Management a accepté les User Stories, les parcours et les 22 arbitrages métier. La <a href="PROJECT_STATE.md#sprint-review-s01">revue du sprint</a> documente la validation et la clôture administrative.</p>
-      <p class="small">Lecture directe de GitHub le 10 décembre avant clôture : 5 tâches sur 31 en DONE, S01 à 2/3 et S02 à faire. Les cartes et filtres de suivi proviennent du dernier relevé généré, en attente de rafraîchissement.</p>
+      <p class="small">Contrôle S02-T01 avant clôture de #7 · 6 tâches sur 31 en DONE, #7 en cours et #8 en TODO. Les cartes et filtres de suivi proviennent du dernier relevé généré, en attente de rafraîchissement.</p>
       <div class="file-links"><a href="REQUIREMENTS.md">Cahier des charges consolidé</a><a href="PROJECT_STATE.md">État du projet</a><a href="BACKLOG.md">Backlog Markdown</a><a href="DECISIONS.md">Journal des décisions</a></div></div>
     </section>
 <section class="chapter" id="exigences" aria-labelledby="h-exigences">
 <h2 id="h-exigences">Périmètre et rôles</h2>
 
 <p>TechSolutions France est une entreprise fictive qui développe des logiciels de gestion pour les PME. Son équipe support reçoit de nombreuses demandes, les classe manuellement et rédige souvent des réponses similaires.</p>
-<p><span class="badge badge-ok">Validation PM · ACCEPTED</span> Le <a href="REQUIREMENTS.md">cahier des charges consolidé v1.0</a> contient la matrice complète et les sources. Les choix U1–U3 et les arbitrages approuvés en S01 sont consignés dans le <a href="DECISIONS.md">journal des décisions v1.2</a>.</p>
+<p><span class="badge badge-ok">Validation PM · ACCEPTED</span> Le <a href="REQUIREMENTS.md">cahier des charges consolidé v1.0</a> contient la matrice complète et les sources. Les choix U1–U3 et les arbitrages approuvés en S01 sont consignés dans le <a href="DECISIONS.md">journal des décisions v1.3</a>.</p>
 <div class="overview-grid" aria-label="Statistiques du cahier des charges">
   <article class="card"><p class="card-label">Exigences</p><h3>87</h3><p class="small">43 fonctionnelles (EF), 19 techniques (ET), 25 de sécurité (ES)</p></article>
   <article class="card"><p class="card-label">Nature des exigences</p><h3>17 obligatoires officielles</h3><p class="small">69 compléments, dont les reports, et 1 bonus</p></article>
@@ -283,10 +283,10 @@
 </section>
 <section class="chapter" id="regles" aria-labelledby="h-regles">
 <h2 id="h-regles">Règles métier</h2>
-<p><span class="badge badge-ok">PM ACCEPTED · 10 décembre 2026</span> 19 règles et 22 arbitrages intégrés au <a href="DECISIONS.md">journal v1.2</a>. Le <a href="BUSINESS_RULES.md">catalogue complet</a> détaille les 14 invariants, huit transitions et 120 cellules de permissions.</p>
+<p><span class="badge badge-ok">PM ACCEPTED · 10 décembre 2026</span> 19 règles et 22 arbitrages intégrés au <a href="DECISIONS.md">journal v1.3</a>. Le <a href="BUSINESS_RULES.md">catalogue complet</a> détaille les 14 invariants, huit transitions et 120 cellules de permissions.</p>
 <div class="two-col">
   <article class="card"><h3>Permissions et cycle de vie</h3><p>Le client consulte ses tickets. Le technicien consulte les disponibles, ses tickets en cours et ceux qu’il a clôturés comme dernier responsable. Seul le responsable EN_COURS peut libérer, clôturer, corriger ou relancer le tri selon les conditions de la règle.</p><p><a href="#parcours">Voir les transitions</a> · <a href="BUSINESS_RULES.md#4-matrice-des-permissions">Matrice des permissions</a></p></article>
-  <article class="card"><h3>Comptes et produits</h3><p>Email unique tous rôles, comparé sans distinction de casse ni espaces extérieurs. Nom et prénom facultatifs pour CLIENT, requis pour TECHNICIAN. Entreprise obligatoire CLIENT, non requise TECHNICIAN. Téléphone absent de la V1.</p><p>Produit : identifiant et nom requis, description et version facultatives. Produits et comptes TECHNICIAN initialisés par des seeds non destructifs.</p></article>
+  <article class="card"><h3>Comptes et produits</h3><p>Email unique tous rôles, comparé sans distinction de casse ni espaces extérieurs. Nom et prénom facultatifs pour CLIENT, requis pour TECHNICIAN. Entreprise obligatoire CLIENT, non requise TECHNICIAN. Téléphone absent de la V1.</p><p>Produit : identifiant et nom requis, description et version facultatives. Le formulaire distingue les produits de même nom par leur version ou son absence et transmet id_produit. Produits et comptes TECHNICIAN initialisés par des seeds non destructifs.</p></article>
 </div>
 <details class="accordion" data-search-block><summary>Synthèse des 22 arbitrages</summary>
 <ul>
@@ -324,14 +324,10 @@
 <section class="chapter" id="donnees" aria-labelledby="h-donnees">
 <h2 id="h-donnees">Modèle de données</h2>
 
-<p><span class="badge badge-warn">À finaliser</span> MCD de travail avec cardinalités acceptées. Les identifiants sont soulignés dans les entités. Les associations figurent dans les ovales.</p>
+<p><span class="badge badge-ok">PM ACCEPTED</span> MCD canonique · 5 entités, 23 attributs et 6 associations. Les identifiants sont soulignés dans les entités. Les associations figurent dans les ovales.</p>
 <figure class="diagram">
   <div class="diagram-scroll" tabindex="0" role="region" aria-label="MCD Merise de SmartSupport">
-    <svg viewBox="0 0 960 586" role="img" aria-labelledby="merise-title merise-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="merise-title">MCD Merise de SmartSupport</title>
-      <desc id="merise-desc">Cinq entités reliées par six associations munies de cardinalités. Un tableau équivalent suit le diagramme.</desc>
-<path class="svg-line" d="M217 82 H286 M398 82 H440 M217 150 H286 M398 150 H440"/><path class="svg-line" d="M622 86 H650 M762 86 H784 M622 182 H650 M762 182 H784"/><path class="svg-line" d="M527 239 V300 M527 342 V445"/><path class="svg-line" d="M113 233 V381 H274 M386 381 H409 V489 H440"/><g><rect class="svg-box" x="14" y="34" width="203" height="199" rx="9"/><path class="svg-line" d="M14 67h203"/><text x="115.5" y="57" class="svg-label"><tspan x="115.5" dy="0">UTILISATEUR</tspan></text><text class="svg-field svg-key" x="28" y="87">id_utilisateur</text><text class="svg-field" x="28" y="110">nom</text><text class="svg-field" x="28" y="133">prenom</text><text class="svg-field" x="28" y="156">email</text><text class="svg-field" x="28" y="179">password_hash</text><text class="svg-field" x="28" y="202">role (CLIENT / TECHNICIAN)</text><text class="svg-field" x="28" y="225">nom_entreprise (requis CLIENT)</text></g><g><rect class="svg-box" x="440" y="40" width="182" height="199" rx="9"/><path class="svg-line" d="M440 73h182"/><text x="531" y="63" class="svg-label"><tspan x="531" dy="0">TICKET</tspan></text><text class="svg-field svg-key" x="454" y="93">id_ticket</text><text class="svg-field" x="454" y="116">titre</text><text class="svg-field" x="454" y="139">description</text><text class="svg-field" x="454" y="162">statut</text><text class="svg-field" x="454" y="185">priorite</text><text class="svg-field" x="454" y="208">date_creation</text><text class="svg-field" x="454" y="231">date_cloture</text></g><g><rect class="svg-box" x="784" y="12" width="162" height="130" rx="9"/><path class="svg-line" d="M784 45h162"/><text x="865" y="35" class="svg-label"><tspan x="865" dy="0">PRODUIT</tspan></text><text class="svg-field svg-key" x="798" y="65">id_produit</text><text class="svg-field" x="798" y="88">nom</text><text class="svg-field" x="798" y="111">description</text><text class="svg-field" x="798" y="134">version</text></g><g><rect class="svg-box" x="784" y="157" width="162" height="84" rx="9"/><path class="svg-line" d="M784 190h162"/><text x="865" y="180" class="svg-label"><tspan x="865" dy="0">CATEGORIE</tspan></text><text class="svg-field svg-key" x="798" y="210">id_categorie</text><text class="svg-field" x="798" y="233">libelle</text></g><g><rect class="svg-box" x="440" y="445" width="182" height="130" rx="9"/><path class="svg-line" d="M440 478h182"/><text x="531" y="468" class="svg-label"><tspan x="531" dy="0">MESSAGE</tspan></text><text class="svg-field svg-key" x="454" y="498">id_message</text><text class="svg-field" x="454" y="521">contenu</text><text class="svg-field" x="454" y="544">date_creation</text><text class="svg-field" x="454" y="567">date_envoi</text></g><ellipse class="svg-assoc" cx="342" cy="82" rx="56" ry="21"/><text x="342" y="87" class="svg-label"><tspan x="342" dy="0">Créer</tspan></text><ellipse class="svg-assoc" cx="342" cy="150" rx="56" ry="21"/><text x="342" y="155" class="svg-label"><tspan x="342" dy="0">Traiter</tspan></text><ellipse class="svg-assoc" cx="706" cy="86" rx="56" ry="21"/><text x="706" y="91" class="svg-label"><tspan x="706" dy="0">Concerner</tspan></text><ellipse class="svg-assoc" cx="706" cy="182" rx="56" ry="21"/><text x="706" y="187" class="svg-label"><tspan x="706" dy="0">Classifier</tspan></text><ellipse class="svg-assoc" cx="527" cy="321" rx="56" ry="21"/><text x="527" y="326" class="svg-label"><tspan x="527" dy="0">Contenir</tspan></text><ellipse class="svg-assoc" cx="330" cy="381" rx="56" ry="21"/><text x="330" y="386" class="svg-label"><tspan x="330" dy="0">Écrire</tspan></text><text x="242" y="74" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="74" class="svg-cardinality"><tspan x="418" dy="0">1,1</tspan></text><text x="242" y="142" class="svg-cardinality"><tspan x="242" dy="0">0,N</tspan></text><text x="418" y="142" class="svg-cardinality"><tspan x="418" dy="0">0,1</tspan></text><text x="635" y="71" class="svg-cardinality"><tspan x="635" dy="0">1,1</tspan></text><text x="773" y="71" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="635" y="167" class="svg-cardinality"><tspan x="635" dy="0">0,1</tspan></text><text x="773" y="167" class="svg-cardinality"><tspan x="773" dy="0">0,N</tspan></text><text x="550" y="263" class="svg-cardinality"><tspan x="550" dy="0">0,N</tspan></text><text x="550" y="433" class="svg-cardinality"><tspan x="550" dy="0">1,1</tspan></text><text x="138" y="252" class="svg-cardinality"><tspan x="138" dy="0">0,N</tspan></text><text x="421" y="479" class="svg-cardinality"><tspan x="421" dy="0">1,1</tspan></text>
-    </svg>
+    <img src="MCD.svg" alt="MCD Merise de SmartSupport : cinq entités, six associations" class="canonical-model">
   </div>
 </figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Associations Merise"><table><caption>Associations Merise</caption><thead><tr><th scope="col">Entité et cardinalité</th><th scope="col">Association</th><th scope="col">Entité et cardinalité</th></tr></thead><tbody>
@@ -347,16 +343,17 @@
   <article class="card"><h3>MLD</h3><p>Modèle logique qui traduit les associations en relations, clés primaires et clés étrangères.</p></article>
   <article class="card"><h3>MPD</h3><p>Modèle physique PostgreSQL. Types, contraintes, index et scripts SQL seront définis par l’étudiant en S02.</p></article>
 </div>
-<h3>MLD préliminaire</h3>
-<p>PK désigne la clé primaire. FK désigne une clé étrangère. Un champ nullable peut être absent.</p>
+<h3>MLD canonique · 5 relations, 29 attributs, 5 PK et 6 FK</h3>
+<figure class="diagram"><div class="diagram-scroll" tabindex="0" role="region" aria-label="MLD relationnel"><img src="MLD.svg" alt="MLD : cinq relations et six clés étrangères" class="canonical-model"></div></figure>
+<p>PK désigne la clé primaire. FK désigne une clé étrangère. Le signe « ? » indique une absence possible. La présence de trois champs dépend du rôle. Pour CLIENT, nom et prénom sont facultatifs et l’entreprise est obligatoire. Pour TECHNICIAN, nom et prénom sont obligatoires et l’entreprise est facultative.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Relations et références"><table><caption>Relations et références</caption><thead><tr><th scope="col">Relation</th><th scope="col">PK</th><th scope="col">Autres attributs</th><th scope="col">FK et règles de nullabilité</th></tr></thead><tbody>
 <tr><td>UTILISATEUR</td><td>id_utilisateur</td><td>nom, prenom, email, password_hash, role, nom_entreprise</td><td>Rôle CLIENT ou TECHNICIAN. Email unique. Les <a href="BUSINESS_RULES.md#6-attributs-métier-comptes-et-produits">attributs métier</a> sont validés. Formats et contraintes physiques à préciser.</td></tr>
-<tr><td>PRODUIT</td><td>id_produit</td><td>nom, description, version</td><td>—</td></tr>
-<tr><td>CATEGORIE</td><td>id_categorie</td><td>libelle</td><td>—</td></tr>
-<tr><td>TICKET</td><td>id_ticket</td><td>titre, description, statut, priorite, date_creation, date_cloture</td><td>id_client → UTILISATEUR (obligatoire, CLIENT). id_technicien → UTILISATEUR (nullable, TECHNICIAN). id_produit → PRODUIT (obligatoire). id_categorie → CATEGORIE (nullable). priorite nullable en attente du tri, date_cloture renseignée à la clôture.</td></tr>
-<tr><td>MESSAGE</td><td>id_message</td><td>contenu, date_creation, date_envoi</td><td>id_ticket → TICKET et id_auteur → UTILISATEUR (obligatoires).</td></tr>
+<tr><td>PRODUIT</td><td>id_produit</td><td>nom, description, version</td><td>Unicité métier de la paire normalisée nom/version, absence incluse. Description et version facultatives.</td></tr>
+<tr><td>CATEGORIE</td><td>id_categorie</td><td>libelle</td><td>Unique, trois catégories officielles.</td></tr>
+<tr><td>TICKET</td><td>id_ticket</td><td>titre, description, statut, priorite, date_creation, date_cloture</td><td>id_client → UTILISATEUR (obligatoire, CLIENT). id_technicien → UTILISATEUR (nullable, TECHNICIAN). id_produit → PRODUIT (obligatoire). id_categorie → CATEGORIE (nullable). Priorité et catégorie facultatives. OUVERT sans responsable, EN_COURS avec responsable, FERME avec dernier responsable. Date de clôture uniquement pour FERME, au plus tôt à la création.</td></tr>
+<tr><td>MESSAGE</td><td>id_message</td><td>contenu, date_envoi</td><td>id_ticket → TICKET et id_auteur → UTILISATEUR (obligatoires).</td></tr>
 </tbody></table></div>
-<p>Le contrôle des rôles associés aux références sera précisé en S02 et appliqué côté serveur.</p>
+<p>Les deux références vers UTILISATEUR imposent les rôles CLIENT et TECHNICIAN ; contrôle complémentaire requis. Voir <a href="DATA_DICTIONARY.md">dictionnaire</a>, <a href="MCD.md">MCD</a>, <a href="MLD.md">MLD</a> et <a href="VALIDATION_REPORT.md">rapport de validation</a>.</p>
 </section>
 <section class="chapter" id="architecture" aria-labelledby="h-architecture">
 <h2 id="h-architecture">Architecture technique</h2>
@@ -618,7 +615,7 @@
 </section>
 <section class="chapter" id="decisions" aria-labelledby="h-decisions">
 <h2 id="h-decisions">Décisions de conception</h2>
-<p><span class="badge badge-ok">PM ACCEPTED</span> Le <a href="DECISIONS.md">journal des décisions v1.2</a> consigne le cadrage U1–U3 et les arbitrages de S01-T03 acceptés le 10 décembre 2026. DEC-008 reste une proposition.</p>
+<p><span class="badge badge-ok">PM ACCEPTED</span> Le <a href="DECISIONS.md">journal des décisions v1.3</a> consigne le cadrage U1–U3, les arbitrages de S01-T03 et les 13 choix de modélisation acceptés en S02-T01.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Journal des décisions"><table><caption>Journal des décisions</caption><thead><tr><th scope="col">ID</th><th scope="col">État</th><th scope="col">Décision</th><th scope="col">Détail</th></tr></thead><tbody>
 <tr><td><code>DEC-001</code></td><td><span class="badge badge-ok">Validée</span></td><td>Deux rôles et une seule entité UTILISATEUR</td><td>CLIENT et TECHNICIAN sont les deux seuls rôles. L’IA intervient en tant que service.</td></tr>
 <tr><td><code>DEC-002</code></td><td><span class="badge badge-ok">Validée</span></td><td>Cardinalités corrigées et catégorie dédiée</td><td>Les cardinalités acceptées figurent au MCD. Le ticket peut exister sans technicien, catégorie ou priorité selon les règles décrites.</td></tr>
@@ -627,15 +624,15 @@
 <tr><td><code>DEC-005</code></td><td><span class="badge badge-ok">Cadrage validé</span></td><td>Navigation, cycle de vie et politique métier</td><td>Le <a href="#parcours">cycle V1 à trois statuts</a>, la prise volontaire, la libération et la clôture confirmée sont actés. Les parcours et les droits métier sont validés. Les modalités techniques restantes figurent dans le suivi des questions.</td></tr>
 <tr><td><code>DEC-006</code></td><td><span class="badge badge-ok">Périmètre V1 validé</span></td><td>Options fonctionnelles et données</td><td>Voir le <a href="#exigences">périmètre V1 et les fonctionnalités reportées</a>. La messagerie est limitée à EN_COURS et le nom d’entreprise est obligatoire à l’inscription CLIENT.</td></tr>
 <tr><td><code>DEC-007</code></td><td><span class="badge badge-ok">Choix de cadrage validés</span></td><td>Choix d’implémentation</td><td>Voir les <a href="#architecture">choix U3 approuvés</a> et les questions techniques ouvertes. OpenRouter reste un candidat.</td></tr>
-<tr><td><code>DEC-008</code></td><td><span class="badge badge-proposal">Proposition</span></td><td>Contrat REST et MLD</td><td>Les endpoints et le MLD servent de base de travail aux sprints S02 et S03. Le MPD et le SQL relèvent du sprint S02.</td></tr>
+<tr><td><code>DEC-008</code></td><td><span class="badge badge-warn">Partielle</span></td><td>Contrat REST et MLD</td><td>MLD accepté. Contrats REST à définir en S03.</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter" id="methode" aria-labelledby="h-methode">
 <h2 id="h-methode">Méthode pédagogique</h2>
 
-<p>L’étudiant réalise les tâches en priorité. ChatGPT intervient comme chef de projet, mentor et Code Reviewer. Une implémentation complète par l’IA requiert la demande explicite de l’étudiant.</p>
+<p>L’étudiant écrit le SQL, développe le backend et une partie du frontend, puis assure le déploiement. L’IA prend en charge la documentation, la modélisation, les contrôles répétitifs et les décisions techniques courantes compatibles avec les choix validés. Une implémentation complète par l’IA requiert la demande explicite de l’étudiant.</p>
 <ol class="workflow">
-  <li>Attribuer une tâche.</li><li>Expliquer les objectifs.</li><li>Réaliser la tâche en autonomie.</li><li>Soumettre le travail.</li><li>Effectuer la Code Review.</li><li>Apporter les corrections.</li><li>Exécuter les tests.</li><li>Valider le travail.</li><li>Passer à la tâche suivante.</li>
+  <li>Attribuer une tâche.</li><li>Expliquer les objectifs.</li><li>Appliquer la répartition prévue.</li><li>Soumettre le travail.</li><li>Effectuer la Code Review.</li><li>Apporter les corrections.</li><li>Exécuter les tests.</li><li>Valider le travail.</li><li>Passer à la tâche suivante.</li>
 </ol>
 </section>
 <section class="chapter" id="environnement-ia" aria-labelledby="h-environnement-ia">
@@ -653,7 +650,7 @@
   <h3 id="ia-organisation">Organisation des assistants</h3>
   <p>Une seule tâche principale est suivie à la fois, avec un seul assistant responsable par tâche. L’étudiant a confirmé l’initialisation de 00 — Project Management, 01 — Business Analysis &amp; User Flows et 10 — AI Workspace Architect. Les autres conversations seront créées selon les besoins. Toute activation sur une tâche passe par la vérification des prérequis et un Task Brief.</p>
   <div class="two-col">
-    <article class="card"><h4>ChatGPT</h4><p>Gestion, analyse, apprentissage et revues. L’étudiant réalise le travail en priorité.</p></article>
+    <article class="card"><h4>ChatGPT</h4><p>Gestion, analyse, apprentissage et revues. Regrouper les contrôles et les demandes d’autorisation.</p></article>
     <article class="card"><h4>Codex</h4><p>Sur autorisation, inspecte les fichiers, exécute les commandes ou les tests et modifie la documentation.</p></article>
   </div>
 <figure class="diagram ai-diagram">
@@ -777,7 +774,7 @@
 </figure>
   <ol class="workflow">
     <li>Project Management consulte GitHub Projects et vérifie les dépendances dans GitHub Issues avant l’attribution.</li>
-    <li>Le Task Brief précise la tâche et son assistant responsable. L’étudiant réalise le travail avec des appuis ciblés si nécessaire.</li>
+    <li>Le Task Brief précise la tâche et son assistant responsable. Le travail suit la répartition convenue avec l’étudiant.</li>
     <li>La revue et les tests alimentent le Handoff Report. Une correction revient dans le circuit de réalisation et de revue.</li>
     <li>Après validation et autorisation, mettre à jour GitHub, vérifier le résultat, puis rafraîchir le relevé local. Actualiser les copies du projet ChatGPT si le contexte partagé le justifie.</li>
   </ol>
@@ -984,7 +981,7 @@
   <dl class="sprint-meta ai-sources">
     <dt>GitHub Projects</dt><dd>Statuts, priorités et avancement.</dd>
     <dt>GitHub Issues</dt><dd>Tâches, dépendances et historique de suivi.</dd>
-    <dt>Documents Markdown</dt><dd>Exigences, spécifications et décisions.</dd>
+    <dt>Documents Markdown</dt><dd>GitHub est la référence documentaire pour les exigences, spécifications et décisions versionnées.</dd>
     <dt><a href="PROJECT_STATE.md">PROJECT_STATE.md</a></dt><dd>Résumé de l’état et procédure de rafraîchissement.</dd>
     <dt><a href="AI_WORKSPACE.md">AI_WORKSPACE.md</a></dt><dd>Organisation de la collaboration IA.</dd>
     <dt>index.html</dt><dd>Représentation visuelle des sources.</dd>
