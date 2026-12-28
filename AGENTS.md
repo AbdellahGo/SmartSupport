@@ -7,3 +7,4 @@
 - Distinguer validation technique, action réellement effectuée et synchronisation restante. Obtenir une autorisation avant toute modification GitHub, tout commit ou tout push.
 - Actualiser la documentation après une tâche terminée ou un changement significatif. Une simple question ne déclenche pas de réécriture. Consulter [l’organisation IA](docs/AI_WORKSPACE.md) pour les modèles et le suivi de contexte.
 - En fin de tâche, rapporter les fichiers modifiés, les vérifications, les tests exécutés et leurs résultats, l’état Git et les synchronisations restantes. Préciser les Markdown à actualiser dans le projet ChatGPT si nécessaire.
+- Après chaque tâche terminée et la mise à jour des fichiers `HANDOFF` / `docs/PROJECT_STATE.md`, exécuter `.\push-drive.bat` pour synchroniser les derniers changements vers Google Drive (`gdrive:SmartSupport`).
