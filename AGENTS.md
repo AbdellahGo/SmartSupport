@@ -9,7 +9,6 @@
   3. **Phase 3** — Backend Development (Node.js + Fastify)
   4. **Phase 4** — Frontend Development (React + TanStack Query)
   5. **Phase 5** — Testing, Security & Deployment
-- Ne plus utiliser ni réintroduire l'ancien suivi par **GitHub Projects**, **GitHub Issues**, **Sprints** ou **Milestones**, même si d'anciens documents du dépôt le mentionnent.
 
 ## 2. Stack validée et contraintes
 - **Frontend :** React, TanStack Query.
@@ -21,7 +20,7 @@
 - **Périmètre métier :** deux rôles uniquement (`CLIENT` et `TECHNICIAN`, aucun `ADMIN`). La création de ticket doit rester possible même si le service IA est indisponible. Les réponses IA exigent une validation humaine avant envoi.
 
 ## 3. Méthode de travail et autonomie
-- Identifier la tâche et son périmètre, puis lire uniquement les documents, décisions et fichiers locaux pertinents avant d'intervenir.
+- Identifier la phase et la tâche en cours, puis lire uniquement les documents, décisions et fichiers locaux pertinents avant d'intervenir.
 - Vérifier l'état local avant toute modification et préserver le travail existant. Prendre en charge la majorité de l'exécution technique (code, configuration, commandes, tests, corrections).
 - Distinguer clairement les faits observés, les validations techniques, les actions réellement exécutées et les synchronisations restantes.
 - **Autorisation explicite obligatoire avant :** tout `git commit`, `git push`, modification distante sur GitHub, suppression importante de fichiers/données, opération destructive en base de données, changement majeur de stack/architecture ou dépense/ressource payante.
