@@ -501,3 +501,172 @@ export async function updateClassificationAtomically(
 
   return findTicketByIdUnscoped(pool, ticketId);
 }
+
+export async function markInitialClassificationStarted(
+  pool: DatabasePool,
+  ticketId: number
+): Promise<TicketRecord | null> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET ai_classification_status = 'EN_COURS',
+         ai_classification_started_at = CURRENT_TIMESTAMP
+     WHERE id_ticket = $1
+       AND statut = 'OUVERT'
+       AND ai_classification_status = 'NON_DEMARRE'
+     RETURNING id_ticket`,
+    [ticketId]
+  );
+
+  if (updated.rowCount !== 1) {
+    return null;
+  }
+
+  return findTicketByIdUnscoped(pool, ticketId);
+}
+
+/**
+ * Applies initial AI classification only if the ticket is still active and
+ * un-invalidated at the exact version captured when the job started (RG-006).
+ */
+export async function completeInitialClassificationIfCurrent(
+  pool: DatabasePool,
+  input: {
+    ticketId: number;
+    expectedVersion: number;
+    idCategorie: number;
+    priorite: TicketPriority;
+  }
+): Promise<TicketRecord | null> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET id_categorie = COALESCE(id_categorie, $1),
+         priorite = COALESCE(priorite, $2),
+         ai_classification_status = 'TERMINE'
+     WHERE id_ticket = $3
+       AND statut IN ('OUVERT', 'EN_COURS')
+       AND ai_classification_status = 'EN_COURS'
+       AND ai_classification_version = $4
+     RETURNING id_ticket`,
+    [input.idCategorie, input.priorite, input.ticketId, input.expectedVersion]
+  );
+
+  if (updated.rowCount !== 1) {
+    return null;
+  }
+
+  return findTicketByIdUnscoped(pool, input.ticketId);
+}
+
+export async function markClassificationFailedIfCurrent(
+  pool: DatabasePool,
+  input: { ticketId: number; expectedVersion: number }
+): Promise<boolean> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET ai_classification_status = 'ECHEC'
+     WHERE id_ticket = $1
+       AND statut IN ('OUVERT', 'EN_COURS')
+       AND ai_classification_status = 'EN_COURS'
+       AND ai_classification_version = $2
+     RETURNING id_ticket`,
+    [input.ticketId, input.expectedVersion]
+  );
+
+  return updated.rowCount === 1;
+}
+
+/**
+ * Atomically reserves a ticket for manual AI classification retry.
+ * Allows reclaiming stale EN_COURS runs older than staleThresholdMs after server restarts.
+ */
+export async function reserveManualRetryClassification(
+  pool: DatabasePool,
+  input: { ticketId: number; technicianId: number; staleThresholdMs: number }
+): Promise<TicketRecord | null> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET ai_classification_status = 'EN_COURS',
+         ai_classification_version = ai_classification_version + 1,
+         ai_classification_started_at = CURRENT_TIMESTAMP
+     WHERE id_ticket = $1
+       AND statut = 'EN_COURS'
+       AND id_technicien = $2
+       AND (id_categorie IS NULL OR priorite IS NULL)
+       AND (
+         ai_classification_status IN ('ECHEC', 'INVALIDE')
+         OR (
+           ai_classification_status = 'EN_COURS'
+           AND ai_classification_started_at IS NOT NULL
+           AND ai_classification_started_at < CURRENT_TIMESTAMP - ($3::double precision * INTERVAL '1 millisecond')
+         )
+       )
+     RETURNING id_ticket`,
+    [input.ticketId, input.technicianId, input.staleThresholdMs]
+  );
+
+  if (updated.rowCount !== 1) {
+    return null;
+  }
+
+  return findTicketByIdUnscoped(pool, input.ticketId);
+}
+
+/**
+ * Completes only missing classification fields during a manual retry while checking
+ * status, ownership, and classification version atomically (RG-006).
+ */
+export async function completeManualRetryClassificationIfCurrent(
+  pool: DatabasePool,
+  input: {
+    ticketId: number;
+    technicianId: number;
+    expectedVersion: number;
+    idCategorie: number;
+    priorite: TicketPriority;
+  }
+): Promise<TicketRecord | null> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET id_categorie = COALESCE(id_categorie, $1),
+         priorite = COALESCE(priorite, $2),
+         ai_classification_status = 'TERMINE'
+     WHERE id_ticket = $3
+       AND statut = 'EN_COURS'
+       AND id_technicien = $4
+       AND ai_classification_status = 'EN_COURS'
+       AND ai_classification_version = $5
+     RETURNING id_ticket`,
+    [
+      input.idCategorie,
+      input.priorite,
+      input.ticketId,
+      input.technicianId,
+      input.expectedVersion,
+    ]
+  );
+
+  if (updated.rowCount !== 1) {
+    return null;
+  }
+
+  return findTicketByIdUnscoped(pool, input.ticketId);
+}
+
+export async function markManualRetryFailedIfCurrent(
+  pool: DatabasePool,
+  input: { ticketId: number; technicianId: number; expectedVersion: number }
+): Promise<boolean> {
+  const updated = await pool.query<{ id_ticket: number }>(
+    `UPDATE ticket
+     SET ai_classification_status = 'ECHEC'
+     WHERE id_ticket = $1
+       AND statut = 'EN_COURS'
+       AND id_technicien = $2
+       AND ai_classification_status = 'EN_COURS'
+       AND ai_classification_version = $3
+     RETURNING id_ticket`,
+    [input.ticketId, input.technicianId, input.expectedVersion]
+  );
+
+  return updated.rowCount === 1;
+}

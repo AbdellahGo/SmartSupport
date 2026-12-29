@@ -11,7 +11,18 @@ export function registerAuthRoutes(
 ): void {
   const controller = createAuthController(pool, config);
 
-  app.post('/auth/register', controller.register);
+  app.post(
+    '/auth/register',
+    {
+      config: {
+        rateLimit: {
+          max: config.rateLimit.registerMax,
+          timeWindow: config.rateLimit.registerWindowMs,
+        },
+      },
+    },
+    controller.register
+  );
 
   app.post(
     '/auth/login',

@@ -160,3 +160,5 @@ vite.config.ts.timestamp-*
 # Local Google Drive sync (rclone)
 .rclone-filter
 push-drive.bat
+.ai-review/
+export-for-review.mjs

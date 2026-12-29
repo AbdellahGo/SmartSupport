@@ -33,11 +33,13 @@ import {
   createNotFoundError,
   createTicketNotFoundError,
 } from '../utils/errors.js';
+import type { AiService } from './ai/aiService.js';
 
 export async function createTicket(
   pool: DatabasePool,
   currentUser: AuthenticatedUser,
-  input: CreateTicketBody
+  input: CreateTicketBody,
+  aiService?: AiService
 ): Promise<TicketRecord> {
   const product = await findProductById(pool, input.id_produit);
   if (!product) {
@@ -47,12 +49,17 @@ export async function createTicket(
     );
   }
 
-  return insertTicket(pool, {
+  const created = await insertTicket(pool, {
     titre: input.titre,
     description: input.description,
     idClient: currentUser.id_utilisateur,
     idProduit: product.id_produit,
   });
+
+  if (aiService) {
+    return aiService.startInitialClassification(created);
+  }
+  return created;
 }
 
 export async function getTicketStats(

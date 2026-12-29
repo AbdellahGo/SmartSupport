@@ -659,8 +659,30 @@ describe('SmartSupport Backend — Phase 3 Part 1 Integration Tests', () => {
     assert.equal(createdTicket.id_technicien, null);
     assert.equal(createdTicket.id_categorie, null);
     assert.equal(createdTicket.priorite, null);
-    assert.equal(createdTicket.ai_classification_status, 'NON_DEMARRE');
+    assert.equal(createdTicket.ai_classification_status, 'EN_COURS');
     assert.equal(createdTicket.ai_classification_version, 0);
+
+    // Wait for background mock triage to complete, then verify it reached TERMINE.
+    await built.aiService.waitForPendingClassifications();
+    const afterTriageResponse = await built.app.inject({
+      method: 'GET',
+      url: `/api/tickets/${createdTicket.id_ticket}`,
+      headers: { cookie: sophie.cookieHeader },
+    });
+    assert.equal(afterTriageResponse.statusCode, 200);
+    assert.equal(afterTriageResponse.json().data.ai_classification_status, 'TERMINE');
+
+    // Reset classification fields on this temporary ticket to verify partial manual update below.
+    await built.pool.query(
+      `UPDATE ticket
+       SET id_categorie = NULL,
+           priorite = NULL,
+           ai_classification_status = 'NON_DEMARRE',
+           ai_classification_version = 0,
+           ai_classification_started_at = NULL
+       WHERE id_ticket = $1`,
+      [createdTicket.id_ticket]
+    );
 
     // 4. Messages forbidden while OUVERT
     const messageOnOpen = await built.app.inject({

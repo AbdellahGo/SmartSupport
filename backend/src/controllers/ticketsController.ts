@@ -17,6 +17,7 @@ import {
   updateTicketAssignment,
   updateTicketClassification,
 } from '../services/ticketsService.js';
+import type { AiService } from '../services/ai/aiService.js';
 import { createUnauthorizedError } from '../utils/errors.js';
 
 function requireCurrentUser(request: FastifyRequest) {
@@ -29,12 +30,12 @@ function requireCurrentUser(request: FastifyRequest) {
   return request.currentUser;
 }
 
-export function createTicketsController(pool: DatabasePool) {
+export function createTicketsController(pool: DatabasePool, aiService?: AiService) {
   return {
     async create(request: FastifyRequest, reply: FastifyReply): Promise<void> {
       const currentUser = requireCurrentUser(request);
       const body = createTicketBodySchema.parse(request.body);
-      const ticket = await createTicket(pool, currentUser, body);
+      const ticket = await createTicket(pool, currentUser, body, aiService);
       reply.code(201).send({ data: ticket });
     },
 

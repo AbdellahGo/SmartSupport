@@ -25,3 +25,18 @@ export async function findCategoryById(
 
   return result.rows[0] ?? null;
 }
+
+export async function findCategoryByLabel(
+  pool: DatabasePool,
+  label: string
+): Promise<CategoryRecord | null> {
+  const result = await pool.query<CategoryRecord>(
+    `SELECT id_categorie, libelle
+     FROM categorie
+     WHERE libelle = $1
+     LIMIT 1`,
+    [label]
+  );
+
+  return result.rows[0] ?? null;
+}

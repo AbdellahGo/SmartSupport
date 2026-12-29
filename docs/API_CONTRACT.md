@@ -1,7 +1,7 @@
 # SmartSupport — Contrat d'API REST officiel
 
-**Version 1.0 — Phase 3 (Partie 1/2) · Référence officielle pour le Backend (Phase 3) et le Frontend (Phase 4)**  
-**Sources consolidées :** `docs/index.html#api` (proposition préliminaire de 13 endpoints), `docs/BUSINESS_RULES.md` (`RG-001` à `RG-019`), `docs/USER_STORIES.md` (`US-001` à `US-023`), `docs/DECISIONS.md` (`DEC-001` à `DEC-008`), `database/migrations/001_initial_schema.sql` et `002_ai_classification_tracking.sql`.
+**Version 1.1 — Phase 3 Complète (Parties 1/2 et 2/2) · Référence officielle pour le Backend (Phase 3) et le Frontend (Phase 4)**  
+**Sources consolidées :** `docs/index.html#api` (proposition préliminaire de 13 endpoints), `docs/BUSINESS_RULES.md` (`RG-001` à `RG-019`), `docs/USER_STORIES.md` (`US-001` à `US-023`), `docs/DECISIONS.md` (`DEC-001` à `DEC-008`), `database/migrations/001_initial_schema.sql`, `002_ai_classification_tracking.sql` et `003_seed_ai_status.sql`.
 
 ---
 
@@ -47,11 +47,11 @@ Le stockage serveur des brouillons IA non envoyés reste reporté hors schéma P
 
 ## 3. Catalogue consolidé des 19 endpoints
 
-| # | Méthode | Endpoint | Accès | Statut Partie 3.1 | Codes HTTP |
+| # | Méthode | Endpoint | Accès | Statut Phase 3 | Codes HTTP |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `GET` | `/api/health` | Public | Implémenté | `200`, `503` |
-| 2 | `POST` | `/api/auth/register` | Public | Implémenté | `201`, `400`, `409`, `429` |
-| 3 | `POST` | `/api/auth/login` | Public (rate limit strict) | Implémenté | `200`, `400`, `401`, `429` |
+| 2 | `POST` | `/api/auth/register` | Public (rate limit dédié `RATE_LIMIT_REGISTER_MAX`) | Implémenté | `201`, `400`, `409`, `429` |
+| 3 | `POST` | `/api/auth/login` | Public (rate limit strict `RATE_LIMIT_LOGIN_MAX`) | Implémenté | `200`, `400`, `401`, `429` |
 | 4 | `POST` | `/api/auth/logout` | Public / Authentifié (+ CSRF si session active) | Implémenté | `200`, `403` |
 | 5 | `GET` | `/api/users/me` | `CLIENT`, `TECHNICIAN` | Implémenté | `200`, `401` |
 | 6 | `GET` | `/api/products` | `CLIENT`, `TECHNICIAN` | Implémenté | `200`, `401` |
@@ -66,8 +66,8 @@ Le stockage serveur des brouillons IA non envoyés reste reporté hors schéma P
 | 15 | `PATCH` | `/api/tickets/:id/classification` | `TECHNICIAN` responsable `EN_COURS` (+ CSRF) | Implémenté | `200`, `400`, `401`, `403`, `404`, `409` |
 | 16 | `GET` | `/api/tickets/:id/messages` | `CLIENT` propriétaire / `TECHNICIAN` (`RG-004`) | Implémenté | `200`, `400`, `401`, `404` |
 | 17 | `POST` | `/api/tickets/:id/messages` | `EN_COURS`, propriétaire `CLIENT` ou responsable `TECHNICIAN` (+ CSRF) | Implémenté | `201`, `400`, `401`, `403`, `404`, `409` |
-| 18 | `POST` | `/api/tickets/:id/ai/classify` | `TECHNICIAN` responsable `EN_COURS` (+ CSRF) | **Partie 3.2** | `200`, `400`, `401`, `403`, `404`, `409`, `429`, `503`, `504` |
-| 19 | `POST` | `/api/tickets/:id/ai/draft` | `TECHNICIAN` responsable `EN_COURS` *(corrigé)* (+ CSRF) | **Partie 3.2** | `200`, `400`, `401`, `403`, `404`, `409`, `429`, `503`, `504` |
+| 18 | `POST` | `/api/tickets/:id/ai/classify` | `TECHNICIAN` responsable `EN_COURS` (+ CSRF, rate limit IA) | Implémenté | `200`, `400`, `401`, `403`, `404`, `409`, `429`, `503`, `504` |
+| 19 | `POST` | `/api/tickets/:id/ai/draft` | `TECHNICIAN` responsable `EN_COURS` *(corrigé)* (+ CSRF, rate limit IA) | Implémenté | `200`, `400`, `401`, `403`, `404`, `409`, `429`, `503`, `504` |
 
 ---
 
@@ -170,12 +170,28 @@ Le stockage serveur des brouillons IA non envoyés reste reporté hors schéma P
 - Stocké en texte brut (échappement XSS assuré côté React).
 - **Succès `201` :** `{ "data": MessageRecord }`.
 
-### 4.6 Assistance IA (`EP-05`) — *Implémentation prévue en Partie 3.2*
+### 4.6 Assistance IA (`EP-05`) — *Implémenté (Partie 3.2)*
+- **Sélection manuelle du fournisseur (`AI_PROVIDER`)** : `mock` | `local` (Magnitude OpenAI-compatible sans clé API) | `openrouter` (`Bearer`) | `google` (Gemini REST `x-goog-api-key`). Aucun fallback automatique ni relance automatique (`DEC-007`, `ET-015`). Timeout configurable via `AI_TIMEOUT_MS` (défaut `30000 ms`).
+- **Filtrage des données personnelles (`ES-010`)** : emails, téléphones, IBAN/cartes et tokens/mots de passe explicites sont masqués avant envoi (*best-effort*).
+- **Rate limit dédié :** `RATE_LIMIT_AI_MAX` / `RATE_LIMIT_AI_WINDOW_MS` (défaut `15 req / 60 s`).
+- **Codes d'erreur IA spécifiques :**
+  - `504 AI_TIMEOUT` : délai `AI_TIMEOUT_MS` dépassé.
+  - `429 AI_QUOTA_EXCEEDED` : quota dépassé côté fournisseur.
+  - `503 AI_UNAVAILABLE` : fournisseur injoignable, erreur `401`/`403`/`5xx` ou configuration manquante.
+  - `503 AI_INVALID_OUTPUT` : JSON malformé, valeur hors référentiel ou ébauche vide (rejet intégral).
+  - `409 CLASSIFICATION_OBSOLETE` : une correction humaine ou transition a invalidé l'analyse pendant son exécution.
+  - `409 CLASSIFICATION_ALREADY_COMPLETE` / `CLASSIFICATION_ALREADY_RUNNING` / `CLASSIFICATION_NOT_RETRYABLE`.
+
+#### `POST /api/tickets` (déclenchement asynchrone du tri initial)
+- Retourne immédiatement `201` avec `ai_classification_status: "EN_COURS"` après persistance du ticket.
+- En arrière-plan, le résultat valide complète les champs encore `NULL` et passe à `"TERMINE"` uniquement si le ticket est toujours `OUVERT`/`EN_COURS` à la même `ai_classification_version` ; en cas d'erreur, passe à `"ECHEC"`.
+
 #### `POST /api/tickets/:id/ai/classify` (`TECHNICIAN` responsable `EN_COURS` + CSRF)
-- Relance manuelle du tri IA uniquement si `ai_classification_status = 'ECHEC'` (ou `INVALIDE` après fin d'analyse obsolète), qu'au moins un champ (`id_categorie` ou `priorite`) est absent et qu'aucune analyse n'est active (`RG-006`, `US-018`).
-- Utilise `ai_classification_version` pour rejeter tout résultat tardif/obsolète. Ne remplit que les champs encore `NULL`.
+- Relance manuelle du tri IA uniquement si `statut = 'EN_COURS'`, qu'au moins un champ (`id_categorie` ou `priorite`) est absent, qu'aucune analyse n'est active dans le processus et que `ai_classification_status` vaut `'ECHEC'` ou `'INVALIDE'` (ou `'EN_COURS'` expiré > `2 * AI_TIMEOUT_MS`).
+- Incrémente `ai_classification_version` au démarrage et rejette tout résultat tardif obsolète (`409 CLASSIFICATION_OBSOLETE`). Ne remplit que les champs encore `NULL` (`COALESCE`).
+- **Réponse `200` :** `{ "data": TicketRecord }`.
 
 #### `POST /api/tickets/:id/ai/draft` (`TECHNICIAN` responsable `EN_COURS` + CSRF — *corrigé*)
 - Réservé exclusivement au **`TECHNICIAN` responsable actuel d'un ticket `EN_COURS`** (`RG-008`, `US-004`).
-- Génère une ébauche privée à partir des données filtrées du ticket et des échanges récents sans jamais la publier ni l'enregistrer dans `message`.
-- **Réponse `200` attendue :** `{ "data": { "draft": string, "provider": string } }` (ou `429` / `503` / `504` sans bloquer la rédaction manuelle).
+- Génère une ébauche privée à partir des données filtrées du ticket et des échanges récents sans jamais la publier ni l'enregistrer dans `message` (`DB-Q08`).
+- **Réponse `200` :** `{ "data": { "draft": string, "provider": "mock" | "local" | "openrouter" | "google" } }`.
