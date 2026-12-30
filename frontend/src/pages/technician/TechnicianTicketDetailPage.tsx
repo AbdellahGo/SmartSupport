@@ -123,6 +123,7 @@ export function TechnicianTicketDetailPage() {
   const [manualFieldError, setManualFieldError] = useState<string | null>(null);
   const [manualError, setManualError] = useState<string | null>(null);
   const [manualSuccess, setManualSuccess] = useState<string | null>(null);
+  const [activeReplySource, setActiveReplySource] = useState<'MANUAL' | 'AI_ASSISTED' | null>(null);
 
   const [draftText, setDraftText] = useState('');
   const [validatedDraftText, setValidatedDraftText] = useState<string | null>(null);
@@ -154,6 +155,7 @@ export function TechnicianTicketDetailPage() {
     setManualFieldError(null);
     setManualError(null);
     setManualSuccess(null);
+    setActiveReplySource(null);
     setAssignmentError(null);
     setAssignmentSuccess(null);
     setClassificationError(null);
@@ -295,6 +297,12 @@ export function TechnicianTicketDetailPage() {
       setDraftText('');
       setValidatedDraftText(null);
       setHasGeneratedDraft(false);
+      setDraftError(null);
+      setDraftSuccess(null);
+      setManualText('');
+      setManualFieldError(null);
+      setManualError(null);
+      setManualSuccess(null);
       setAssignmentSuccess(
         'Ticket libéré et remis dans la file Disponibles. Les messages envoyés ont été conservés.'
       );
@@ -325,6 +333,12 @@ export function TechnicianTicketDetailPage() {
       setDraftText('');
       setValidatedDraftText(null);
       setHasGeneratedDraft(false);
+      setDraftError(null);
+      setDraftSuccess(null);
+      setManualText('');
+      setManualFieldError(null);
+      setManualError(null);
+      setManualSuccess(null);
       setAssignmentSuccess(
         'Ticket clôturé avec succès. Il est désormais en lecture seule.'
       );
@@ -417,6 +431,7 @@ export function TechnicianTicketDetailPage() {
       return;
     }
 
+    setActiveReplySource('MANUAL');
     try {
       await createMessageMutation.mutateAsync({
         contenu: validation.data.contenu,
@@ -444,6 +459,8 @@ export function TechnicianTicketDetailPage() {
             : "Impossible d'envoyer la réponse."
         );
       }
+    } finally {
+      setActiveReplySource(null);
     }
   }
 
@@ -499,6 +516,7 @@ export function TechnicianTicketDetailPage() {
     setDraftError(null);
     setDraftSuccess(null);
 
+    setActiveReplySource('AI_ASSISTED');
     try {
       await createMessageMutation.mutateAsync({
         contenu: validatedDraftText,
@@ -529,6 +547,8 @@ export function TechnicianTicketDetailPage() {
             : "Impossible d'envoyer la réponse validée."
         );
       }
+    } finally {
+      setActiveReplySource(null);
     }
   }
 
@@ -732,7 +752,7 @@ export function TechnicianTicketDetailPage() {
                   <div className="flex justify-end">
                     <Button
                       type="submit"
-                      isLoading={createMessageMutation.isPending}
+                      isLoading={createMessageMutation.isPending && activeReplySource === 'MANUAL'}
                       disabled={createMessageMutation.isPending}
                     >
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
@@ -849,7 +869,7 @@ export function TechnicianTicketDetailPage() {
                       draftText.trim().length === 0 ||
                       createMessageMutation.isPending
                     }
-                    isLoading={createMessageMutation.isPending}
+                    isLoading={createMessageMutation.isPending && activeReplySource === 'AI_ASSISTED'}
                   >
                     <Send className="h-3.5 w-3.5" aria-hidden="true" />
                     Envoyer au client

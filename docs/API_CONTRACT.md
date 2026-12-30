@@ -117,7 +117,7 @@ Le stockage serveur des brouillons IA non envoyés reste reporté hors schéma P
 #### `POST /api/tickets` (`CLIENT` + CSRF)
 - **Body :** `{ "titre": string (1..255), "description": string (1..10000), "id_produit": integer (>0) }`
 - Ignore tout `id_client` fourni et utilise `session.id_utilisateur`.
-- Initialise `statut = 'OUVERT'`, `id_technicien = NULL`, `id_categorie = NULL`, `priorite = NULL`, `ai_classification_status = 'NON_DEMARRE'`, `ai_classification_version = 0`.
+- Initialise `statut = 'OUVERT'`, `id_technicien = NULL`, `id_categorie = NULL`, `priorite = NULL`, `ai_classification_version = 0`, déclenche immédiatement le tri IA asynchrone (`ai_classification_status = 'EN_COURS'`) et retourne immédiatement `201` avec `ai_classification_status: "EN_COURS"` (cohérent avec §4.6).
 - **Succès `201` :** `{ "data": TicketRecord }`. `404` si `id_produit` inexistant.
 
 #### `GET /api/tickets/stats` (enregistré avant `/:id`)

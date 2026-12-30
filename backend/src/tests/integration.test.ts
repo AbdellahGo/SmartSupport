@@ -74,6 +74,7 @@ describe('SmartSupport Backend — Phase 3 Part 1 Integration Tests', () => {
     built = await buildApp({
       configOverrides: {
         NODE_ENV: 'test',
+        AI_PROVIDER: 'mock',
         RATE_LIMIT_GLOBAL_MAX: '1000',
         RATE_LIMIT_LOGIN_MAX: '50',
       },

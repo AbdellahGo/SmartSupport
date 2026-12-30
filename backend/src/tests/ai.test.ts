@@ -51,7 +51,7 @@ describe('SmartSupport AI Module — Unit Tests', () => {
   it('masks emails, phones, IBANs, card numbers, and secrets while preserving business refs', () => {
     const raw =
       'Client jean.dupont@acme.fr tel 06 12 34 56 78 ou +33 1 42 68 55 00. ' +
-      'IBAN FR76 3000 6000 0112 3456 7890 189, carte 4532 0151 1283 0366. ' +
+      'IBAN FR76 3000 6000 0112 3456 7890 189, iban secondaire fr76 3000 6000 0112 3456 7890 189, carte 4532 0151 1283 0366. ' +
       'Header Bearer eyJhbGciOiJIUzI1NiJ9.abcdef api_key=sk-1234567890abcdef123456 password=MySecret! ' +
       'Facture #F-2026-118 produit CloudERP 1.0.0 erreur HTTP 500.';
 
@@ -61,6 +61,7 @@ describe('SmartSupport AI Module — Unit Tests', () => {
     assert.equal(sanitized.includes('06 12 34 56 78'), false);
     assert.equal(sanitized.includes('+33 1 42 68 55 00'), false);
     assert.equal(sanitized.includes('FR76 3000'), false);
+    assert.equal(sanitized.includes('fr76 3000'), false);
     assert.equal(sanitized.includes('4532 0151'), false);
     assert.equal(sanitized.includes('eyJhbGciOiJIUzI1NiJ9'), false);
     assert.equal(sanitized.includes('sk-1234567890abcdef123456'), false);

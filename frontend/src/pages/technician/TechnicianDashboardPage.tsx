@@ -255,17 +255,17 @@ export function TechnicianDashboardPage() {
           <div className="space-y-4">
             <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[820px] border-collapse text-left">
+                <table className="w-full min-w-[740px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
-                      <th className="px-4 py-3 w-20">ID</th>
-                      <th className="px-4 py-3">Titre</th>
-                      <th className="px-4 py-3">Client / Entreprise</th>
-                      <th className="px-4 py-3">Produit</th>
-                      <th className="px-4 py-3">Priorité</th>
-                      <th className="px-4 py-3">Statut</th>
-                      <th className="px-4 py-3">Créé le</th>
-                      <th className="px-4 py-3 text-right">Action</th>
+                      <th className="px-3 py-3 w-16">ID</th>
+                      <th className="px-3 py-3">Titre</th>
+                      <th className="px-3 py-3">Client / Entreprise</th>
+                      <th className="px-3 py-3">Produit</th>
+                      <th className="px-3 py-3">Priorité</th>
+                      <th className="px-3 py-3">Statut</th>
+                      <th className="px-3 py-3">Créé le</th>
+                      <th className="px-3 py-3 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 text-sm">
@@ -274,7 +274,7 @@ export function TechnicianDashboardPage() {
                         key={ticket.id_ticket}
                         className="transition-colors hover:bg-slate-50"
                       >
-                        <td className="px-4 py-3 font-mono text-xs font-medium tabular-nums text-slate-600">
+                        <td className="px-3 py-3 font-mono text-xs font-medium tabular-nums text-slate-600">
                           <Link
                             to={`/technician/tickets/${ticket.id_ticket}`}
                             className="text-blue-700 hover:underline"
@@ -282,7 +282,7 @@ export function TechnicianDashboardPage() {
                             {formatTicketNumber(ticket.id_ticket)}
                           </Link>
                         </td>
-                        <td className="px-4 py-3 font-medium text-slate-900">
+                        <td className="px-3 py-3 font-medium text-slate-900">
                           <Link
                             to={`/technician/tickets/${ticket.id_ticket}`}
                             className="hover:text-blue-700 hover:underline"
@@ -290,25 +290,25 @@ export function TechnicianDashboardPage() {
                             {ticket.titre}
                           </Link>
                         </td>
-                        <td className="px-4 py-3 text-slate-600">
+                        <td className="px-3 py-3 text-slate-600">
                           {formatTicketClientLabel(ticket)}
                         </td>
-                        <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
+                        <td className="px-3 py-3 text-slate-600 whitespace-nowrap">
                           {formatProductLabel(
                             ticket.produit_nom,
                             ticket.produit_version
                           )}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-3">
                           <PriorityBadge priority={ticket.priorite} />
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-3">
                           <StatusBadge status={ticket.statut} />
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs font-medium tabular-nums text-slate-500 whitespace-nowrap">
+                        <td className="px-3 py-3 font-mono text-xs font-medium tabular-nums text-slate-500 whitespace-nowrap">
                           {formatDateTime(ticket.date_creation)}
                         </td>
-                        <td className="px-4 py-3 text-right whitespace-nowrap">
+                        <td className="px-3 py-3 text-right whitespace-nowrap">
                           <Link
                             to={`/technician/tickets/${ticket.id_ticket}`}
                             className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:text-blue-800 hover:underline"
